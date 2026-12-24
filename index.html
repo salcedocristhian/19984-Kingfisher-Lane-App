@@ -3507,7 +3507,7 @@ layout();setTimeout(layout,400);
 <script>
 // Installable home-screen experience. App functionality remains in the original HTML above.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261224-studio-v25-xmas').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261224-studio-v25-guide').catch(() => {}));
 }
 </script>
 
@@ -3723,5 +3723,5 @@ window.__kf22 = { sync, setSheet };
 </script>
 <script src="./kf23.js?v=23.2-20261028"></script>
 <script src="./kf24.js?v=24.0-20261224"></script>
-</body>
+<script src="./tutorial.js?v=1"></script></body>
 </html>

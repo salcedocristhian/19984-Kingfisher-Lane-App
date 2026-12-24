@@ -1,7 +1,7 @@
 /* King Fisher Residence – network-first update; native iPhone app icon uses v3 path. */
-const CACHE = 'king-fisher-mtd-studio-20261224-v250-mep-xmas';
+const CACHE = 'king-fisher-mtd-studio-20261224-v250-mep-guide';
 const ASSETS = [
- './index.html', './assets/mtd-logo.png', './electrical.html', './hvac.html', './plumbing.html', './kf23.css', './kf23.js', './kf24.css', './kf24.js', './manifest.webmanifest',
+ './index.html', './tutorial.js?v=1', './assets/mtd-logo.png', './electrical.html', './hvac.html', './plumbing.html', './kf23.css', './kf23.js', './kf24.css', './kf24.js', './manifest.webmanifest',
  './assets/kingfisher-atardecer-apple-v3.png',
  './assets/kingfisher-atardecer-192-v3.png',
  './assets/kingfisher-atardecer-512-v3.png',
