@@ -1,0 +1,73 @@
+/* King Fisher Studio 2.4: 3D-first layout. The model fills the screen; controls are thin, translucent and get out of the way. */
+:root{--kf24-ink:#192f59;--kf24-glass:rgba(255,255,255,.72)}
+/* ---------- compact build player (all sizes) ---------- */
+.playbar{padding:6px 10px!important;gap:0!important;border-radius:16px!important;width:min(560px,calc(100vw - 20px))!important;background:var(--kf24-glass)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 2px 14px rgba(15,25,45,.12)!important;border:0!important;transition:opacity .25s,transform .25s}
+.playbar .pt{position:absolute;left:0;right:0;bottom:calc(100% + 8px);display:block!important;text-align:center;pointer-events:none}
+.playbar .pt b{display:inline-block;max-width:92%;padding:6px 12px;border-radius:999px;background:rgba(20,28,44,.78);color:#fff;font-size:12.5px!important;font-weight:500;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playbar.say .pt b{opacity:1;transform:none}
+.playbar .pt small{display:none!important}
+.playbar .prow{display:flex;align-items:center;gap:8px;min-height:40px}
+.playbar .seekwrap{flex:1;min-width:0;padding:0!important}
+.playbar .ticks{top:50%!important;height:8px!important;transform:translateY(-50%);left:9px!important;right:9px!important}
+.playbar .ticks i{background:rgba(25,47,89,.35)!important;height:8px!important}
+.playbar #pbSeek{height:32px!important;display:block}
+.playbar .pn{font:600 12px/1 var(--sans,system-ui);color:var(--kf24-ink);font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+.playbar .ic{width:36px;height:36px;min-width:36px;border:0!important;border-radius:50%!important;background:transparent!important;padding:0!important;display:grid;place-items:center;color:var(--kf24-ink);font-size:0!important}
+.playbar .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.playbar .ic:active{background:rgba(25,47,89,.1)!important}
+.playbar .pp .i-play{display:none}.playbar .pp[data-s="play"] .i-play{display:block}.playbar .pp[data-s="play"] .i-pause{display:none}
+.playbar .pb{display:none!important;align-items:center;gap:4px;padding:6px 0 2px;border-top:1px solid rgba(25,47,89,.1);margin-top:4px;flex-wrap:nowrap!important}
+.playbar.more .pb{display:flex!important}
+.playbar .pb .speeds{margin-left:auto;display:flex;gap:2px;border:0!important;padding:0!important}
+.playbar .speeds button{border:0!important;background:transparent!important;border-radius:999px!important;padding:6px 8px!important;font-size:12px!important;min-width:34px!important;min-height:32px!important;color:var(--kf24-ink)}
+.playbar .speeds button[aria-pressed="true"]{background:var(--kf24-ink)!important;color:#fff!important}
+/* idle: only the progress line stays */
+.playbar.mini{padding:0 10px!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.playbar.mini .ic,.playbar.mini .pn,.playbar.mini .pb,.playbar.mini .ticks{display:none!important}
+.playbar.mini #pbSeek{height:14px!important;opacity:.9}
+.playbar.mini #pbSeek::-webkit-slider-thumb{opacity:0}
+body.playing .hero{display:none!important}
+/* ---------- phone: the model owns the whole screen ---------- */
+html body.m-on{--kf-nav-total:calc(50px + env(safe-area-inset-bottom,0px))}
+html body.m-on .stage{inset:0!important;top:0!important;bottom:0!important}
+/* header: back button and a small chip floating over the model */
+html body.m-on .kf-native-header{background:none!important;height:56px!important;padding:6px 10px!important;gap:8px!important;pointer-events:none;border:0!important}
+html body.m-on .kf-native-header > *{pointer-events:auto}
+html body.m-on .kf-native-icon{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:var(--kf24-glass)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 6px rgba(15,25,45,.12)!important;border:0!important}
+html body.m-on .kf-native-icon svg{width:19px!important;height:19px!important}
+html body.m-on .kf-native-brand{flex:0 1 auto!important;flex-direction:row!important;align-items:baseline;gap:6px!important;padding:8px 12px!important;border-radius:999px;background:var(--kf24-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 6px rgba(15,25,45,.1);max-width:62vw}
+html body.m-on .kf-native-brand strong{font-size:13px!important;font-weight:650!important;letter-spacing:-.01em!important}
+html body.m-on .kf-native-brand span{font-size:11px!important;color:#5b626c!important}
+html body.m-on .kf-native-actions{margin-left:auto}
+html body.m-on .kf-native-header img{height:30px!important;width:auto!important}
+/* tab bar: icons only, translucent, hides while you move the model or play the build */
+html body.m-on .kf-native-tabs{height:var(--kf-nav-total)!important;padding:4px 10px env(safe-area-inset-bottom,0px)!important;background:var(--kf24-glass)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:18px 18px 0 0!important;box-shadow:0 -1px 10px rgba(15,25,45,.08)!important;transition:transform .28s ease,opacity .28s ease}
+html body.m-on .kf-native-tabs button{min-height:42px!important;gap:0!important;color:#6d7580!important;position:relative}
+html body.m-on .kf-native-tabs button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html body.m-on .kf-native-tabs svg{width:23px!important;height:23px!important}
+html body.m-on .kf-native-tabs button[aria-current="page"]{color:var(--kf24-ink)!important}
+html body.m-on .kf-native-tabs button[aria-current="page"]::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--kf24-ink)}
+html body.m-on.kf-orbit .kf-native-tabs,html body.m-on.playing .kf-native-tabs{transform:translateY(105%);opacity:0;pointer-events:none}
+html body.m-on.kf-orbit .kf-native-header,html body.m-on.kf-orbit .kf22-fab,html body.m-on.kf-orbit .kf22-card,html body.m-on.kf-orbit .kf22-cams{opacity:.0;pointer-events:none}
+html body.m-on .kf-native-header,html body.m-on .kf22-fab,html body.m-on .kf22-card,html body.m-on .kf22-cams{transition:opacity .25s}
+html body.m-on.playing #playBar:not([hidden]){bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important}
+/* floating tools: smaller, glass */
+html body.m-on .kf22-fab{top:calc(env(safe-area-inset-top,0px) + 62px)!important;right:10px!important;gap:8px!important}
+html body.m-on .kf22-fab button,html body.m-on .kf22-round{width:40px!important;height:40px!important;background:var(--kf24-glass)!important;box-shadow:0 1px 6px rgba(15,25,45,.12)!important}
+html body.m-on .kf22-fab button svg,html body.m-on .kf22-round svg{width:20px!important;height:20px!important}
+/* build stage card: one slim line; tap to read the description */
+html body.m-on .kf22-card,html body.m-on .kf22-build-card:not([hidden]){left:10px!important;right:10px!important;bottom:calc(var(--kf-nav-total) + 8px)!important;min-height:0!important;padding:4px 4px!important;border-radius:16px!important;background:var(--kf24-glass)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 2px 12px rgba(15,25,45,.1)!important;grid-template-columns:36px 1fr 36px!important;gap:4px!important}
+html body.m-on .kf22-card button{width:36px!important;height:36px!important}
+html body.m-on .kf22-card b{font-size:13px!important;font-weight:650!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.m-on .kf22-card span{display:none!important}
+html body.m-on .kf22-card.open span{display:block!important;white-space:normal!important;font-size:12px!important;line-height:1.4;max-height:30svh;overflow:auto}
+html body.m-on .kf22-card .kf22-prog{margin-top:3px}
+html body.m-on .kf22-cams{bottom:calc(var(--kf-nav-total) + 8px)!important}
+
+/* MEP chooser */
+.kf-mep{position:fixed;z-index:60;right:10px;bottom:calc(var(--kf-nav-total,56px) + 10px);min-width:190px;padding:6px;border-radius:16px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(15,25,45,.2)}
+.kf-mep[hidden]{display:none}
+.kf-mep a,.kf-mep span{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;font:500 14px var(--sans,system-ui);color:#192f59;text-decoration:none;min-height:44px}
+.kf-mep a:active{background:#eef2f6}.kf-mep span{color:#9aa3ad}.kf-mep small{margin-left:auto;font-size:11px}
+.kf-mep svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){body:not(.m-on) .kf-mep{top:64px;bottom:auto;right:auto;left:50%;transform:translateX(120px)}}
