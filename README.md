@@ -91,6 +91,11 @@ Production candidate from the prior Studio 2.0 release. Uses the same 3D geometr
 - Home run tags sit where each run lands; CMU cell columns and light dimensions turn off when you leave their tab; layer chips are taller for touch.
 - Not cleaned: the image files in the repo root duplicate the ones in `assets/` and are not referenced by the pages.
 
+## 3.3 filled cells and openings, checked against the plan
+- The filled cells were overlaid on E1, which draws them as black squares: the house cells matched; the garage cells were 3 ft 10 in too far south (wrong reference wall) and are corrected.
+- Exterior windows and doors were re-placed between the jamb cells the plan draws. Moved: kitchen window +1 ft 6 in, laundry window +1 ft, garage side door +2 ft 2 in, service door +8 in, dining and bedroom 2 front windows -8 in, master WC window +6 in, bathroom 2 window -2 in. Hinged door openings use the masonry opening on the plan.
+- With that, no cell crosses an opening and none had to be adjusted.
+
 ## Deploy to GitHub
 1. Back up the existing `index.html` and app data before modifying.
 2. Extract the ZIP. Upload the **contents** of the folder to the root of the `19984-Kingfisher-Lane-App` repository, replacing existing files.

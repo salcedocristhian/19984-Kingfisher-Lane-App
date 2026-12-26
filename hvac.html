@@ -307,7 +307,7 @@ function buildHouse(THREE) {
   const half = (at, label) => ({ at, w: 2.5, sill: 6.6, spring: 6.6, arch: 'semi', type: 'window', label });
   const W = (x0, z0, x1, z1, ops, name, side, h) => wall(x0, z0, x1, z1, T, h || H, ops, mStucco, ext, name, side);
   // Ala del master (planta izquierda = este)
-  W(10.333, 9.66, 10.333, 65.6, [half(50.5, 'L13_MediaArco')], 'Muro_Master_Lateral', -1);
+  W(10.333, 9.66, 10.333, 65.6, [half(51.02, 'L13_MediaArco')], 'Muro_Master_Lateral', -1);
   W(10, 9.995, 29.33, 9.995, [win(19.5, 12, 0, 7.9, { label: 'L12_Corrediza_12x8', trim: false, grid: false })], 'Muro_Master_Posterior', -1);
   W(28.985, 9.66, 28.985, 22.33, [], 'Muro_Master_Patio', 1);
   W(10, 65.265, 26.01, 65.265, [half(13.5, 'L1_Arco'), half(17.33, 'L1_Arco'), half(21.17, 'L1_Arco')], 'Muro_MasterBath_Frente', 1);
@@ -316,19 +316,19 @@ function buildHouse(THREE) {
   W(35.655, 56.3, 35.655, 60.3, [], 'Muro_Foyer_Lateral', -1);
   W(35.31, 56.65, 50.04, 56.65, [{ at: 42.6, w: 8.9, sill: 0, spring: 6.9, arch: 'ell', rise: 2.7, type: 'glassdoor', trim: false, label: 'L3_Puerta_Principal' }], 'Muro_Foyer_Frente', 1);
   W(49.69, 56.3, 49.69, 62.89, [], 'Muro_Comedor_Lateral', -1);
-  W(49.34, 62.56, 80.0, 62.56, [arch5(56.83, 'L4_Comedor'), arch5(69.5, 'L4_Bedroom2')], 'Muro_Frente_Comedor_Bed2', 1);
+  W(49.34, 62.56, 80.0, 62.56, [arch5(56.17, 'L4_Comedor'), arch5(68.83, 'L4_Bedroom2')], 'Muro_Frente_Comedor_Bed2', 1);
   W(79.665, 61.6, 79.665, 65.6, [], 'Muro_Bed3_Lateral', -1);
   W(79.33, 65.265, 94.0, 65.265, [arch5(86.67, 'L4_Bedroom3')], 'Muro_Bed3_Frente', 1);
   W(93.665, 9.66, 93.665, 65.6, [
-    half(30.5, 'L13_Bath2'),
-    { at: 38.0, w: 3, sill: 4.5, spring: 7.5, arch: 'semi', type: 'window', label: 'L8_Laundry' },
-    { at: 43.0, w: 3.25, sill: 0, head: 8, type: 'door', label: 'L7_Puerta_Servicio' }], 'Muro_Lateral_PorteCochere', 1);
+    half(30.34, 'L13_Bath2'),
+    { at: 39.01, w: 3, sill: 4.5, spring: 7.5, arch: 'semi', type: 'window', label: 'L8_Laundry' },
+    { at: 43.68, w: 3.55, sill: 0, head: 8, type: 'door', label: 'L7_Puerta_Servicio' }], 'Muro_Lateral_PorteCochere', 1);
   W(79.33, 9.995, 94.0, 9.995, [win(86.67, 5, 3.1, 7.9, { label: 'L4_Bedroom4' })], 'Muro_Bed4_Posterior', -1);
   W(79.665, 9.66, 79.665, 22.33, [], 'Muro_Bed4_Patio', -1);
   W(28.64, 21.995, 80.0, 21.995, [
     win(42.65, 16, 0, 7.9, { label: 'L11_Corrediza_16x8', trim: false, grid: false }),
-    win(57.3, 5, 4.0, 7.9, { label: 'L10_Ventana_Cocina' }),
-    { at: 74.0, w: 2.67, sill: 0, head: 7.9, type: 'door', label: 'L9_Puerta_Cabana' }], 'Muro_Posterior_Living_Cocina', -1);
+    win(58.84, 5, 4.0, 7.9, { label: 'L10_Ventana_Cocina' }),
+    { at: 74.0, w: 2.96, sill: 0, head: 7.9, type: 'door', label: 'L9_Puerta_Cabana' }], 'Muro_Posterior_Living_Cocina', -1);
   // mullions de corredizas
   [[13.5, 9.995], [17.5, 9.995], [21.5, 9.995], [25.5, 9.995]].forEach(([x, z], i) => box(0.2, 7.9, 0.2, mFrame, x, 3.95, z, ext, 'Corrediza_Master_Marco_' + i));
   [34.65, 38.65, 42.65, 46.65, 50.65].forEach((x, i) => box(0.2, 7.9, 0.2, mFrame, x, 3.95, 21.995, ext, 'Corrediza_Living_Marco_' + i));
@@ -360,7 +360,7 @@ function buildHouse(THREE) {
 
   // ===================== GARAJE =====================
   const gar = G('Garaje');
-  wall(110.335, 35, 110.335, 61, T, H, [{ at: 41.5, w: 3, sill: 0, head: 8, type: 'door', label: 'L7_Puerta_Garaje' }], mStucco, gar, 'Muro_Garaje_Oeste', -1);
+  wall(110.335, 35, 110.335, 61, T, H, [{ at: 43.69, w: 3.30, sill: 0, head: 8, type: 'door', label: 'L7_Puerta_Garaje' }], mStucco, gar, 'Muro_Garaje_Oeste', -1);
   wall(133.0, 35, 133.0, 61, T, H, [], mStucco, gar, 'Muro_Garaje_Este', 1);
   wall(110, 35.335, 133.34, 35.335, T, H, [], mStucco, gar, 'Muro_Garaje_Posterior', -1);
   wall(110, 60.665, 133.34, 60.665, T, H, [{ at: 121.67, w: 16, sill: 0, spring: 7.7, arch: 'seg', rise: 0.9, type: 'garage', label: 'L6_Porton_16x8' }], mStucco, gar, 'Muro_Garaje_Frente', 1);
