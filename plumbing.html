@@ -50,6 +50,13 @@ section.room h2{font-size:15px!important;letter-spacing:-.01em}
 .mini img.m3d{max-width:340px!important}
 .trk{gap:4px 10px!important;font-size:11.5px!important;color:#5b626c}
 details{border-top:1px solid #eceef1;padding:2px 0}details>summary{list-style:none;cursor:pointer;padding:10px 2px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}details>summary::-webkit-details-marker{display:none}details>summary::after{content:"";width:8px;height:8px;border-right:1.6px solid #7a818b;border-bottom:1.6px solid #7a818b;transform:rotate(45deg);transition:transform .2s;margin-right:4px}details[open]>summary::after{transform:rotate(-135deg)}
+
+.guide{position:fixed;z-index:8;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 54px);max-width:460px;margin:0 auto;background:rgba(20,28,44,.86);color:#fff;border-radius:16px;padding:10px 12px 8px;box-shadow:0 8px 28px rgba(15,25,45,.28)}
+.guide[hidden]{display:none}.guide .gh{display:flex;align-items:center;gap:8px}.guide .gn{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}.guide .gt{font-size:14px;font-weight:650;flex:1}
+.guide .gx{margin:4px 0 8px;font-size:12.5px;line-height:1.4;opacity:.92}.guide .gp{height:2px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}.guide .gp i{display:block;height:100%;width:0;background:#fff}
+.guide .gc{display:flex;justify-content:center;gap:18px;margin-top:4px}.guide button{border:0;background:none;color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding:0}.guide button:active{background:rgba(255,255,255,.15)}
+.guide svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.guide .gpl .i-play{display:none}.guide .gpl[data-s="play"] .i-play{display:block}.guide .gpl[data-s="play"] .i-pause{display:none}
+#bGuide2{margin-left:auto}
 html{background:#e9edf0}</style></head><body>
 <div id="v3d"></div>
 <div class="topc"><a class="backl" href="./index.html" aria-label="Back to King Fisher Studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></a><span class="chip"><b>Plumbing</b> <span id="tChip">Whole house</span></span><button id="bMenu" class="rnd" aria-label="Views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></button></div>
@@ -308,8 +315,8 @@ function buildHouse(THREE) {
   W(25.31, 59.97, 36.0, 59.97, [arch5(31.0, 'L2_Studio')], 'Muro_Studio_Frente', 1);
   W(35.655, 56.3, 35.655, 60.3, [], 'Muro_Foyer_Lateral', -1);
   W(35.31, 56.65, 50.04, 56.65, [{ at: 42.6, w: 8.9, sill: 0, spring: 6.9, arch: 'ell', rise: 2.7, type: 'glassdoor', trim: false, label: 'L3_Puerta_Principal' }], 'Muro_Foyer_Frente', 1);
-  W(49.69, 56.3, 49.69, 62.26, [], 'Muro_Comedor_Lateral', -1);
-  W(49.34, 61.93, 80.0, 61.93, [arch5(56.83, 'L4_Comedor'), arch5(69.5, 'L4_Bedroom2')], 'Muro_Frente_Comedor_Bed2', 1);
+  W(49.69, 56.3, 49.69, 62.89, [], 'Muro_Comedor_Lateral', -1);
+  W(49.34, 62.56, 80.0, 62.56, [arch5(56.83, 'L4_Comedor'), arch5(69.5, 'L4_Bedroom2')], 'Muro_Frente_Comedor_Bed2', 1);
   W(79.665, 61.6, 79.665, 65.6, [], 'Muro_Bed3_Lateral', -1);
   W(79.33, 65.265, 94.0, 65.265, [arch5(86.67, 'L4_Bedroom3')], 'Muro_Bed3_Frente', 1);
   W(93.665, 9.66, 93.665, 65.6, [
@@ -383,33 +390,42 @@ function buildHouse(THREE) {
   const int = G('Tabiques_Interiores');
   const gap = (at, w) => ({ at, w, sill: 0, head: 8, type: 'open' });
   const P = (x0, z0, x1, z1, ops, n) => wall(x0, z0, x1, z1, TI, H, ops, mInt, int, n);
-  P(10.67, 30.8, 17.0, 30.8, [], 'Master_WIC1_N');
-  P(20.6, 30.8, 28.64, 30.8, [], 'Master_WIC2_N');
-  P(17.0, 30.8, 17.0, 48.2, [gap(34.5, 3)], 'WIC1_E');
-  P(20.6, 30.8, 20.6, 48.2, [gap(34.5, 3), gap(46, 2.7)], 'WIC2_O_Pasillo');
+  P(10.67, 31.36, 16.51, 31.36, [], 'Master_WIC1_N');
+  P(20.6, 31.36, 28.64, 31.36, [], 'Master_WIC2_N');
+  P(16.51, 31.36, 16.51, 48.51, [gap(34.5, 3)], 'WIC1_E');
+  P(20.6, 31.36, 20.6, 48.51, [gap(34.5, 3), gap(46, 2.7)], 'WIC2_O_Pasillo');
   P(20.6, 41.0, 28.64, 41.0, [], 'WIC2_S');
   P(28.99, 22.33, 28.99, 40.7, [], 'Living_Muro_Acustico');
-  P(10.67, 48.2, 26.4, 48.2, [gap(18.6, 2.7), gap(22.9, 2.5)], 'MasterBath_N');
-  P(14.6, 48.2, 14.6, 53.4, [], 'WC_E');
+  P(10.67, 48.51, 25.45, 48.51, [gap(18.6, 2.7), gap(22.9, 2.5)], 'MasterBath_N');
+  P(16.5, 48.51, 16.5, 53.4, [gap(50.6, 2.6)], 'WC_E');
   P(10.67, 53.4, 12.4, 53.4, [], 'WC_S');
-  P(26.4, 45.6, 35.8, 45.6, [gap(28.8, 2.7)], 'Studio_N');
-  P(26.4, 45.6, 26.4, 59.64, [], 'Studio_O');
+  P(25.45, 45.6, 35.8, 45.6, [gap(28.8, 2.7)], 'Studio_N');
+  P(25.45, 45.6, 25.45, 59.64, [], 'Studio_O');
   P(35.8, 45.6, 35.8, 56.3, [], 'Studio_E_Foyer');
-  P(63.6, 45.8, 63.6, 61.6, [], 'Comedor_Bed2');
+  P(63.6, 45.8, 63.6, 62.2, [], 'Comedor_Bed2');
   P(64.5, 45.8, 93.33, 45.8, [gap(77.7, 2.7), gap(81.8, 2.7)], 'Pasillo_S');
-  P(79.8, 45.8, 79.8, 61.6, [], 'Bed2_Bed3');
-  P(63.6, 48.7, 76.3, 48.7, [gap(70.4, 10)], 'Closet_Bed2');
-  P(84.9, 48.7, 93.33, 48.7, [gap(89.1, 7)], 'Closet_Bed3');
-  P(84.9, 45.8, 84.9, 48.7, [], 'Closet_Bed3_O');
+  P(79.8, 45.8, 79.8, 62.2, [], 'Bed2_Bed3');
+  P(63.6, 48.7, 76.06, 48.7, [gap(70.4, 10)], 'Closet_Bed2');
+  P(83.6, 48.7, 93.33, 48.7, [gap(89.1, 7)], 'Closet_Bed3');
+  P(83.6, 45.8, 83.6, 48.7, [], 'Closet_Bed3_O');
   P(66.0, 22.33, 66.0, 41.0, [gap(25.9, 2.8)], 'Cocina_Despensa');
   P(66.0, 36.6, 72.0, 36.6, [], 'AHU1');
   P(72.0, 22.33, 72.0, 41.0, [], 'Despensa_Cabana');
   P(66.0, 41.0, 93.33, 41.0, [gap(68.8, 3.4), gap(74.0, 2.4), gap(77.3, 3.0), gap(82.25, 4.5), gap(87.5, 3)], 'Pasillo_N');
   P(79.66, 22.33, 79.66, 41.0, [], 'Cabana_Bed4Hall');
-  P(80.0, 26.5, 93.33, 26.5, [gap(81.7, 2.6)], 'Bed4_S');
-  P(86.0, 24.0, 93.33, 24.0, [gap(89.7, 6)], 'Closet_Bed4');
-  P(84.5, 26.5, 84.5, 41.0, [gap(29.7, 2.6), gap(37.4, 2.6)], 'Bath2_Laundry_O');
-  P(84.5, 33.7, 93.33, 33.7, [], 'Bath2_Laundry');
+  P(80.0, 27.55, 93.33, 27.55, [gap(81.7, 2.6)], 'Bed4_S');
+  P(86.0, 24.72, 93.33, 24.72, [gap(89.7, 6)], 'Closet_Bed4');
+  // Walls read from sheets A2A/E1 that the model did not have (24 Dec): hallway piers, closets, AHU and linen closets, shower and WC partitions
+  P(29.3, 40.95, 37.2, 40.95, [], 'Hall_N_1'); P(47.9, 40.95, 51.3, 40.95, [], 'Hall_N_2'); P(55.0, 40.95, 63.6, 40.95, [], 'Hall_N_3');
+  P(35.8, 45.9, 37.3, 45.9, [], 'Hall_S_1'); P(47.9, 45.9, 51.3, 45.9, [], 'Hall_S_2'); P(61.9, 45.9, 63.6, 45.9, [], 'Hall_S_3');
+  P(49.6, 45.9, 49.6, 47.7, [], 'Foyer_Dining_N'); P(49.6, 54.3, 49.6, 56.2, [], 'Foyer_Dining_S');
+  P(12.4, 53.4, 16.6, 53.4, [], 'WC_S2');
+  P(83.6, 24.72, 86.0, 24.72, [], 'Closet_Bed4_O'); P(83.6, 24.72, 83.6, 27.55, [], 'Closet_Bed4_End'); P(75.7, 28.0, 79.6, 28.0, [], 'Cabana_Ducha_S');
+  P(74.9, 37.6, 79.6, 37.6, [], 'Cabana_Closets_N'); P(75.8, 37.6, 75.8, 41.0, [], 'AHU_Closet_O'); P(76.8, 34.1, 76.8, 37.6, [], 'Linen_Cabana_O'); P(76.8, 34.1, 79.6, 34.1, [], 'Linen_Cabana_N');
+  P(75.87, 45.8, 75.87, 48.7, [], 'Closet_Bed2_E');
+
+  P(83.66, 27.55, 83.66, 41.0, [gap(29.7, 2.6), gap(37.4, 2.6)], 'Bath2_Laundry_O');
+  P(83.66, 33.7, 93.33, 33.7, [], 'Bath2_Laundry');
 
 
 
@@ -531,20 +547,20 @@ function buildHouse(THREE) {
   // ===================== PISOS (un material por ambiente para texturizar) =====================
   const flo = G('Pisos_Ambientes');
   const rooms = [
-    ['Master_Suite', 10.67, 28.64, 10.33, 30.8], ['WIC_1', 10.67, 17.0, 30.8, 48.2], ['WIC_2', 20.6, 28.64, 30.8, 41.0],
-    ['Pasillo_Master', 17.0, 20.6, 30.8, 48.2], ['Master_Bath', 10.67, 25.31, 48.2, 64.93], ['Pasillo_Bar_Lavanderia', 20.6, 26.4, 41.0, 48.2],
-    ['Studio', 26.4, 35.8, 45.6, 59.64], ['Foyer', 35.8, 49.34, 45.6, 56.3], ['Comedor', 49.34, 64.5, 45.6, 61.6],
-    ['Hallway', 26.4, 66.0, 40.7, 45.6], ['Hallway_Este', 64.5, 93.33, 41.0, 45.8], ['Living', 28.99, 51.5, 22.33, 40.7],
+    ['Master_Suite', 10.67, 28.64, 10.33, 31.36], ['WIC_1', 10.67, 16.51, 31.36, 48.51], ['WIC_2', 20.6, 28.64, 31.36, 41.0],
+    ['Pasillo_Master', 16.51, 20.6, 31.36, 48.51], ['Master_Bath', 10.67, 25.45, 48.51, 64.93], ['Pasillo_Bar_Lavanderia', 20.6, 25.45, 41.0, 48.51],
+    ['Studio', 25.45, 35.8, 45.6, 59.64], ['Foyer', 35.8, 49.34, 45.6, 56.3], ['Comedor', 49.34, 63.6, 45.6, 62.2],
+    ['Hallway', 25.45, 66.0, 40.7, 45.6], ['Hallway_Este', 64.5, 93.33, 41.0, 45.8], ['Living', 28.99, 51.5, 22.33, 40.7],
     ['Cocina', 51.5, 66.0, 22.33, 40.7], ['Butler_Pantry', 66.0, 72.0, 22.33, 36.6], ['AHU_1', 66.0, 72.0, 36.6, 41.0],
-    ['Cabana_Bath', 72.0, 79.66, 22.33, 41.0], ['Bedroom_4', 80.0, 93.33, 10.33, 26.5], ['Pasillo_Bed4', 80.0, 84.5, 26.5, 41.0],
-    ['Bathroom_2', 84.5, 93.33, 26.5, 35.2], ['Laundry', 84.5, 93.33, 35.2, 41.0], ['Bedroom_2', 64.5, 79.8, 45.8, 61.6],
+    ['Cabana_Bath', 72.0, 79.66, 22.33, 41.0], ['Bedroom_4', 80.0, 93.33, 10.33, 27.55], ['Pasillo_Bed4', 80.0, 83.66, 27.55, 41.0],
+    ['Bathroom_2', 83.66, 93.33, 27.55, 33.7], ['Laundry', 83.66, 93.33, 33.7, 41.0], ['Bedroom_2', 63.6, 79.8, 45.8, 62.2],
     ['Bedroom_3', 79.8, 93.33, 45.8, 64.93], ['Garaje', 110.67, 132.67, 39.5, 60.33], ['Utility', 110.67, 117.9, 35.67, 39.5],
     ['Storage_1', 117.9, 125.5, 35.67, 39.5], ['Storage_2', 125.5, 132.67, 35.67, 39.5],
   ];
   const ext2 = [
     ['Ext_Patio_Cubierto', 29.33, 79.33, 9.66, 21.66], ['Ext_Corredor_Este', 0, 10, 0, 75.33], ['Ext_Corredor_Sur', 10, 29.33, 0, 9.66],
     ['Ext_Corredor_Frente_O', 10, 25.31, 65.6, 75.33], ['Ext_Porche_Entrada', 25.31, 49.34, 60.3, 75.33], ['Ext_Porche_Entrada_Foyer', 36.0, 49.34, 57.0, 60.3],
-    ['Ext_Corredor_Frente_E', 49.34, 79.33, 62.26, 75.33], ['Ext_Porte_Cochere', 94, 110, 35, 57], ['Ext_Losa_Pergola', 94, 110, 9.66, 35],
+    ['Ext_Corredor_Frente_E', 49.34, 79.33, 62.89, 75.33], ['Ext_Porte_Cochere', 94, 110, 35, 57], ['Ext_Losa_Pergola', 94, 110, 9.66, 35],
     ['Ext_Pad_Equipos', 133.34, 137.33, 37, 61], ['Ext_Pad_AC', 121.5, 132.4, 31.6, 35],
   ];
   const floor = (n, x0, x1, z0, z1, m, y) => {
@@ -561,58 +577,88 @@ function buildHouse(THREE) {
 
 </script>
 <script>const PL_ROOMS=[
- ['Master_Suite','Master Bedroom',10.67,28.64,10.33,30.8],['Pasillo_Master','Master Hall',17.0,20.6,30.8,48.2],['Pasillo_Bar_Lavanderia','Master Bar',20.6,26.4,41.0,48.2],
- ['Master_Bath','Master Bath',10.67,25.31,48.2,64.93],['Studio','Studio',26.4,35.8,45.6,59.64],['Foyer','Foyer',35.8,49.34,45.6,56.3],
- ['Comedor','Dining',49.34,63.4,45.6,61.6],['Hallway','Hallway',26.4,66.0,40.7,45.6],['Hallway_Este','East Hallway',64.5,93.33,41.0,45.8],
+ ['Master_Suite','Master Bedroom',10.67,28.64,10.33,31.17],['Pasillo_Master','Master Hall',16.7,20.6,31.36,48.32],['Pasillo_Bar_Lavanderia','Master Bar',20.6,26.4,41.0,48.2],
+ ['Master_Bath','Master Bath',10.67,25.31,48.7,64.93],['Studio','Studio',25.65,35.8,45.6,59.64],['Foyer','Foyer',35.8,49.34,45.6,56.3],
+ ['Comedor','Dining',49.34,63.4,45.6,62.2],['Hallway','Hallway',26.4,66.0,40.7,45.6],['Hallway_Este','East Hallway',64.5,93.33,41.0,45.8],
  ['Living','Living Room',28.99,51.5,22.33,40.7],['Cocina','Kitchen',51.5,66.0,22.33,40.7],['Butler_Pantry','Butler Pantry',66.0,72.0,22.33,36.6],
- ['Cabana_Bath','Cabana Bath',72.0,79.66,22.33,41.0],['Bedroom_4','Bedroom 4',80.0,93.33,10.33,24.0],['Pasillo_Bed4','Bedroom 4 Hall',80.0,84.5,26.5,41.0],
- ['Bathroom_2','Bathroom 2',84.5,93.33,26.5,33.7],['Laundry','Laundry',84.5,93.33,33.7,41.0],['Bedroom_2','Bedroom 2',63.8,79.8,48.7,61.6],
+ ['Cabana_Bath','Cabana Bath',72.0,79.66,22.33,41.0],['Bedroom_4','Bedroom 4',80.0,93.33,10.33,24.53],['Pasillo_Bed4','Bedroom 4 Hall',80.0,83.47,27.74,41.0],
+ ['Bathroom_2','Bathroom 2',83.85,93.33,27.74,33.7],['Laundry','Laundry',83.85,93.33,33.7,41.0],['Bedroom_2','Bedroom 2',63.8,79.8,48.7,62.2],
  ['Bedroom_3','Bedroom 3',79.8,93.33,48.7,64.93],['Garaje','Garage',110.67,132.67,39.5,60.33],['Covered_Patio','Covered Patio',29.33,79.33,10.33,21.66]];</script>
-<script>// Plumbing: fixtures placed from A2A, sizes and fixture units from the riser diagrams on P1, shower detail from P2. Pipe routes are an estimate.
+<script>// Plumbing. Connections, pipe sizes and fixture units follow the two riser diagrams on sheet P1; fixture positions come from A2A; the shower detail from P2.
+// P1 is not a plan, so the route of each pipe in plan is an estimate. Groups below are the groups drawn on the risers.
 (function(){
 const rooms=PL_ROOMS, roomOf=(x,z)=>{ let r=rooms.find(q=>x>=q[2]&&x<=q[3]&&z>=q[4]&&z<=q[5]); if(r) return r; let b=null,bd=1e9; rooms.forEach(q=>{ const d=Math.max(q[2]-x,0,x-q[3])+Math.max(q[4]-z,0,z-q[5]); if(d<bd){ bd=d; b=q; } }); return b; };
-const T={ WC:{n:'Water closet',dr:3,cw:'1/2"',hw:'',fu:'2.2 CW',c:'#6b4fa8',rough:'Supply 6" AFF · flange 12" off finished wall'},
-  LAV:{n:'Lavatory',dr:2,cw:'1/2"',hw:'1/2"',fu:'0.5 CW · 0.5 HW',c:'#1f6fd0',rough:'Drain 18" AFF · supplies 21" AFF'},
-  SH:{n:'Shower',dr:2,cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#0e8f8f',rough:'Valve 48" AFF · head 80" AFF · anti-scald valve'},
-  TUB:{n:'Tub',dr:2,cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#0e8f8f',rough:'Freestanding: filler per fixture spec'},
-  SNK:{n:'Sink',dr:2,cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#d9822b',rough:'Drain 18" AFF · supplies 21" AFF'},
-  WM:{n:'Clothes washer',dr:2,cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#d9822b',rough:'Outlet box 42" AFF · 2" standpipe'},
-  HB:{n:'Hose bibb',dr:0,cw:'1/2"',hw:'',fu:'2.5 CW',c:'#2e9e5b',rough:'24" above grade, exterior wall'},
-  REF:{n:'Refrigerator ice maker',dr:0,cw:'1/2"',hw:'',fu:'0.5 CW',c:'#2e9e5b',rough:'Recessed box behind the refrigerator'} };
-const F=[[12.0,50.6,'WC','Master WC'],[17.0,58.0,'TUB','Master tub'],[12.6,60.5,'SH','Master shower'],[24.1,55.3,'LAV','Master vanity 1'],[24.1,62.0,'LAV','Master vanity 2'],
- [91.5,32.6,'WC','Bathroom 2 WC'],[86.4,34.3,'LAV','Bathroom 2 vanity'],[91.4,28.1,'SH','Bathroom 2 shower'],[77.0,29.5,'WC','Cabana WC'],[78.2,33.0,'LAV','Cabana vanity'],[73.8,24.9,'SH','Cabana shower'],
- [92.2,37.0,'WM','Washer'],[85.6,39.6,'SNK','Laundry sink'],[57.3,23.2,'SNK','Kitchen sink + dishwasher'],[56.0,32.7,'SNK','Island sink'],[69.0,23.6,'SNK','Pantry veggie sink'],[30.4,11.6,'SNK','Summer kitchen sink'],
- [65.6,37.6,'REF','Refrigerator'],[10.0,43.6,'HB','Hose bibb west'],[79.5,66.0,'HB','Hose bibb front'],[80.0,9.7,'HB','Hose bibb rear']];
-const MZ=43.4, CWZ=42, HWZ=42.6, Y=-1.1;
-const IT=F.map((f,i)=>{ const t=T[f[2]], o={i,x:f[0],z:f[1],t:f[2],T:t,name:f[3],tag:'P-'+(i+1)}; o.room=roomOf(o.x,o.z); o.inside=o.x>=o.room[2]&&o.x<=o.room[3]&&o.z>=o.room[4]&&o.z<=o.room[5]; o.drLen=t.dr?Math.ceil(Math.abs(o.z-MZ)+1.5):0; o.cwLen=Math.ceil(Math.abs(o.z-CWZ)+2.5); o.hwLen=t.hw?Math.ceil(Math.abs(o.z-HWZ)+2.5):0; return o; });
-const VENTS=[[24.1,58.6,'Master bath'],[12.0,51.6,'Master WC'],[91.5,31.0,'Bathroom 2'],[77.0,31.0,'Cabana bath'],[57.3,22.6,'Kitchen'],[92.2,38.4,'Laundry']];
-const WH=[114.5,37.5], TK=[22.5,46.9], WELL=[122,22], SEPTIC=[-19,MZ];
-let gSan,gV,gC,gHt;
-window.MEP={ rooms, items:IT, targetY:0, below:true, houseOpacity:0.28,
-  legend:[['#8a8f98','Sanitary drain (PVC)'],['#c9ced6','Vent to roof'],['#2f7fe0','Cold water'],['#d64545','Hot water'],['#6b4fa8','Water closet'],['#1f6fd0','Lavatory'],['#0e8f8f','Shower / tub'],['#d9822b','Sink / washer'],['#5b6470','Water heater']],
-  layers:[['Sanitary',on=>{ gSan.visible=on; }],['Vents',on=>{ gV.visible=on; }],['Cold',on=>{ gC.visible=on; }],['Hot',on=>{ gHt.visible=on; }],['Roof',on=>MEPH.roof(on)]],
+const T={ WC:{n:'Water closet',dr:3,arm:'3"',cw:'1/2"',hw:'',fu:'2.2 CW',c:'#6b4fa8',rough:'Supply 6" AFF · flange 12" off finished wall'},
+  LAV:{n:'Lavatory',dr:2,arm:'1-1/2" arm to 2"',cw:'1/2"',hw:'1/2"',fu:'0.5 CW · 0.5 HW',c:'#1f6fd0',rough:'Drain 18" AFF · supplies 21" AFF'},
+  SH:{n:'Shower',dr:2,arm:'2"',cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#0e8f8f',rough:'Valve 48" AFF · head 80" AFF · anti-scald valve'},
+  TUB:{n:'Tub',dr:2,arm:'2"',cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#0e8f8f',rough:'Freestanding: filler per fixture spec'},
+  SNK:{n:'Sink',dr:2,arm:'2"',cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#d9822b',rough:'Drain 18" AFF · supplies 21" AFF'},
+  WM:{n:'Clothes washer',dr:2,arm:'2" standpipe',cw:'1/2"',hw:'1/2"',fu:'1.0 CW · 1.0 HW',c:'#d9822b',rough:'Outlet box 42" AFF'},
+  HB:{n:'Hose bibb',dr:0,arm:'none',cw:'3/4"',hw:'',fu:'2.5 CW',c:'#2e9e5b',rough:'24" above grade, exterior wall'},
+  DW:{n:'Dishwasher',dr:0,arm:'into the kitchen sink 2" branch',cw:'',hw:'1/2"',fu:'part of kitchen group 1.9 HW',c:'#d9822b',rough:'Supply and drain inside the sink cabinet'},
+  REF:{n:'Refrigerator ice maker',dr:0,arm:'none',cw:'1/2"',hw:'',fu:'0.5 CW',c:'#2e9e5b',rough:'Recessed box behind the refrigerator'} };
+// group: M master (fed hot by the 27 kW tankless), B2 bathroom 2 + laundry, CB cabana bath, K kitchen group
+const F=[[12.0,50.6,'WC','Master WC','M'],[17.0,58.0,'TUB','Master tub','M'],[12.6,60.5,'SH','Master shower (2 valves)','M'],[24.1,55.3,'LAV','Master vanity 1','M'],[24.1,62.0,'LAV','Master vanity 2','M'],
+ [30.4,11.6,'SNK','Summer kitchen sink','R','aav'],[10.0,43.6,'HB','Hose bibb west','M'],
+ [91.5,32.6,'WC','Bathroom 2 WC','B2'],[86.4,34.3,'LAV','Bathroom 2 vanity','B2'],[91.4,28.1,'SH','Bathroom 2 shower','B2'],[92.2,37.0,'WM','Washer','B2'],[85.6,39.6,'SNK','Laundry sink','B2','1-1/2" to group 2" VTR'],[80.0,9.7,'HB','Hose bibb rear','B2'],
+ [77.0,29.5,'WC','Cabana WC','CB'],[78.2,33.0,'LAV','Cabana vanity','CB'],[73.8,24.9,'SH','Cabana shower','CB'],
+ [57.3,23.2,'SNK','Kitchen sink','K','aav'],[56.0,32.7,'SNK','Island sink','K','aav'],[69.0,23.6,'SNK','Pantry veggie sink','K','joins the kitchen sink branch'],[65.6,37.6,'REF','Refrigerator','K'],
+ [79.5,66.0,'HB','Hose bibb front','E'],[112.0,35.3,'HB','Hose bibb at service entry','E'],
+ [59.5,23.2,'DW','Dishwasher','K','with the kitchen sink 2" AAV']];
+const GR={M:{bx:14.6,n:'Master bath group',fu:'tankless 27 kW · 3/4" CW and HW'},B2:{bx:88.8,n:'Bathroom 2 + laundry',fu:'1.5 FU HW · 2.7 FU CW + washer · 3/4" CW and HW'},CB:{bx:75.6,n:'Cabana bath',fu:'1.5 FU HW · 2.7 FU CW · 3/4" CW and HW'},K:{bx:61.0,n:'Kitchen group',fu:'3/4" CW and HW · sink + DW 1.9 FU HW, 1.0 FU CW · each other sink 1.0 / 1.0'},R:{bx:22.5,n:'Remote sink',fu:'1/2" CW and 1/2" HW from the tankless'},E:{bx:96,n:'Exterior'}};
+const SKIP={E:1,R:1}, MCZ=44.4, MZ=43.4, CWZ=42, HWZ=42.6, RTZ=41.5, YS=-1.1, YC=-0.75, YH=-0.55, WH=[114.5,37.5], TK=[22.5,46.9], WELL=[122,22], SEPTIC=[-19,MZ];
+const IT=F.map((f,i)=>{ const t=T[f[2]], o={i,x:f[0],z:f[1],t:f[2],T:t,name:f[3],g:f[4],aav:f[5]==='aav',vent:f[5]==='aav'?'2" AAV':(f[5]||(t.dr?'group 2" VTR':'')),tag:'P-'+(i+1)}; o.room=roomOf(o.x,o.z); o.inside=o.x>=o.room[2]&&o.x<=o.room[3]&&o.z>=o.room[4]&&o.z<=o.room[5]; return o; });
+// ---- network: every segment is [a, b, size in inches, system] so the same list draws the 3D and feeds the takeoff
+const SEG=[]; const S=(a,b,d,s)=>{ SEG.push({a,b,d,s,len:Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])}); };
+// sanitary: 4" building drain under the hallway, flowing west to the cleanout and the septic tank
+S([GR.B2.bx,YS,MZ],[GR.CB.bx,YS,MZ],3,'san'); S([GR.CB.bx,YS,MZ],[6.5,YS-0.3,MZ],4,'san'); S([6.5,YS-0.3,MZ],[SEPTIC[0]+4.5,YS-0.6,MZ],4,'san');
+Object.keys(GR).forEach(k=>{ if(SKIP[k]) return; const g=GR[k], fx=IT.filter(f=>f.g===k&&f.T.dr); if(!fx.length) return; const zs=fx.map(f=>f.z), far=Math.abs(Math.min(...zs)-MZ)>Math.abs(Math.max(...zs)-MZ)?Math.min(...zs):Math.max(...zs), hasWC=fx.some(f=>f.t==='WC');
+  S([g.bx,YS,far],[g.bx,YS,MZ],hasWC?3:(k==='K'?3:2),'san'); fx.forEach(f=>{ S([f.x,YS,f.z],[g.bx,YS,f.z],f.T.dr,'san'); S([f.x,YS,f.z],[f.x,0.1,f.z],f.T.dr,'san'); }); });
+// remote sink: its own 2" drain with an AAV, joining the 4" drain after the master branch and before the cleanout; 1/2" cold and hot from the tankless
+{ const f=IT.find(q=>q.g==='R'); S([f.x,YS,f.z],[8.6,YS,f.z],2,'san'); S([8.6,YS,f.z],[8.6,YS,MZ],2,'san'); S([f.x,YS,f.z],[f.x,0.1,f.z],2,'san');
+  S([TK[0]+0.5,YC,TK[1]],[TK[0]+0.5,YC,f.z],0.5,'cw'); S([TK[0]+0.5,YC,f.z],[f.x+0.3,YC,f.z],0.5,'cw'); S([f.x+0.3,YC,f.z],[f.x+0.3,1.7,f.z],0.5,'cw');
+  S([TK[0]-0.1,YH,TK[1]+0.3],[TK[0]-0.1,YH,f.z+0.4],0.5,'hw'); S([TK[0]-0.1,YH,f.z+0.4],[f.x-0.3,YH,f.z+0.4],0.5,'hw'); S([f.x-0.3,YH,f.z+0.4],[f.x-0.3,1.7,f.z+0.4],0.5,'hw'); }
+// vents: three 2" vents through the roof (one per bath group) and air admittance valves at the sinks, as drawn
+const VTR=[[GR.M.bx,58.6,'Master bath'],[GR.B2.bx,31.0,'Bathroom 2 + laundry'],[GR.CB.bx,30.5,'Cabana bath']]; VTR.forEach(v=>S([v[0],0,v[1]],[v[0],16.5,v[1]],2,'vent'));
+// cold water: 1-1/4" from the well, 1" main to both wings, 3/4" to each group, 1/2" to each fixture
+S([WELL[0],YC,WELL[1]],[WH[0],YC,WH[1]],1.25,'cw'); S([WH[0],YC,WH[1]],[96,YC,CWZ],1,'cw'); S([96,YC,CWZ],[GR.CB.bx+0.4,YC,CWZ],1,'cw'); S([GR.CB.bx+0.4,YC,CWZ],[GR.K.bx+0.4,YC,CWZ],0.75,'cw');
+// the master side has its own 1" cold line from the corner by the heater, as P1 draws it
+S([96,YC,CWZ],[96,YC,MCZ],1,'cw'); S([96,YC,MCZ],[GR.M.bx+0.4,YC,MCZ],1,'cw'); S([TK[0],YC,MCZ],[TK[0],YC,TK[1]],0.75,'cw'); S([TK[0],YC,TK[1]],[TK[0],1.5,TK[1]],0.75,'cw');
+// hot water: tank heater feeds the east side through a 1" main with a 1/2" return and pump; the tankless feeds the master group
+S([WH[0],YH,WH[1]+0.5],[96,YH,HWZ],1,'hw'); S([96,YH,HWZ],[GR.CB.bx-0.4,YH,HWZ],1,'hw'); S([GR.CB.bx-0.4,YH,HWZ],[GR.K.bx-0.4,YH,HWZ],0.75,'hw'); S([GR.K.bx-0.4,YH,RTZ],[96,YH,RTZ],0.5,'ret'); S([96,YH,RTZ],[WH[0]+0.6,YH,WH[1]+0.5],0.5,'ret'); S([GR.K.bx-0.4,YH,HWZ],[GR.K.bx-0.4,YH,RTZ],0.5,'ret');
+S([TK[0],1.5,TK[1]+0.3],[TK[0],YH,TK[1]+0.3],0.75,'hw'); S([TK[0],YH,TK[1]+0.3],[GR.M.bx-0.4,YH,TK[1]+0.3],0.75,'hw');
+Object.keys(GR).forEach(k=>{ if(SKIP[k]) return; const g=GR[k], fx=IT.filter(f=>f.g===k), zs=fx.map(f=>f.z), cz=k==='M'?MCZ:CWZ, z0=Math.min(...zs,cz), z1=Math.max(...zs,cz);
+  S([g.bx+0.4,YC,z0],[g.bx+0.4,YC,z1],0.75,'cw'); const hx=fx.filter(f=>f.T.hw); if(hx.length){ const hs=hx.map(f=>f.z), src=k==='M'?TK[1]+0.3:HWZ; S([g.bx-0.4,YH,Math.min(...hs,src)],[g.bx-0.4,YH,Math.max(...hs,src)],0.75,'hw'); }
+  fx.forEach(f=>{ const d=f.t==='HB'?0.75:0.5, top=f.t==='HB'?2:1.7; if(f.T.cw){ S([g.bx+0.4,YC,f.z],[f.x+0.3,YC,f.z],d,'cw'); S([f.x+0.3,YC,f.z],[f.x+0.3,top,f.z],d,'cw'); } if(f.T.hw){ S([g.bx-0.4,YH,f.z],[f.x-0.3,YH,f.z],0.5,'hw'); S([f.x-0.3,YH,f.z],[f.x-0.3,1.7,f.z],0.5,'hw'); } }); });
+IT.filter(f=>f.g==='E').forEach(f=>{ const a=f.x>100?[WH[0],YC,WH[1]]:[f.x,YC,CWZ]; S(a,[f.x,YC,f.z],0.75,'cw'); S([f.x,YC,f.z],[f.x,2,f.z],0.75,'cw'); });
+const COL={san:0x8a8f98,vent:0xc9ced6,cw:0x2f7fe0,hw:0xd64545,ret:0xf0932b}, NAME={san:'PVC DWV',vent:'PVC vent',cw:'cold water',hw:'hot water',ret:'hot water return'};
+const fmt=d=>d===1.25?'1-1/4"':d===0.75?'3/4"':d===0.5?'1/2"':d+'"';
+let grp={};
+window.MEP={ rooms, items:IT, track:{key:'pl',phases:[['ug','Underground'],['rough','Rough-in'],['test','Test + inspection'],['trim','Fixtures set']],
+  steps:[['svc','1-1/4" water service from the well with shut-off'],['drain','4" building drain and 4" cleanout'],['septic','Tie-in to the septic tank'],['wh','50 gal water heater set with pan and expansion tank'],['tk','27 kW tankless set'],['rec','1/2" return loop and recirculation pump'],['vtr','Three 2" vents through the roof, flashed'],['aav','Air admittance valves accessible'],['ins','R-3 insulation on hot water piping'],['final','Final inspection']]}, targetY:0, below:true, houseOpacity:0.28,
+  legend:[['#8a8f98','Sanitary drain'],['#c9ced6','Vent through roof'],['#2f7fe0','Cold water'],['#d64545','Hot water'],['#f0932b','Hot water return'],['#6b4fa8','Water closet'],['#1f6fd0','Lavatory'],['#0e8f8f','Shower / tub'],['#d9822b','Sink / washer'],['#111827','Air admittance valve / cleanout'],['#5b6470','Water heater']],
+  layers:[['Sanitary',on=>{ grp.san.visible=on; }],['Vents',on=>{ grp.vent.visible=on; }],['Cold',on=>{ grp.cw.visible=on; }],['Hot',on=>{ grp.hw.visible=on; grp.ret.visible=on; }],['Roof',on=>MEPH.roof(on)]],
   mark:g=>({x:g.x,z:g.z,inside:g.inside,c:g.T.c}),
   roomLine:(r,it)=>`${it.length} fixture${it.length>1?'s':''}`,
-  roomTable:(r,it,H)=>H.tbl(['Tag','Fixture','Drain','Cold','Hot','Fixture units','From W wall','From N wall','Rough-in (standard)'],it.map(g=>[g.tag,g.name,g.T.dr?g.T.dr+'"':'none',g.T.cw,g.T.hw||'none',g.T.fu,g.inside?H.ft(g.x-r[2]):'exterior',g.inside?H.ft(g.z-r[4]):'exterior',g.T.rough])),
-  build3d(H){ gSan=H.group(); gV=H.group(); gC=H.group(); gHt=H.group(); const S=0x8a8f98;
-    H.tube([8,Y-0.5,MZ],[94,Y-0.2,MZ],4/24,S,gSan); H.tube([8,Y-0.5,MZ],[SEPTIC[0]+4.5,Y-0.8,MZ],4/24,S,gSan); H.box(9,5,5.5,0x6e6a62,SEPTIC[0],-2.6,SEPTIC[1],gSan);
-    IT.forEach(g=>{ const col=parseInt(g.T.c.slice(1),16); H.box(1.3,0.18,1.3,col,g.x,0.12,g.z); if(g.T.dr){ const r=g.T.dr/24; H.tube([g.x,Y,g.z],[g.x,Y-0.35,MZ],r,S,gSan); H.tube([g.x,Y,g.z],[g.x,0.1,g.z],r,S,gSan); }
-      if(g.t==='HB'){ H.tube([g.x,Y,CWZ],[g.x,Y,g.z],0.05,0x2f7fe0,gC); H.tube([g.x,Y,g.z],[g.x,2,g.z],0.05,0x2f7fe0,gC); return; }
-      H.tube([g.x+0.3,Y,CWZ],[g.x+0.3,Y,g.z],0.05,0x2f7fe0,gC); H.tube([g.x+0.3,Y,g.z],[g.x+0.3,1.7,g.z],0.05,0x2f7fe0,gC);
-      if(g.T.hw){ H.tube([g.x-0.3,Y+0.25,HWZ],[g.x-0.3,Y+0.25,g.z],0.05,0xd64545,gHt); H.tube([g.x-0.3,Y+0.25,g.z],[g.x-0.3,1.7,g.z],0.05,0xd64545,gHt); } });
-    VENTS.forEach(v=>{ H.tube([v[0],0,v[1]],[v[0],16.5,v[1]],2/24,0xc9ced6,gV); });
-    H.box(1.2,3.5,1.2,0x5b6470,WELL[0],0.55,WELL[1],gC); H.tube([WELL[0],Y,WELL[1]],[WH[0],Y,WH[1]],1.25/24*1.6,0x2f7fe0,gC); H.tube([WH[0],Y,WH[1]],[96,Y,CWZ],0.09,0x2f7fe0,gC); H.tube([96,Y,CWZ],[10,Y,CWZ],0.09,0x2f7fe0,gC);
-    H.tube([WH[0],Y+0.25,WH[1]+0.5],[96,Y+0.25,HWZ],0.08,0xd64545,gHt); H.tube([96,Y+0.25,HWZ],[10.8,Y+0.25,HWZ],0.08,0xd64545,gHt);
-    const wh=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5,20),new THREE.MeshLambertMaterial({color:0x5b6470})); wh.position.set(WH[0],2.6,WH[1]); H.scene.add(wh); H.box(1.4,2,0.5,0x5b6470,TK[0],2,TK[1]); },
-  sections(H){ const sum=(k)=>IT.reduce((a,g)=>a+g[k],0), byT={}; IT.forEach(g=>{ byT[g.T.n]=(byT[g.T.n]||0)+1; }); const dr={}; IT.forEach(g=>{ if(g.T.dr){ const k=g.T.dr+'" PVC DWV branch'; dr[k]=(dr[k]||0)+g.drLen; } });
-    return [{id:'sec_sys',label:'System',html:'<h2>System (sheet P1)</h2><h3>Water service and heaters</h3>'+H.tbl(['Item','Size / data','Note'],[['Domestic supply from well pump','1-1/4" CW','Shut-off valve at entry'],['Design load','34.1 WSFU · 24.61 GPM','Sizes based on 50 to 60 psi inlet and 241 ft equivalent longest run'],['Tank water heater','50 gallon, 1" CW in and 1" HW out','In the utility room, with pan and relief line to exterior'],['Tankless water heater','27 kW electric','Under the master bar counter (A2A)'],['Hot water recirculation','1/2" HW return, Taco #006 pump or equal','Pump senses demand and shuts off at temperature'],['Pipe insulation','R-3 on hot water piping','Per FBC R403.5.3'],['Supplies at single fixtures','1/2" CW and HW unless noted','Kitchen group 3/4"']])+
-      '<h3>Sanitary</h3>'+H.tbl(['Item','Size','Note'],[['Building drain to septic','4"','With 4" cleanout; septic location per survey'],['Water closets','3"',''],['Lavatories, showers, tub, sinks, washer','2" (1-1/2" trap arms at lavatories)',''],['Vents through roof','2" VTR','One per bath group'],['Air admittance valves','2" AAV','At island and remote sinks, as drawn on the riser']])+
-      '<h3>Showers (sheet P2)</h3><p class="note">All wet areas get 1/2" cement board or equal. Shower pan: sloped mortar bed reinforced with 2x2 welded wire mesh over a waterproof membrane, reinforced concrete curb bonded to the slab. Tile to at least 72" above the drain. Anti-scald valves at every tub and shower. Glass enclosures: safety glazing, door opening 22" minimum.</p>'+
-      '<h3>Foundation notes that affect rough-in</h3><p class="note">Any pipe through a foundation wall needs a relieving arch or a sleeve two pipe sizes larger. Trenches parallel to footings must stay outside a 45° line down from the bottom edge of the footing.</p>'+
-      '<h3>What is and is not from the plans</h3><p class="note">From P1: every fixture, pipe sizes, fixture units, heaters, recirculation, vents and cleanout. From A2A: where each fixture sits. Not on the plans: the route of each pipe. Here the drains run under the slab to one 4" line under the hallway and the water lines run beside it; the plumber sets the real routes. Rough-in heights are trade standards, to be checked against each fixture cut sheet. Hose bibb positions are approximate.</p>'},
+  roomTable:(r,it,H)=>H.tbl(['Tag','Fixture','Group on P1','Drain','Vent','Cold','Hot','Hot from','Fixture units','From W wall','From N wall','Rough-in (standard)'],it.map(g=>[g.tag,g.name,GR[g.g].n,g.T.arm,g.vent,g.T.cw,g.T.hw||'none',g.T.hw?(g.g==='M'||g.g==='R'?'Tankless 27 kW':'50 gal tank'):'',g.T.fu,g.inside?H.ft(g.x-r[2]):'exterior',g.inside?H.ft(g.z-r[4]):'exterior',g.T.rough])),
+  build3d(H){ Object.keys(COL).forEach(k=>{ grp[k]=H.group(); });
+    SEG.forEach(s=>H.tube(s.a,s.b,Math.max(0.045,s.d/24*(s.s==='san'||s.s==='vent'?1:1.5)),COL[s.s],grp[s.s]));
+    IT.forEach(g=>{ H.box(1.3,0.18,1.3,parseInt(g.T.c.slice(1),16),g.x,0.12,g.z); if(g.aav) H.box(0.3,0.45,0.3,0x111827,g.x+0.55,1.9,g.z,grp.vent); });
+    H.box(0.7,0.5,0.7,0x111827,6.5,0.1,MZ,grp.san); H.tube([6.5,YS-0.3,MZ],[6.5,0.1,MZ],4/24,COL.san,grp.san);
+    H.box(9,5,5.5,0x6e6a62,SEPTIC[0],-2.6,SEPTIC[1],grp.san); H.box(1.2,3.5,1.2,0x5b6470,WELL[0],0.55,WELL[1],grp.cw);
+    const wh=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5,20),new THREE.MeshLambertMaterial({color:0x5b6470})); wh.position.set(WH[0],2.6,WH[1]); H.scene.add(wh); H.box(1.4,2,0.5,0x5b6470,TK[0],2.4,TK[1]); H.box(0.5,0.5,0.5,0xf0932b,WH[0]+0.9,0.4,WH[1]+0.5,grp.ret); },
+  sections(H){ const byT={}; IT.forEach(g=>{ byT[g.T.n]=(byT[g.T.n]||0)+1; }); const L={}; SEG.forEach(s=>{ const k=fmt(s.d)+' '+NAME[s.s]; L[k]=(L[k]||0)+s.len; });
+    const ord=Object.keys(L).sort((a,b)=>a.split(' ').slice(1).join(' ').localeCompare(b.split(' ').slice(1).join(' '))||parseFloat(b)-parseFloat(a));
+    return [{id:'sec_sys',label:'System',html:'<h2>System (sheet P1)</h2><h3>How it is connected</h3>'+H.tbl(['Group on the risers','Fixtures','Supply as drawn'],Object.keys(GR).filter(k=>k!=='E').map(k=>[GR[k].n,IT.filter(f=>f.g===k).map(f=>f.name).join(', '),GR[k].fu]))+
+      '<p class="note">Cold: 1-1/4" from the well pump with a shut-off and a hose bibb, then 1" to the house. One 1" line serves bathroom 2 with the laundry and the cabana bath and reduces to 3/4" toward the kitchen; a separate 1" line runs to the master side. 3/4" to each bath group, 1/2" to each single lavatory, water closet, shower and sink. Hot, east side: the 50 gallon tank feeds a 1" main that reduces to 3/4" at the kitchen, with a 1/2" return from the kitchen end back to the tank through the recirculation pump. Hot, master side: the 27 kW tankless takes 3/4" cold, feeds the master bath at 3/4" and one remote sink at 1/2". Sanitary: bathroom 2 and the laundry start the drain at 3"; it becomes 4" where the cabana bath joins, picks up the kitchen sinks, then the 3" master branch and the remote sink, and passes a 4" cleanout before the septic tank.</p>'+
+      '<h3>Water service and heaters</h3>'+H.tbl(['Item','Size / data','Note'],[['Domestic supply from well pump','1-1/4" CW','Shut-off valve at entry'],['Design load','34.1 WSFU · 24.61 GPM','50 to 60 psi inlet, 241 ft equivalent longest run'],['Tank water heater','50 gallon, 1" CW in and 1" HW out','With pan, relief line to exterior and thermal expansion tank'],['Tankless water heater','27 kW electric, 3/4" in and out','Serves the master group'],['Hot water recirculation','1/2" HW return, Taco #006 pump or equal','Senses demand and stops at temperature; aquastat and check valve'],['Pipe insulation','R-3 on hot water piping','Per R403.5.3']])+
+      '<h3>Sanitary and venting</h3>'+H.tbl(['Item','Size','Note'],[['Building drain to septic','4"','4" cleanout before the exit; septic location per survey'],['Water closets','3"',''],['Lavatories','1-1/2" trap arm into 2"',''],['Showers, tub, sinks, washer','2"',''],['Building drain, first stretch','3"','From bathroom 2 and the laundry to the cabana bath'],['Vents through roof','2" VTR','Three, one per bath group; 1-1/2" vent from the laundry sink'],['Air admittance valves','2" AAV','Three: kitchen sink with dishwasher, one more kitchen-side sink, and the remote sink'],['Dishwasher','into the kitchen sink branch','Shares the 2" AAV']])+
+      '<h3>Showers (sheet P2)</h3><p class="note">Wet areas: 1/2" cement board or equal. Shower pan: sloped mortar bed with 2x2 welded wire mesh over a waterproof membrane, reinforced concrete curb bonded to the slab. Anti-scald valves at every tub and shower.</p>'+
+      '<h3>What is and is not from the plans</h3><p class="note">From P1: which fixtures hang on which branch, every pipe size, fixture units, the two heaters, the return loop, vents, air admittance valves and the cleanout. From A2A: where each fixture sits. Not on the plans: the route of each pipe in plan, so branch positions and all lengths are estimates and the plumber sets the real routes. Drawn under the slab; P1 does not say whether water lines run under the slab or overhead. P1 draws five sinks without naming them. Taken here as: laundry sink by the washer; kitchen sink with the dishwasher sharing a branch with the pantry sink; island sink on its own with an AAV; and the remote sink off the tankless as the summer kitchen sink, which could be the master bar sink instead. P1 draws four hose bibbs; their positions here are approximate. Septic tank position is schematic. Rough-in heights are trade standards.</p>'},
      {id:'sec_take',label:'Takeoff',sheet:'full',html:'<h2>Plumbing takeoff</h2><h3>Fixtures (counted on P1 and A2A)</h3>'+H.tbl(['Fixture','Qty'],Object.keys(byT).map(k=>[k,byT[k]]))+
-      '<h3>Pipe (estimate)</h3>'+H.tbl(['Pipe','Length','With 10% waste'],[['4" PVC building drain',(94-8)+31+' ft',H.up5(((94-8)+31)*1.1)+' ft'],...Object.keys(dr).sort().map(k=>[k,dr[k]+' ft',H.up5(dr[k]*1.1)+' ft']),['2" PVC vent to roof',VENTS.length*17+' ft',H.up5(VENTS.length*17*1.1)+' ft'],['1-1/4" cold water service, well to heater','20 ft','25 ft'],['3/4" to 1" cold main','105 ft','120 ft'],['3/4" hot main','105 ft','120 ft'],['1/2" cold branches',sum('cwLen')+' ft',H.up5(sum('cwLen')*1.1)+' ft'],['1/2" hot branches',sum('hwLen')+' ft',H.up5(sum('hwLen')*1.1)+' ft'],['1/2" hot water return','105 ft','120 ft']])+
-      '<h3>Other</h3>'+H.tbl(['Item','Qty'],[['4" cleanout',1],['2" air admittance valve','per riser, verify count'],['Anti-scald shower / tub valve',4],['Water heater 50 gal with pan',1],['Tankless heater 27 kW',1],['Recirculation pump',1],['Washer outlet box',1],['Ice maker box',1]])}]; } };
+      '<h3>Pipe by size (estimate)</h3>'+H.tbl(['Pipe','Length','With 10% waste'],ord.map(k=>[k,Math.ceil(L[k])+' ft',H.up5(L[k]*1.1)+' ft']))+
+      '<h3>Other</h3>'+H.tbl(['Item','Qty'],[['4" cleanout',1],['2" vent through roof with flashing',VTR.length],['2" air admittance valve',IT.filter(f=>f.aav).length],['Dishwasher connection',1],['Anti-scald shower / tub valve',5],['Water heater 50 gal with pan and expansion tank',1],['Tankless heater 27 kW',1],['Recirculation pump with aquastat and check valve',1],['Washer outlet box',1],['Ice maker box',1],['Hose bibb',IT.filter(f=>f.t==='HB').length]])+
+      '<h3>How lengths were estimated</h3><p class="note">Measured along the pipes as drawn here: one branch line per group, a short arm to each fixture and a riser at each fixture. These are not the plumber\'s routes.</p>'}]; } };
 })();
 </script>
 <script>// Shared shell for the MEP pages: full-screen 3D, sliding panel, gliding camera, room focus, 3D thumbnails.
@@ -649,7 +695,9 @@ window.MEPH=H;
 function build(){ const bar=$('bar'), main=$('main');
   const mk=(txt,fn,on)=>{ const b=document.createElement('button'); b.textContent=txt; if(on) b.className='on'; b.onclick=()=>{ bar.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); fn(); }; bar.appendChild(b); };
   mk('All',()=>{ iso(); setSheet('peek'); },true);
-  const extra=C.sections(H); extra.forEach(s=>mk(s.label,()=>{ if(curRoom) iso(); setSheet(s.sheet||'half'); toSec(s.id); }));
+  const extra=C.sections(H); if(C.track){ const T=C.track, rs=C.rooms.filter(r=>C.items.some(g=>g.room===r)), cb=(c,id,k)=>`<input type="checkbox" data-c="${c}" data-id="${id}" data-k="${k}" aria-label="${k}">`; T.rs=rs;
+    extra.push({id:'sec_trk',label:'Progress',sheet:'full',html:'<h2>Progress</h2><p class="note" id="trkState">Loading saved progress.</p><div id="prog"></div><h3>By room</h3>'+tbl(['Room'].concat(T.phases.map(p=>p[1])),rs.map(r=>[r[1]].concat(T.phases.map(p=>cb('rooms',r[0],p[0])))))+'<h3>System</h3>'+tbl(['Step','Done'],T.steps.map(p=>[p[1],cb('steps',p[0],'done')]))}); }
+  extra.forEach(s=>mk(s.label,()=>{ if(curRoom) iso(); setSheet(s.sheet||'half'); toSec(s.id); }));
   C.rooms.forEach(r=>{ const it=C.items.filter(g=>g.room===r); if(!it.length) return; mk(r[1]+' · '+it.length,()=>{ fly(r); setSheet('half'); toSec('r_'+r[0]); });
     const sec=document.createElement('section'); sec.className='room'; sec.id='r_'+r[0];
     sec.innerHTML=`<h2>${r[1]}</h2><p class="cnt">${C.roomLine(r,it)} · room ${ft(r[3]-r[2])} × ${ft(r[5]-r[4])}</p><div class="mini"><img class="m3d" data-room="${r[0]}" alt="3D view of ${r[1]}">`+(C.sheet?`<div class="kpw" hidden>${keyPlan(r,it.map(C.mark))}</div>`:'')+`<div class="mt"><button class="see" data-fly="${r[0]}">Open in 3D</button>`+(C.sheet?`<button class="see" data-flip="1">${C.sheetName} plan with dimensions</button>`:'')+`</div></div>`+C.roomTable(r,it,H);
@@ -668,9 +716,20 @@ function init3d(){ const box=$('v3d'); ren=new THREE.WebGLRenderer({antialias:tr
     H.sheet=on=>{ under.visible=on; house.root.traverse(o=>{ if(o.isMesh&&/^Piso_/.test(o.name||'')) o.visible=!on; }); }; }
   ctl.addEventListener('change',()=>{ if(dirty<2) dirty=2; }); ['click','input','change','pointerup'].forEach(e=>document.addEventListener(e,()=>{ dirty=40; },true));
   instant=true; iso(); instant=false; resize(); addEventListener('resize',resize); (function loop(){ requestAnimationFrame(loop); camStep(performance.now()); ctl.update(); if(dirty>0){ dirty--; ren.render(scene,cam); } })(); setTimeout(makeThumbs,350); }
+// Progress: saved with the page when the Claude database is there, otherwise on this device.
+function track(){ const T=C.track; if(!T) return; const st={rooms:{},steps:{}}, LS='kf_trk_'+T.key; let db=null; const msg=t=>{ $('trkState').textContent=t; };
+  const css=document.createElement('style'); css.textContent='.lay button{min-height:36px}#sec_trk input{width:24px;height:24px;accent-color:#192f59}#sec_trk td{vertical-align:middle}'; document.head.appendChild(css);
+  function paint(){ document.querySelectorAll('#sec_trk input[data-c]').forEach(i=>{ i.checked=!!((st[i.dataset.c][i.dataset.id]||{})[i.dataset.k]); }); const n=T.rs.length, sd=T.steps.filter(p=>(st.steps[p[0]]||{}).done).length;
+    $('prog').innerHTML=T.phases.map(p=>{ const c=T.rs.filter(r=>(st.rooms[r[0]]||{})[p[0]]).length; return `<div class="pb"><i style="width:${Math.round(100*c/n)}%"></i><span>${p[1]}: ${c} of ${n} rooms</span></div>`; }).join('')+`<div class="pb"><i style="width:${Math.round(100*sd/T.steps.length)}%"></i><span>System steps: ${sd} of ${T.steps.length}</span></div>`; }
+  function local(){ try{ const v=JSON.parse(localStorage.getItem(LS)||'null'); if(v){ st.rooms=v.rooms||{}; st.steps=v.steps||{}; } msg('Progress is saved on this device only.'); }catch(e){ msg('Progress cannot be saved in this view.'); } paint(); }
+  function keep(){ try{ localStorage.setItem(LS,JSON.stringify(st)); }catch(e){ msg('Could not save the last change on this device.'); } }
+  document.addEventListener('change',ev=>{ const i=ev.target; if(!i.matches||!i.matches('#sec_trk input[data-c]')) return; const c=i.dataset.c,id=i.dataset.id,cur=Object.assign({},st[c][id]); cur[i.dataset.k]=i.checked; st[c][id]=cur; paint();
+    if(db) db.doc(T.key+'_'+c+'/'+id).set(cur).catch(()=>{ db=null; keep(); msg('Progress is saved on this device only.'); }); else keep(); });
+  paint(); (async()=>{ let d=null; try{ d=window.claude&&window.claude.use?await Promise.race([window.claude.use('db'),new Promise((_,no)=>setTimeout(no,4000))]):null; }catch(e){ d=null; }
+    if(!d){ local(); return; } try{ let got=0; ['rooms','steps'].forEach(c=>d.collection(T.key+'_'+c).onSnapshot(s=>{ const m={}; s.docs.forEach(x=>{ if(x.exists) m[x.id]=x.data(); }); st[c]=m; db=d; if(++got>=2) msg('Progress is saved with this page and is the same on every device.'); paint(); },()=>{ if(!db) local(); })); setTimeout(()=>{ if(!db) local(); },6000); }catch(e){ local(); } })(); }
 let ok=true; try{ house=buildHouse(THREE); }catch(e){ ok=false; }
 if(C.sheet){ const st=document.createElement('style'); st.textContent='.kp{background-image:url('+C.sheet.src+')}'; document.head.appendChild(st); }
-build(); if(ok) init3d();
+build(); track(); if(ok) init3d();
 document.addEventListener('click',ev=>{ const im=ev.target.closest&&ev.target.closest('img.m3d'); if(im){ const rr=C.rooms.find(q=>q[0]===im.dataset.room); if(rr){ fly(rr); setSheet('peek'); } return; }
   const b=ev.target.closest&&ev.target.closest('button.see'); if(!b) return; if(b.dataset.fly){ const rr=C.rooms.find(q=>q[0]===b.dataset.fly); if(rr){ fly(rr); setSheet('peek'); } return; }
   if(b.dataset.flip){ const m=b.closest('.mini'), k=m.querySelector('.kpw'), i3=m.querySelector('.m3d'); k.hidden=!k.hidden; i3.hidden=!k.hidden; b.textContent=k.hidden?C.sheetName+' plan with dimensions':'3D view'; } });

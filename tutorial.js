@@ -111,7 +111,7 @@
    ['Qty indica cantidad y Height, altura.',()=>{info('#sec_take');return $('#sec_take tr')}],
    ['Más abajo están las cajas y las placas.',()=>scrollToNode([...document.querySelectorAll('#sec_take h3,#sec_take summary')].find(h=>h.textContent.includes('Boxes and plates')))]],
   avance:[
-   ['Abre Plan & tracking. Aquí solo puedes consultar.',()=>choose('Plan & tracking')],
+   ['Abre Plan & tracking. El avance se guarda en este dispositivo.',()=>choose('Plan & tracking')],
    ['Rooms agrupa las etapas por habitación.',()=>table('#tRooms')],
    ['Materials muestra las cantidades previstas.',()=>table('#tMat')]]
  };

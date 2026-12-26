@@ -1,7 +1,3 @@
-# King Fisher Residence — December 24, 2026
-
-Framing and MEP updates with electrical, HVAC and plumbing views. The Christmas greeting runs once per session from December 24–31, 2026 (Miami time). Append `?navidad=1` to replay it.
-
 # King Fisher Studio 2.2 — iPhone layout from the approved mockup
 
 Production candidate from the prior Studio 2.0 release. Uses the same 3D geometry, finishes, camera views, menus, logo and save/export functionality. Changes are restricted to the native-inspired phone layout and mobile controller.
@@ -56,6 +52,44 @@ Production candidate from the prior Studio 2.0 release. Uses the same 3D geometr
 - All three pages share the layout: full-screen 3D, sliding panel, layer chips that switch the 3D, gliding camera, a 3D thumbnail per room. On the electrical page the wall tabs turn the camera to face that wall.
 - Build stage 8 plays the real order after framing: plumbing top-out, HVAC, electrical, then windows and doors, then insulation. Data in `KF_MEP` and `KF_ELEC` inside index.html.
 - Service worker cache bumped to v250.
+
+## 2.6 walls and guide
+- Added the interior walls that sheets A2A/E1 show and the model lacked: hallway piers on both sides, foyer/dining returns, WC and shower partitions, cabana linen and AHU closets, and the closet returns of bedrooms 2, 3 and 4. Moved three walls to their plan position: master WC east wall (x 14.6 to 16.5, with its door), studio west and north wall start (x 26.4 to 25.45), dining/bedroom 2 wall (x 64.5 to 63.6), bathroom 2/laundry wall (z 35.2 to 33.7). Room floors were not re-cut, so floor finishes can be up to 1 ft off those walls.
+- No electrical box sits on a missing wall any more (was 23). Framing, drywall and wiring now show there, in the MEP pages and in build stage 8.
+- Electrical page: a Guide button plays six steps on the live 3D (view, layers, room, wall, E1 plan, circuit) with captions in Spanish. `electrical.html?guide` starts it directly; the MEP menu has an "Electrician guide" entry.
+
+## 2.7 plan verification pass
+- Every interior wall was measured against sheet E1 (same architectural base as A2A/A2B) by fitting the two wall-face lines along its length. Eleven walls were more than 3 in off and were moved: master closet north walls (+6.7 in), closet 1 east wall (-5.9 in), master bath north wall (+3.7 in), bedroom 4 south wall (+12.6 in) and closet front (+8.6 in), bathroom 2 west wall (-10 in), bedroom 3 closet end wall (-15.6 in), bedroom 2 closet end wall (-4 in). The front block wall of dining and bedroom 2 moved 7.6 in south. After the pass every interior wall is within 3 in of the plan line and every exterior wall within 2.5 in; the small AHU 1 wall could not be confirmed.
+- Floor boxes of the affected rooms were re-cut to the new walls.
+- Entry switches of bedrooms 2, 3 and 4 moved from the closet front to the closet end wall, where E1 draws them.
+- Light list rechecked symbol by symbol: 118 fixtures (was 110). Added four linear LEDs in the pantry passage and cabana bath, one storage light, one garage door wall light and three flood lights; removed one false mark on an A/C disconnect.
+- Not verified in this pass: wall end points and door positions, exterior window positions, roof. Service worker cache bumped to v270.
+
+## 2.8 plumbing per the P1 risers
+- `plumbing.html` now follows the two riser diagrams on P1: four groups (master, bathroom 2 + laundry, cabana, kitchen), each with its own 3 in drain branch into the 4 in building drain, a 4 in cleanout, three 2 in vents through the roof, air admittance valves at the sinks, 1-1/4 in service, 1 in mains, 3/4 in group branches and 1/2 in fixture supplies.
+- Hot water is split as drawn: the 50 gal tank feeds the east side with a 1/2 in return loop and pump; the 27 kW tankless feeds the master group.
+- Pipe routes in plan remain estimates; P1 is a diagram.
+
+## 2.9 P1 full-resolution pass and progress tracking
+- Plumbing re-read from P1 at full resolution: the drain starts at 3 in and becomes 4 in at the cabana bath; the master side has its own 1 in cold line; mains reduce to 3/4 in toward the kitchen; the dishwasher is its own fixture on the kitchen sink branch; three air admittance valves; the laundry sink vents through a 1-1/2 in line to the group vent; the remote sink is fed at 1/2 in from the tankless.
+- `hvac.html` and `plumbing.html` have a Progress tab: four phases per room plus system steps. On GitHub Pages it is saved in the browser of each device (localStorage), not shared between devices.
+
+## 3.0 electrician requests (Dec 24)
+- `electrical.html`, Panels & circuits: wiring layers by conductor size as printed on E2 (#14, #12, #10, #8, #6, #4), Panel A / Panel B filters, home runs only, circuit number tags, and a Home runs table (circuit, breaker, wire, load as written on E2, where it lands, length, basis).
+- General branch circuits are marked Proposed: E2 does not say what each one feeds and E1 has no circuit numbers.
+- Lighting tab and a Lighting dimensions plan plus table in every room: distances scaled from E1 (E1 writes no fixture dimensions).
+- Corrections from the plans: the three tankless water heater circuits now run to the disconnect in the master hall (E1, P1); AHU #1 and #2 circuits land on the units as numbered on M1.
+
+## 3.1 CMU wall marking
+- `electrical.html` has a CMU marking tab: every box on a block wall by room and wall, distance from both corners, height, circuit, and the grout-filled cells (#5 bars) read from the dowel marks on F1A and F2B. Boxes that land on a filled cell are ringed with a proposed new position.
+- The same red bands appear on every block wall elevation in the room tabs, and as red columns in the 3D.
+- `cmu-marking.pdf`: the printable marking sheets, linked from that tab.
+
+## 3.2 pre-upload audit
+- Electrical progress tracking now works on GitHub Pages too: it is saved in the browser of each device (localStorage), like HVAC and Plumbing. Inside Claude it stays shared.
+- `cmu-marking.pdf` is in the offline cache list.
+- Home run tags sit where each run lands; CMU cell columns and light dimensions turn off when you leave their tab; layer chips are taller for touch.
+- Not cleaned: the image files in the repo root duplicate the ones in `assets/` and are not referenced by the pages.
 
 ## Deploy to GitHub
 1. Back up the existing `index.html` and app data before modifying.
