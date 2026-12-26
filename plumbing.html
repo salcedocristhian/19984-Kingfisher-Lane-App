@@ -602,9 +602,9 @@ const F=[[12.0,50.6,'WC','Master WC','M'],[17.0,58.0,'TUB','Master tub','M'],[12
  [30.4,11.6,'SNK','Summer kitchen sink','R','aav'],[10.0,43.6,'HB','Hose bibb west','M'],
  [91.5,32.6,'WC','Bathroom 2 WC','B2'],[86.4,34.3,'LAV','Bathroom 2 vanity','B2'],[91.4,28.1,'SH','Bathroom 2 shower','B2'],[92.2,37.0,'WM','Washer','B2'],[85.6,39.6,'SNK','Laundry sink','B2','1-1/2" to group 2" VTR'],[80.0,9.7,'HB','Hose bibb rear','B2'],
  [77.0,29.5,'WC','Cabana WC','CB'],[78.2,33.0,'LAV','Cabana vanity','CB'],[73.8,24.9,'SH','Cabana shower','CB'],
- [57.3,23.2,'SNK','Kitchen sink','K','aav'],[56.0,32.7,'SNK','Island sink','K','aav'],[69.0,23.6,'SNK','Pantry veggie sink','K','joins the kitchen sink branch'],[65.6,37.6,'REF','Refrigerator','K'],
+ [58.8,23.2,'SNK','Kitchen sink','K','aav'],[56.0,32.7,'SNK','Island sink','K','aav'],[69.0,23.6,'SNK','Pantry veggie sink','K','joins the kitchen sink branch'],[65.6,37.6,'REF','Refrigerator','K'],
  [79.5,66.0,'HB','Hose bibb front','E'],[112.0,35.3,'HB','Hose bibb at service entry','E'],
- [59.5,23.2,'DW','Dishwasher','K','with the kitchen sink 2" AAV']];
+ [61.3,23.2,'DW','Dishwasher','K','with the kitchen sink 2" AAV']];
 const GR={M:{bx:14.6,n:'Master bath group',fu:'tankless 27 kW · 3/4" CW and HW'},B2:{bx:88.8,n:'Bathroom 2 + laundry',fu:'1.5 FU HW · 2.7 FU CW + washer · 3/4" CW and HW'},CB:{bx:75.6,n:'Cabana bath',fu:'1.5 FU HW · 2.7 FU CW · 3/4" CW and HW'},K:{bx:61.0,n:'Kitchen group',fu:'3/4" CW and HW · sink + DW 1.9 FU HW, 1.0 FU CW · each other sink 1.0 / 1.0'},R:{bx:22.5,n:'Remote sink',fu:'1/2" CW and 1/2" HW from the tankless'},E:{bx:96,n:'Exterior'}};
 const SKIP={E:1,R:1}, MCZ=44.4, MZ=43.4, CWZ=42, HWZ=42.6, RTZ=41.5, YS=-1.1, YC=-0.75, YH=-0.55, WH=[114.5,37.5], TK=[22.5,46.9], WELL=[122,22], SEPTIC=[-19,MZ];
 const IT=F.map((f,i)=>{ const t=T[f[2]], o={i,x:f[0],z:f[1],t:f[2],T:t,name:f[3],g:f[4],aav:f[5]==='aav',vent:f[5]==='aav'?'2" AAV':(f[5]||(t.dr?'group 2" VTR':'')),tag:'P-'+(i+1)}; o.room=roomOf(o.x,o.z); o.inside=o.x>=o.room[2]&&o.x<=o.room[3]&&o.z>=o.room[4]&&o.z<=o.room[5]; return o; });
@@ -640,7 +640,7 @@ window.MEP={ rooms, items:IT, track:{key:'pl',phases:[['ug','Underground'],['rou
   layers:[['Sanitary',on=>{ grp.san.visible=on; }],['Vents',on=>{ grp.vent.visible=on; }],['Cold',on=>{ grp.cw.visible=on; }],['Hot',on=>{ grp.hw.visible=on; grp.ret.visible=on; }],['Roof',on=>MEPH.roof(on)]],
   mark:g=>({x:g.x,z:g.z,inside:g.inside,c:g.T.c}),
   roomLine:(r,it)=>`${it.length} fixture${it.length>1?'s':''}`,
-  roomTable:(r,it,H)=>H.tbl(['Tag','Fixture','Group on P1','Drain','Vent','Cold','Hot','Hot from','Fixture units','From W wall','From N wall','Rough-in (standard)'],it.map(g=>[g.tag,g.name,GR[g.g].n,g.T.arm,g.vent,g.T.cw,g.T.hw||'none',g.T.hw?(g.g==='M'||g.g==='R'?'Tankless 27 kW':'50 gal tank'):'',g.T.fu,g.inside?H.ft(g.x-r[2]):'exterior',g.inside?H.ft(g.z-r[4]):'exterior',g.T.rough])),
+  roomTable:(r,it,H)=>H.tbl(['Tag','Fixture','Group on P1','Drain','Vent','Cold','Hot','Hot from','Fixture units','From master-side wall','From rear wall','Rough-in (standard)'],it.map(g=>[g.tag,g.name,GR[g.g].n,g.T.arm,g.vent,g.T.cw,g.T.hw||'none',g.T.hw?(g.g==='M'||g.g==='R'?'Tankless 27 kW':'50 gal tank'):'',g.T.fu,g.inside?H.ft(g.x-r[2]):'exterior',g.inside?H.ft(g.z-r[4]):'exterior',g.T.rough])),
   build3d(H){ Object.keys(COL).forEach(k=>{ grp[k]=H.group(); });
     SEG.forEach(s=>H.tube(s.a,s.b,Math.max(0.045,s.d/24*(s.s==='san'||s.s==='vent'?1:1.5)),COL[s.s],grp[s.s]));
     IT.forEach(g=>{ H.box(1.3,0.18,1.3,parseInt(g.T.c.slice(1),16),g.x,0.12,g.z); if(g.aav) H.box(0.3,0.45,0.3,0x111827,g.x+0.55,1.9,g.z,grp.vent); });

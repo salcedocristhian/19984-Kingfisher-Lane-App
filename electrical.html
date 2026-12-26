@@ -634,7 +634,7 @@ function buildHouse(THREE) {
 
   // ---------- Muros (piel interior) ----------
   const topN = [[XE, YP], [XV, YP], [XV, yN + CE], [XW, yN + CE]];
-  shapeMesh([[XW, 0], [XE, 0], ...topN], [rect(34.67, 0, 50.83, 7.9), rect(54.8, 4.0, 59.8, 7.9)], 'muros', 'Muro_Norte_Interior', m => { m.position.z = ZN + 0.01; });
+  shapeMesh([[XW, 0], [XE, 0], ...topN], [rect(34.67, 0, 50.83, 7.9), rect(56.31, 4.0, 61.31, 7.9)], 'muros', 'Muro_Norte_Interior', m => { m.position.z = ZN + 0.01; });
   { const pts = [[ZN, 0], [zs, 0], [zs, yS + CE], [ZA, yA + CE], [ZN, yN + CE]];
     shapeMesh(pts, null, 'muros', 'Muro_Oeste_Interior', m => { m.rotation.y = -Math.PI / 2; m.position.set(XW + 0.01, 0, 0); }); }
   shapeMesh([[ZN, 0], [zs, 0], [zs, YP], [ZN, YP]], [rect(24.5, 0, 27.3, 7.0)], 'muros', 'Muro_Este_Interior', m => { m.rotation.y = -Math.PI / 2; m.position.set(XE - 0.01, 0, 0); });
@@ -655,8 +655,8 @@ function buildHouse(THREE) {
   const fz = ZN + 0.06, ft = 0.18;
   bx(34.67, 50.83, 7.75, 7.95, fz - 0.05, fz + 0.1, 'marcos', 'SGD_Cabezal'); bx(34.67, 50.83, 0, 0.12, fz - 0.05, fz + 0.1, 'marcos', 'SGD_Umbral');
   [34.67 + ft / 2, 38.71, 42.75, 46.79, 50.83 - ft / 2].forEach((x, i) => bx(x - ft / 2, x + ft / 2, 0, 7.9, fz - 0.05, fz + 0.1, 'marcos', 'SGD_Montante_' + i));
-  bx(54.8, 59.8, 7.75, 7.95, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Cabezal'); bx(54.8, 59.8, 3.95, 4.12, fz - 0.05, fz + 0.12, 'marcos', 'Ventana_Alfeizar');
-  [54.8 + ft / 2, 57.3, 59.8 - ft / 2].forEach((x, i) => bx(x - ft / 2, x + ft / 2, 4.0, 7.9, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Montante_' + i));
+  bx(56.31, 61.31, 7.75, 7.95, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Cabezal'); bx(56.31, 61.31, 3.95, 4.12, fz - 0.05, fz + 0.12, 'marcos', 'Ventana_Alfeizar');
+  [56.31 + ft / 2, 58.81, 61.31 - ft / 2].forEach((x, i) => bx(x - ft / 2, x + ft / 2, 4.0, 7.9, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Montante_' + i));
 
   // ---------- Gabinetes ----------
   const TK = 0.33, BH = 2.92, CT = 0.125;
@@ -690,9 +690,9 @@ function buildHouse(THREE) {
     return top;
   }
   // corrida norte (fregadero bajo la ventana L-10, lavavajillas)
-  run('x', 50.85, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.65, t: 'door' }, { w: 1.8, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.6, t: 'door' }, { w: 1.6, t: 'drawers' }], 'Cocina_Norte');
-  bx(55.85, 58.75, BH + CT - 0.02, BH + CT + 0.005, ZN + 0.45, ZN + 1.6, 'fregadero', 'Fregadero_36', { uv: false });
-  bx(57.25, 57.35, BH + CT, BH + CT + 1.2, ZN + 0.25, ZN + 0.35, 'metales', 'Grifo_Cuello'); bx(57.25, 57.35, BH + CT + 1.1, BH + CT + 1.2, ZN + 0.3, ZN + 0.9, 'metales', 'Grifo_Pico');
+  run('x', 50.85, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.65, t: 'door' }, { w: 1.8, t: 'door' }, { w: 1.51, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.69, t: 'drawers' }], 'Cocina_Norte'); // sink centered under window L-10 as placed on the plan (center 58.81)
+  bx(57.36, 60.26, BH + CT - 0.02, BH + CT + 0.005, ZN + 0.45, ZN + 1.6, 'fregadero', 'Fregadero_36', { uv: false });
+  bx(58.76, 58.86, BH + CT, BH + CT + 1.2, ZN + 0.25, ZN + 0.35, 'metales', 'Grifo_Cuello'); bx(58.76, 58.86, BH + CT + 1.1, BH + CT + 1.2, ZN + 0.3, ZN + 0.9, 'metales', 'Grifo_Pico');
   // corrida este (parrilla de inducción + campana) y columna de hornos
   run('z', 27.6, 33.6, XE - 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 3.0, t: 'drawers' }, { w: 1.5, t: 'door' }], 'Cocina_Este');
   bx(XE - 1.8, XE - 0.2, BH + CT, BH + CT + 0.02, 29.1, 32.1, 'vidrioNegro', 'Parrilla_Induccion_36', { uv: false });
@@ -710,10 +710,10 @@ function buildHouse(THREE) {
   bx(62.65, 64.15, TK + 0.05, BH - 0.05, ZS - 2.07, ZS - 2.0, 'vidrioNegro', 'Vinera_Vidrio', { uv: false });
   [4.6, 5.9].forEach((y, i) => bx(62.6, XE, y, y + 0.17, ZS - 1.0, ZS, 'madera', 'Wine_Bar_Repisa_' + i));
   // salpicadero
-  shapeMesh([[50.85, BH + CT], [64.0, BH + CT], [64.0, 8.0], [50.85, 8.0]], [rect(54.8, 4.0, 59.8, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
+  shapeMesh([[50.85, BH + CT], [64.0, BH + CT], [64.0, 8.0], [50.85, 8.0]], [rect(56.31, 4.0, 61.31, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
   shapeMesh([[27.6, BH + CT], [33.6, BH + CT], [33.6, 6.0], [27.6, 6.0]], null, 'salpicadero', 'Salpicadero_Parrilla', m => { m.rotation.y = -Math.PI / 2; m.position.set(XE - 0.02, 0, 0); });
   // repisas abiertas (3 + 3 según A2A)
-  [4.6, 5.9, 7.2].forEach((y, i) => { bx(50.85, 54.4, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(60.3, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
+  [4.6, 5.9, 7.2].forEach((y, i) => { bx(50.85, 55.9, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(61.72, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
   // campana de yeso (inserto 400 CFM)
   bx(XE - 2.25, XE, 6.0, 6.9, 28.6, 32.6, 'campana', 'Campana_Base');
   { const s = new THREE.Shape([[28.6, 6.9], [32.6, 6.9], [31.9, 8.7], [29.3, 8.7]].map(p => new THREE.Vector2(p[0], p[1])));
@@ -923,7 +923,7 @@ function elWall(room, side, WALLS){
 }
 function elSVG(W, k){
   k=k||22; const H=11.333, mx=46, mt=30, mb=64, w=W.L*k+mx*2+44, h=H*k+mt+mb, bx=mx, by=mt+H*k;
-  const names={N:'NORTH',S:'SOUTH',E:'EAST',W:'WEST'};
+  const names={N:'REAR',E:'GARAGE-SIDE',S:'FRONT',W:'MASTER-SIDE'};
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" font-family="Inter,Helvetica,Arial,sans-serif">`;
   s+=`<text x="${mx}" y="16" font-size="12" font-weight="700" fill="#111">${W.label.toUpperCase()} | ${names[W.side]} WALL | ${elFt(W.L)} | ${W.cmu?'8" CMU, 1x2 furring, R5 (1/S1)':(W.bear?'Bearing wall (3/S1)':(W.six?'2x6 partition (4/S1)':'2x4 partition (4/S1)'))+(W.r19?' + R-19 sound':'')}</text>`;
   s+=`<rect x="${bx}" y="${mt}" width="${(W.L*k).toFixed(1)}" height="${(H*k).toFixed(1)}" fill="#fff" stroke="#111" stroke-width="1.3"/>`;
@@ -977,12 +977,24 @@ function elSVG(W, k){
   for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1]; if(b-a<0.04) continue; const xa=bx+a*k, xb=bx+b*k;
     s+=`<line x1="${xa.toFixed(1)}" y1="${dy}" x2="${xb.toFixed(1)}" y2="${dy}" stroke="#1f4e9c" stroke-width="0.7"/><line x1="${xa.toFixed(1)}" y1="${dy-4}" x2="${xa.toFixed(1)}" y2="${dy+4}" stroke="#1f4e9c" stroke-width="0.7"/><line x1="${xb.toFixed(1)}" y1="${dy-4}" x2="${xb.toFixed(1)}" y2="${dy+4}" stroke="#1f4e9c" stroke-width="0.7"/>`;
     s+=`<text x="${((xa+xb)/2).toFixed(1)}" y="${dy+((i%2)?24:13)}" font-size="8.5" fill="#1f4e9c" text-anchor="middle">${elFt(b-a)}</text>`; }
+  if(W.cc){ // center-to-center only: one vertical chain between the height levels on this wall, no dimensions from the floor
+    const lv=Object.keys(hs).map(Number).sort((a,b)=>a-b), x=bx+W.L*k+14;
+    lv.forEach(hh=>{ const y=by-(hh/12)*k; s+=`<line x1="${bx+W.L*k}" y1="${y.toFixed(1)}" x2="${x+5}" y2="${y.toFixed(1)}" stroke="#1f4e9c" stroke-width="0.7"/>`; });
+    for(let i=1;i<lv.length;i++){ const y0=by-(lv[i-1]/12)*k, y1=by-(lv[i]/12)*k, ym=(y0+y1)/2; s+=`<line x1="${x}" y1="${y0.toFixed(1)}" x2="${x}" y2="${y1.toFixed(1)}" stroke="#1f4e9c" stroke-width="0.7"/><text x="${x+4}" y="${(ym+3).toFixed(1)}" font-size="8.5" fill="#1f4e9c" transform="rotate(-90 ${x+4} ${(ym+3).toFixed(1)})" text-anchor="middle" dy="9">${elFt((lv[i]-lv[i-1])/12)}</text>`; }
+    return s+'</g></svg>'; }
   Object.keys(hs).map(Number).sort((a,b)=>a-b).forEach((hh,j)=>{ const x=bx+W.L*k+12+j*0, y=by-(hh/12)*k;
     s+=`<line x1="${bx+W.L*k}" y1="${y.toFixed(1)}" x2="${bx+W.L*k+8}" y2="${y.toFixed(1)}" stroke="#1f4e9c" stroke-width="0.7"/><text x="${bx+W.L*k+11}" y="${(y+3).toFixed(1)}" font-size="8.5" fill="#1f4e9c">${hh}"${hs[hh].src==='VFY'?' *':''}</text>`; });
   return s+'</g></svg>';
 }
 </script>
 <script>
+// Mounting heights. E1 writes only two: 42 in. at counter GFIs and 60 in. at the TV / CAT6 outlets. The meter follows the FPL service standard.
+// The rest are trade standards or assumptions until someone sets them for this job (kept in this browser).
+const KF_H=(()=>{ try{ return JSON.parse(localStorage.getItem('kf_heights')||'{}')||{}; }catch(e){ return {}; } })();
+const EXH={DS:[48,'VFY','Disconnect (A/C, pumps)'],MT:[66,'FPL','Electric meter, to its centerline'],DB:[46,'VFY','Doorbell'],LT:[84,'VFY','Exterior wall light'],FL:[120,'VFY','Flood light with motion sensor']};
+EL_TYPES.TV.src='E1';
+Object.keys(KF_H).forEach(k=>{ const v=+KF_H[k]; if(!(v>0)) return; if(EL_TYPES[k]){ EL_TYPES[k].h=v; EL_TYPES[k].src='SET'; } else if(k[0]==='x'&&EXH[k.slice(1)]){ EXH[k.slice(1)][0]=v; EXH[k.slice(1)][1]='SET'; } });
+const hsrc=c=>({E1:'written on E1',STD:'trade standard',VFY:'assumed',FPL:'FPL standard, 5 ft to 6 ft',SET:'set for this job'})[c]||c;
 (function(){
 const $=id=>document.getElementById(id);
 let WALLS=[], house=null, scene, cam, ctl, ren, roofOn=false, pins=[], runs=null, ghosts=null, ceilDev=[], extPos=[], under=null, dims=null, finish=null;
@@ -998,16 +1010,17 @@ function lightChains(r){ const L=EL_LIGHTS.filter(l=>l[0]>=r[2]&&l[0]<=r[3]&&l[1
   const mk=(gs,j,a0,a1)=>{ const seen={},out=[]; gs.forEach(g=>{ const P=[a0]; g.m.map(l=>l[j]).sort((a,b)=>a-b).forEach(v=>{ if(v-P[P.length-1]>0.15) P.push(v); }); if(a1-P[P.length-1]>0.15) P.push(a1); const k=P.map(v=>v.toFixed(1)).join(); if(seen[k]) return; seen[k]=1; out.push({v:g.v,P}); }); return out; };
   return {L,rows:mk(grp(1),0,r[2],r[3]),cols:mk(grp(0),1,r[4],r[5])}; }
 const DEV=[]; // resolved devices
-const sideName={N:'North',S:'South',E:'East',W:'West'};
+// Walls are named by where they face, as on site: rear, front, garage side, master side. Sheets A5 and A6 call these the South, North, West and East elevations.
+const sideName={N:'Rear',S:'Front',E:'Garage side',W:'Master side'}, sideLet={N:'R',S:'F',E:'G',W:'M'};
 const pos3=(r,side,p,y)=>{const i=0.03; return side==='N'?[p,y,r[4]+i]:side==='S'?[p,y,r[5]-i]:side==='W'?[r[2]+i,y,p]:[r[3]-i,y,p];};
 function wallAt(NS,line,p){ let best=null; WALLS.forEach(w=>{ const ax=Math.abs(w.z1-w.z0)<1e-6; if(ax!==NS) return; const wl=ax?w.z0:w.x0, a=ax?Math.min(w.x0,w.x1):Math.min(w.z0,w.z1), b=ax?Math.max(w.x0,w.x1):Math.max(w.z0,w.z1);
   if(Math.abs(wl-line)>0.75||p<a-0.05||p>b+0.05) return; if(!best||Math.abs(wl-line)<Math.abs(best.wl-line)) best={wl,t:w.t}; }); return best; }
 // position on the real wall face of the 3D model; if the model has no wall there, flag it so a wall stub is drawn
 function place(d){ const r=d.room, NS=d.side==='N'||d.side==='S', line=d.lineO!=null?d.lineO:(d.side==='N'?r[4]:d.side==='S'?r[5]:d.side==='W'?r[2]:r[3]), into=(d.side==='N'||d.side==='W')?1:-1;
   const w=wallAt(NS,line,d.p); const face=w?(w.wl+into*w.t/2):line; return {NS,into,face,hasWall:!!w,t:w?w.t:0}; }
-function resolve(){ EL_ROOMS.forEach(r=>['N','E','S','W'].forEach(sd=>{ const W=elWall(r,sd,WALLS); W.devs.forEach(d=>{ const T=EL_TYPES[d.t];
+function resolve(){ EL_ROOMS.forEach(r=>['N','E','S','W'].forEach(sd=>{ const W=finalWall(elWall(r,sd,WALLS),r); W.devs.forEach(d=>{ const T=EL_TYPES[d.t];
   const gf=['G','GM','GH','UC','WP'].includes(d.t)||(EL_GFCI_ROOMS.includes(r[0])&&['R','V2','V2D','EV'].includes(d.t));
-  DEV.push({room:r,side:sd,p:d.p,t:d.t,g:d.g,note:d.note,moved:d.moved,T,gf,lineO:d.lineO,asm:d.asm}); }); })); }
+  DEV.push({room:r,side:sd,p:d.p,t:d.t,g:d.g,note:(d.note||'')+(d.mv?(d.note?', ':'')+'moved '+Math.round(Math.abs(d.u-d.u0)*12)+' in. clear of a filled cell':''),moved:d.moved,T,gf,lineO:d.lineO,asm:d.asm,mvc:!!d.mv}); }); })); }
 function init3d(){
   const box=$('v3d'); ren=new THREE.WebGLRenderer({antialias:true}); ren.setPixelRatio(Math.min(devicePixelRatio,2)); box.insertBefore(ren.domElement,box.firstChild);
   scene=new THREE.Scene(); scene.background=new THREE.Color(0xe9edf0); ren.setClearColor(0xe9edf0,1);
@@ -1038,9 +1051,11 @@ function init3d(){
     if(d.asm){ const ring=new THREE.Mesh(new THREE.RingGeometry(0.62,0.8,28),new THREE.MeshBasicMaterial({color:0xf5b800,side:THREE.DoubleSide})); const R=at(0.03); ring.position.set(R[0],R[1],R[2]); if(!NS) ring.rotation.y=Math.PI/2; scene.add(ring); d.ms.push(ring); } });
   // exterior weatherproof boxes: snapped to the outside face of the nearest wall
   EL_EXT.forEach((e,ei)=>{ let best=null; WALLS.forEach(w=>{ const ax=Math.abs(w.z1-w.z0)<1e-6, wl=ax?w.z0:w.x0, p=ax?e[0]:e[1], q=ax?e[1]:e[0], a=ax?Math.min(w.x0,w.x1):Math.min(w.z0,w.z1), b=ax?Math.max(w.x0,w.x1):Math.max(w.z0,w.z1);
-      if(p<a||p>b) return; const dd=Math.abs(q-wl); if(dd<3&&(!best||dd<best.dd)) best={dd,ax,wl,t:w.t,p,sg:q>=wl?1:-1}; });
-    if(!best){ AUD.ext0++; best={ax:true,wl:e[1],t:0.33,p:e[0],sg:1}; const st=new THREE.Mesh(new THREE.BoxGeometry(2,3,0.33),stubM); st.position.set(e[0],1.5,e[1]); scene.add(st); } const f=best.wl+best.sg*(best.t/2+0.03), X=best.ax?best.p:f, Z=best.ax?f:best.p;
-    extPos[ei]=[X,16/12,Z]; const m=new THREE.Mesh(best.ax?new THREE.BoxGeometry(0.33,0.46,0.06):new THREE.BoxGeometry(0.06,0.46,0.33),new THREE.MeshBasicMaterial({color:EL_TYPES.WP.c})); m.position.set(X,16/12,Z); scene.add(m);
+      if(p<a||p>b) return; const dd=Math.abs(q-wl); if(dd<3&&(!best||dd<best.dd)) best={dd,ax,wl,t:w.t,p,sg:q>=wl?1:-1,a,b,w}; });
+    if(!best){ AUD.ext0++; best={ax:true,wl:e[1],t:0.33,p:e[0],sg:1}; const st=new THREE.Mesh(new THREE.BoxGeometry(2,3,0.33),stubM); st.position.set(e[0],1.5,e[1]); scene.add(st); }
+    if(best.t>0.6&&best.a!=null){ const cs=kfCells().filter(c=>Math.abs((best.ax?c.z:c.x)-best.wl)<0.55&&c.top>1).map(c=>(best.ax?c.x:c.z)-best.a); if(cs.some(c=>Math.abs(c-(best.p-best.a))<0.6)){ const nu=clearPos(best.p-best.a,0.17,cs,best.b-best.a,[],(best.w.ops||[]).filter(o=>(o.sill||0)<EL_TYPES.WP.h/12+0.3).map(o=>[o.at-o.w/2-best.a-0.5,o.at+o.w/2-best.a+0.5])); if(nu!==null){ best.p0=best.p; best.p=best.a+nu; } } }
+    const f=best.wl+best.sg*(best.t/2+0.03), X=best.ax?best.p:f, Z=best.ax?f:best.p;
+    extPos[ei]=[X,EL_TYPES.WP.h/12,Z]; if(best.p0!=null) extPos[ei].p0=best.p0; const m=new THREE.Mesh(best.ax?new THREE.BoxGeometry(0.33,0.46,0.06):new THREE.BoxGeometry(0.06,0.46,0.33),new THREE.MeshBasicMaterial({color:EL_TYPES.WP.c})); m.position.set(X,EL_TYPES.WP.h/12,Z); scene.add(m);
     const disc=new THREE.Mesh(new THREE.CircleGeometry(0.55,20),new THREE.MeshBasicMaterial({color:EL_TYPES.WP.c,transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false})); disc.position.set(best.ax?X:f+best.sg*0.02,16/12,best.ax?f+best.sg*0.02:Z); if(!best.ax) disc.rotation.y=Math.PI/2; scene.add(disc); pins.push(disc); });
   // island devices sit on the island; the garage door opener receptacle is on the ceiling and shows with the roof
   EL_MISC.forEach(e=>{ const ceil=e[0].includes('ceiling'); const m=new THREE.Mesh(new THREE.BoxGeometry(0.23,0.05,0.375),new THREE.MeshBasicMaterial({color:EL_TYPES.G.c})); m.position.set(e[2],ceil?11.3:3.03,e[3]); scene.add(m); if(ceil){ m.visible=false; ceilDev.push(m); } });
@@ -1100,7 +1115,7 @@ function init3d(){
     C.rows.forEach(w=>{ seg([w.P[0],w.v],[w.P[w.P.length-1],w.v],0xb45309,ldims); for(let i=1;i<w.P.length;i++){ const L=w.P[i]-w.P[i-1]; if(L<0.8) continue; ldims.add(flat(fi(L),(w.P[i]+w.P[i-1])/2,w.v-0.6,0,'#92400e',Math.min(0.8,L*0.3))); } });
     C.cols.forEach(w=>{ seg([w.v,w.P[0]],[w.v,w.P[w.P.length-1]],0xb45309,ldims); for(let i=1;i<w.P.length;i++){ const L=w.P[i]-w.P[i-1]; if(L<0.8) continue; ldims.add(flat(fi(L),w.v+0.6,(w.P[i]+w.P[i-1])/2,Math.PI/2,'#92400e',Math.min(0.8,L*0.3))); } }); });
   { const st=document.createElement('style'); st.textContent='.kp{background-image:url('+EL_E1.src+')}'; document.head.appendChild(st); }
-  window._v={ctl,cam,AUD,DEV,ROUTES,WF,runs,WALLS};
+  window._v={ctl,cam,AUD,DEV,ROUTES,WF,runs,WALLS,scene};
   iso(); resize(); addEventListener('resize',resize); ctl.addEventListener('change',()=>{ if(dirty<2) dirty=2; }); ['click','input','change','pointerup'].forEach(e=>document.addEventListener(e,()=>{ dirty=40; },true)); (function loop(){ requestAnimationFrame(loop); camStep(performance.now()); ctl.update(); if(dirty>0){ dirty--; ren.render(scene,cam); } })(); setTimeout(makeThumbs,350); ['sec_plan','sec_panel','sec_take','sec_cmu'].forEach(fold);
 }
 function setRoof(on){ ['Cubiertas','Pergola'].forEach(n=>{ if(house.groups[n]) house.groups[n].visible=on; }); ceilDev.forEach(m=>m.visible=on); roofOn=on; }
@@ -1171,7 +1186,7 @@ function keyPlan(r){ const pad=4.2,x0=r[2]-pad,x1=r[3]+pad,z0=r[4]-pad,z1=r[5]+p
     const seen={}; ds.forEach(d=>{ if(seen[d.t]) return; seen[d.t]=1; const o2=2.55*((sd==='N'||sd==='W')?1:-1), base=sd==='N'?r[4]:sd==='S'?r[5]:sd==='W'?r[2]:r[3]; s+=tx(NS?d.p:base+o2,NS?base+o2:d.p,d.T.h+'"',!NS,8.5,'#b45309'); }); });
   s+=dl(r[2],r[4]-2.6,r[3],r[4]-2.6,'#111')+dl(r[2],r[4]-2.9,r[2],r[4]-2.3,'#111')+dl(r[3],r[4]-2.9,r[3],r[4]-2.3,'#111')+tx((r[2]+r[3])/2,r[4]-3.3,fi(r[3]-r[2]),false,12);
   s+=dl(r[2]-2.6,r[4],r[2]-2.6,r[5],'#111')+dl(r[2]-2.9,r[4],r[2]-2.3,r[4],'#111')+dl(r[2]-2.9,r[5],r[2]-2.3,r[5],'#111')+tx(r[2]-3.3,(r[4]+r[5])/2,fi(r[5]-r[4]),true,12);
-  [['N',(r[2]+r[3])/2,r[4]+4],['S',(r[2]+r[3])/2,r[5]-4],['W',r[2]+4,(r[4]+r[5])/2],['E',r[3]-4,(r[4]+r[5])/2]].forEach(a=>{ s+=`<text x="${X(a[1])}" y="${Z(a[2])}" font-size="13" font-weight="700" fill="#c8102e" fill-opacity="0.55" text-anchor="middle">${a[0]}</text>`; });
+  [['Rear',(r[2]+r[3])/2,r[4]+4],['Front',(r[2]+r[3])/2,r[5]-4],['M',r[2]+4,(r[4]+r[5])/2],['G',r[3]-4,(r[4]+r[5])/2]].forEach(a=>{ s+=`<text x="${X(a[1])}" y="${Z(a[2])}" font-size="13" font-weight="700" fill="#c8102e" fill-opacity="0.55" text-anchor="middle">${a[0]}</text>`; });
   return s+'</svg></div>'; }
 function keyPlanL(r){ const C=lightChains(r), pad=4.2,x0=r[2]-pad,x1=r[3]+pad,z0=r[4]-pad,z1=r[5]+pad,k=18, E=EL_E1, EW=E.x1-E.x0, EH=E.z1-E.z0, vw=x1-x0, vh=z1-z0, X=x=>(x-x0)*k, Z=z=>(z-z0)*k;
   const fi=ft=>{ let n=Math.round(ft*12), f=Math.floor(n/12), q=n-f*12; return f+"'-"+q+'"'; }, dl=(a,b,c,d)=>`<line x1="${X(a)}" y1="${Z(b)}" x2="${X(c)}" y2="${Z(d)}" stroke="#92400e" stroke-width="1.2"/>`;
@@ -1196,50 +1211,108 @@ function kfCells(){ if(window.KF_CELLS) return window.KF_CELLS; const out=[], us
   EL_CELLS.forEach((k,i)=>{ if(!used[i]) add(k[0],k[1],99,{col:true}); });
   window.KF_CELLS=out; window.KF_CELLSTAT=st; return out; }
 window.kfCells=kfCells;
+// ---------- Exterior devices: every item E1 draws on the outside face of a wall, located along that wall
+const WNAME={Muro_Master_Lateral:'Master wing, long side wall',Muro_Master_Posterior:'Master bedroom, rear wall',Muro_Master_Patio:'Master bedroom wall facing the covered patio',Muro_MasterBath_Frente:'Master bath, front wall',Muro_MasterBath_Lateral:'Master bath, return wall beside the studio',Muro_Studio_Frente:'Studio, front wall',Muro_Foyer_Lateral:'Entry, side wall on the studio side',Muro_Foyer_Frente:'Entry wall with the front door',Muro_Comedor_Lateral:'Entry, side wall on the dining side',Muro_Frente_Comedor_Bed2:'Dining and bedroom 2, front wall',Muro_Bed3_Lateral:'Bedroom 3, return wall',Muro_Bed3_Frente:'Bedroom 3, front wall',Muro_Lateral_PorteCochere:'Side wall at the porte-cochere, bedroom 4 to bedroom 3',Muro_Bed4_Posterior:'Bedroom 4, rear wall',Muro_Bed4_Patio:'Bedroom 4 wall facing the covered patio',Muro_Posterior_Living_Cocina:'Living and kitchen wall facing the covered patio',Muro_Garaje_Oeste:'Garage, wall facing the porte-cochere',Muro_Garaje_Este:'Garage, outer side wall',Muro_Garaje_Posterior:'Garage, rear wall',Muro_Garaje_Frente:'Garage, front wall with the overhead door'};
+function extData(){ if(window.KF_EXT) return window.KF_EXT; const it=[], FL=[[121.2,34.6],[133.5,49.7],[94.3,9.3]];
+  EL_EXT.forEach((p,i)=>{ const q=extPos[i]||[p[0],16/12,p[1]], ck=Object.keys(EL_CIRC).find(k=>EL_CIRC[k].kind==='ext'&&(EL_CIRC[k].idx||[]).indexOf(i)>=0); it.push({k:'WP',c:'#0f766e',n:i===11?'WP GFI receptacle, landscape sub-out':'WP GFI receptacle',x:q[0],z:q[2],al0:q.p0,h:EL_TYPES.WP.h,hs:hsrc(EL_TYPES.WP.src),ck:ck?ck.replace(' ','-')+' (split proposed)':''}); });
+  [['A 9,11','A/C disconnect, condenser 1'],['A 13,15','A/C disconnect, condenser 2'],['B 6,8','Irrigation pump disconnect'],['B 25,27','Pool pump disconnect']].forEach(a=>{ const c=EL_CIRC[a[0]]; if(c&&c.pt) it.push({k:'DS',c:'#111827',n:a[1],x:c.pt[0],z:c.pt[2],h:EXH.DS[0],hs:hsrc(EXH.DS[1]),ck:a[0].replace(' ','-')}); });
+  it.push({k:'DS',c:'#111827',n:'Third pump disconnect drawn on E1',x:133.6,z:41.9,h:EXH.DS[0],hs:hsrc(EXH.DS[1]),ck:'none on E2'});
+  it.push({k:'MT',c:'#111827',n:'Electric meter',x:EL_SERVICE.meter[0],z:EL_SERVICE.meter[1],h:EXH.MT[0],hs:hsrc(EXH.MT[1]),ck:'service'});
+  it.push({k:'DB',c:'#7a3fb0',n:'Doorbell',x:36.0,z:58.4,h:EXH.DB[0],hs:hsrc(EXH.DB[1]),ck:'low voltage'});
+  EL_LIGHTS.forEach((l,i)=>{ const fl=FL.some(f=>Math.hypot(f[0]-l[0],f[1]-l[1])<1.2); it.push({k:'LT',c:'#d99a00',n:fl?'Flood light with motion sensor':'Wall light',x:l[0],z:l[1],h:fl?EXH.FL[0]:EXH.LT[0],hs:hsrc(fl?EXH.FL[1]:EXH.LT[1]),ck:'lighting',light:i+1,maybe:true}); });
+  const W=[]; WALLS.filter(w=>w.t>0.6).forEach(w=>{ const ax=Math.abs(w.z1-w.z0)<1e-6, c=ax?w.z0:w.x0, a0=ax?Math.min(w.x0,w.x1):Math.min(w.z0,w.z1), a1=ax?Math.max(w.x0,w.x1):Math.max(w.z0,w.z1); W.push({w,ax,c,a0,a1,L:a1-a0,it:[]}); });
+  const inRoom=(x,z)=>EL_ROOMS.some(r=>x>r[2]-0.2&&x<r[3]+0.2&&z>r[4]-0.2&&z<r[5]+0.2);
+  it.forEach(o=>{ if(o.maybe&&inRoom(o.x,o.z)) return; let b=null,bd=1e9; W.forEach(q=>{ const per=q.ax?o.z:o.x, al=q.ax?o.x:o.z, d=Math.abs(per-q.c); if(al<q.a0-0.6||al>q.a1+0.6||d>(o.maybe?1.3:1.7)) return; if(d<bd){ bd=d; b=q; } }); if(b){ o.al=Math.min(b.a1,Math.max(b.a0,b.ax?o.x:o.z)); o.per=(b.ax?o.z:o.x)-b.c; b.it.push(o); } else if(!o.maybe) (window.KF_EXTFREE=window.KF_EXTFREE||[]).push(o); });
+  const out=W.filter(q=>q.it.length).map(q=>{ const sg=q.it.reduce((a,o)=>a+Math.sign(o.per),0)>=0?1:-1, flip=q.ax?sg<0:sg>0, u=a=>flip?q.a1-a:a-q.a0; q.it=q.it.filter(o=>Math.sign(o.per)===sg||o.per===0); q.it.forEach(o=>{ o.u=u(o.al); if(o.al0!=null){ o.u0=u(o.al0); o.mv=true; } }); q.it.sort((a,b)=>a.u-b.u);
+    q.ops=q.w.ops.map(o=>{ const a=u(o.at-o.w/2), b=u(o.at+o.w/2); return {u0:Math.min(a,b),u1:Math.max(a,b),sill:o.sill||0,head:o.head||o.spring||8,type:o.type==='garage'?'Garage door':(o.sill||0)>0?'Window':'Door'}; }).sort((a,b)=>a.u0-b.u0);
+    q.cells=kfCells().filter(c=>{ const per=q.ax?c.z:c.x, al=q.ax?c.x:c.z; return Math.abs(per-q.c)<0.55&&al>q.a0-0.4&&al<q.a1+0.4; }).map(c=>u(q.ax?c.x:c.z)).sort((a,b)=>a-b);
+    q.name=WNAME[q.w.name]||q.w.name; q.face=q.ax?(sg<0?'N':'S'):(sg<0?'W':'E'); return q; });
+  let n=0; out.forEach(q=>q.it.forEach(o=>{ o.id='X'+(++n); { let b=null,bd=1e9; EL_ROOMS.forEach(r=>{ const d=Math.max(r[2]-o.x,0,o.x-r[3])+Math.max(r[4]-o.z,0,o.z-r[5]); if(d<bd){ bd=d; b=r; } }); o.room=b; } let bc=1e9; q.cells.forEach(c=>{ bc=Math.min(bc,Math.abs(c-o.u)); }); let cu=null; q.cells.forEach(c=>{ if(cu===null||Math.abs(c-o.u)<Math.abs(cu-o.u)) cu=c; }); o.cell=bc; o.hit=false; if(o.k!=='LT'&&bc<0.6&&cu!==null){ const nu=clearPos(o.u,0.17,q.cells,q.L,q.it.filter(p=>p!==o&&p.h===o.h).map(p=>[p.u,0.17]),q.ops.filter(p=>o.h/12+0.3>p.sill&&o.h/12-0.3<p.head).map(p=>[p.u0-0.5,p.u1+0.5])); if(nu===null) o.hit=true; else { o.u0=o.u; o.u=nu; o.mv=true; let b2=1e9; q.cells.forEach(c=>{ b2=Math.min(b2,Math.abs(c-nu)); }); o.cell=b2; } } let bo=null; q.ops.forEach(p=>{ const d=o.u<p.u0?p.u0-o.u:o.u>p.u1?o.u-p.u1:0, side=o.u<p.u0?'left':'right'; if(bo===null||d<bo.d) bo={d,t:p.type,side}; }); o.op=bo; }));
+  out.forEach(q=>q.it.sort((a,b)=>a.u-b.u)); let m2=0; out.forEach(q=>q.it.forEach(o=>{ o.id='X'+(++m2); })); window.KF_EXT=out; return out; }
+function extSVG(q,u0,u1){ const k=20, H=11.333, mx=14, mt=26, W=(u1-u0)*k, by=mt+H*k, X=u=>(mx+(u-u0)*k).toFixed(1), Y=h=>(by-h*k).toFixed(1), cl=(a,b)=>[Math.max(u0,a),Math.min(u1,b)];
+  let s=`<svg viewBox="0 0 ${(W+2*mx).toFixed(0)} ${(by+70).toFixed(0)}" width="${(W+2*mx).toFixed(0)}" height="${(by+70).toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Helvetica,Arial,sans-serif"><rect x="${mx}" y="${mt}" width="${W.toFixed(1)}" height="${(H*k).toFixed(1)}" fill="#ece8e1" stroke="#8a8f98"/>`;
+  q.cells.forEach(c=>{ const [a,b]=cl(c-0.333,c+0.333); if(b>a) s+=`<rect x="${X(a)}" y="${mt}" width="${((b-a)*k).toFixed(1)}" height="${(H*k).toFixed(1)}" fill="#c8102e" fill-opacity="0.16" stroke="#c8102e" stroke-width="0.7" stroke-dasharray="4 3"/>`; });
+  q.ops.forEach(p=>{ const [a,b]=cl(p.u0,p.u1); if(b<=a) return; s+=`<rect x="${X(a)}" y="${Y(p.head)}" width="${((b-a)*k).toFixed(1)}" height="${((p.head-p.sill)*k).toFixed(1)}" fill="#fff" stroke="#5b6470" stroke-width="1.2"/><text x="${((+X(a)+ +X(b))/2).toFixed(1)}" y="${(+Y(p.head)+14).toFixed(1)}" font-size="10" fill="#5b6470" text-anchor="middle">${p.type}</text>`; });
+  s+=`<line x1="${mx-8}" y1="${by}" x2="${(mx+W+8).toFixed(1)}" y2="${by}" stroke="#111" stroke-width="2"/>`;
+  const its=q.it.filter(o=>o.u>=u0-0.01&&o.u<=u1+0.01); its.forEach(o=>{ const x=+X(o.u), y=+Y(o.h/12), col=o.mv?'#c8102e':o.c; s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${by+22}" stroke="${col}" stroke-width="0.8" stroke-dasharray="3 3"/><rect x="${x-6}" y="${y-8}" width="12" height="16" rx="2" fill="${col}"/><rect x="${x-15}" y="${y-31}" width="30" height="18" rx="9" fill="#fff" stroke="${col}" stroke-width="2"/><text x="${x}" y="${y-18}" font-size="11.5" font-weight="700" fill="${col}" text-anchor="middle">${o.id}</text>`; });
+  s+='<g class="L-dim">';
+  { const lv=[...new Set(its.map(o=>o.h))].sort((a,b)=>a-b), xr=mx+W-10; lv.forEach(h=>{ s+=`<line x1="${xr-5}" y1="${Y(h/12)}" x2="${xr+5}" y2="${Y(h/12)}" stroke="#1f3f8f" stroke-width="1"/>`; }); for(let i=1;i<lv.length;i++){ const ya=+Y(lv[i-1]/12), yb=+Y(lv[i]/12); s+=`<line x1="${xr}" y1="${ya}" x2="${xr}" y2="${yb}" stroke="#1f3f8f" stroke-width="1"/><text x="${xr-5}" y="${((ya+yb)/2+3).toFixed(1)}" font-size="9.5" font-weight="600" fill="#1f3f8f" text-anchor="end">${elFt((lv[i]-lv[i-1])/12)}</text>`; } }
+  const P=[u0].concat(its.map(o=>o.u)).concat([u1]), y1=by+22; s+=`<line x1="${X(u0)}" y1="${y1}" x2="${X(u1)}" y2="${y1}" stroke="#1f3f8f" stroke-width="1"/>`; P.forEach(v=>{ s+=`<line x1="${X(v)}" y1="${y1-5}" x2="${X(v)}" y2="${y1+5}" stroke="#1f3f8f" stroke-width="1"/>`; });
+  for(let i=1;i<P.length;i++){ const L=P[i]-P[i-1]; if(L<0.25) continue; s+=`<text x="${((+X(P[i])+ +X(P[i-1]))/2).toFixed(1)}" y="${y1+(L<2.2?(i%2?17:29):17)}" font-size="${L<1.4?8.5:10.5}" font-weight="600" fill="#1f3f8f" text-anchor="middle">${elFt(L)}</text>`; }
+  const O=[u0]; q.ops.forEach(p=>{ const [a,b]=cl(p.u0,p.u1); if(b>a){ O.push(a); O.push(b); } }); O.push(u1); const y2=by+50; if(O.length>2){ s+=`<line x1="${X(u0)}" y1="${y2}" x2="${X(u1)}" y2="${y2}" stroke="#8a8f98" stroke-width="1"/>`; O.forEach(v=>{ s+=`<line x1="${X(v)}" y1="${y2-4}" x2="${X(v)}" y2="${y2+4}" stroke="#8a8f98" stroke-width="1"/>`; }); for(let i=1;i<O.length;i++){ const L=O[i]-O[i-1]; if(L<0.9) continue; s+=`<text x="${((+X(O[i])+ +X(O[i-1]))/2).toFixed(1)}" y="${y2+14}" font-size="9" fill="#5b6470" text-anchor="middle">${elFt(L)}</text>`; } }
+  s+='</g>';
+  return s+(W>330?`<text x="${mx}" y="16" font-size="10.5" font-weight="700" fill="#111">${q.name} · outside face · ${elFt(q.L)}</text>`:'')+'</svg>'; }
+function extBlock(q,its){ const nseg=q.L>26?Math.ceil(q.L/22):1, sg=q.L/nseg; let el='';
+    for(let i=0;i<nseg;i++){ const a=i*sg, b=(i+1)*sg; if(nseg>1&&!its.some(o=>o.u>=a-0.01&&o.u<=b+0.01)) continue; el+=(nseg>1?'<p class="sm">Part '+(i+1)+' of '+nseg+' · '+elFt(a)+' to '+elFt(b)+' from the left corner</p>':'')+'<div class="wall">'+extSVG(q,a,b)+'</div>'; }
+    return '<div class="wsheet"><p class="cnt">'+q.name+' · '+({N:'faces the rear',S:'faces the front',W:'faces the master side',E:'faces the garage side'})[q.face]+' · '+elFt(q.L)+' · seen from outside</p>'+el+tbl(['','Item','From left corner','To next, center to center','What to do'],its.map((o,i)=>{ const nx=q.it[q.it.indexOf(o)+1], dv=nx?nx.h-o.h:0; ABR[o.id]={n:o.n,w:q.name+', outside',u:o.u*12,e1:(o.u0!=null?o.u0:o.u)*12,h:o.h,L:q.L*12,hw:2,cells:q.cells.map(c=>c*12),ck:o.ck||''}; return ['<b class="bid'+(o.mv?' mv':'')+'" data-ab="'+o.id+'">'+o.id+'</b>',o.n+(i===0?'<br><span class="sm">height reference for this wall: center '+o.h+'&quot; above floor ('+o.hs+')</span>':'')+(o.light?'<br><span class="sm">light no. '+o.light+'</span>':''),elFt(o.u),nx?elFt(nx.u-o.u)+' across'+(dv?'<br>'+elFt(Math.abs(dv)/12)+(dv>0?' higher':' lower'):'<br>same height')+' <span class="sm">to '+nx.id+'</span>':'<span class="sm">'+elFt(q.L-o.u)+' to the right corner</span>',(o.mv?'<b class="mvt">Mark here. Moved '+elFt(Math.abs(o.u-o.u0))+(o.u>o.u0?' right':' left')+' of E1 to clear a filled cell</b>':'Mark')+'<br><span class="sm">'+(o.ck?'Circuit: '+o.ck+' · ':'')+(o.op?elFt(o.op.d)+' from the '+o.op.t.toLowerCase()+' on its '+(o.op.side==='left'?'right':'left'):'')+'</span>']; }))+'</div>'; }
+function extOver(Q){ const E=EL_E1,x0=Math.max(E.x0+0.3,-2),x1=Math.min(E.x1-0.3,140),z0=Math.max(E.z0+0.3,0),z1=Math.min(E.z1-0.3,78),k=10,X=x=>((x-x0)*k).toFixed(1),Z=z=>((z-z0)*k).toFixed(1);
+  let s=`<svg viewBox="0 0 ${((x1-x0)*k).toFixed(0)} ${((z1-z0)*k).toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Helvetica,Arial,sans-serif">`;
+  Q.forEach(q=>q.it.forEach((o,i)=>{ const sg=Math.sign(o.per)||1, off=(i%2?4.6:2.6)*sg, lx=q.ax?o.x:o.x+off, lz=q.ax?o.z+off:o.z, col=o.hit?'#c8102e':o.c; s+=`<line x1="${X(o.x)}" y1="${Z(o.z)}" x2="${X(lx)}" y2="${Z(lz)}" stroke="${col}" stroke-width="1.2"/><rect x="${(X(o.x)-4.5).toFixed(1)}" y="${(Z(o.z)-4.5).toFixed(1)}" width="9" height="9" rx="1.5" fill="${col}" stroke="#fff" stroke-width="1.2"/><rect x="${(X(lx)-13).toFixed(1)}" y="${(Z(lz)-8).toFixed(1)}" width="26" height="16" rx="8" fill="#fff" stroke="${col}" stroke-width="1.6"/><text x="${X(lx)}" y="${(+Z(lz)+3.8).toFixed(1)}" font-size="10" font-weight="700" fill="${col}" text-anchor="middle">${o.id}</text>`; }));
+  return {s:s+'</svg>',x0,x1,z0,z1}; }
+function extBuild(wrap){ const Q=extData(), n=Q.reduce((a,q)=>a+q.it.length,0), cnt={}; Q.forEach(q=>q.it.forEach(o=>{ const t=o.n.replace(/, landscape sub-out|, condenser \d/,''); cnt[t]=(cnt[t]||0)+1; }));
+  const body=Q.map(q=>extBlock(q,q.it)).join('');
+  return {n,Q,head:'<p class="cnt">'+n+' items on the outside face of the walls · '+Object.keys(cnt).map(k=>cnt[k]+' × '+k).join(' · ')+'</p>',
+    over:'<div class="wsheet"><p class="cnt">Whole house from above · rear of the house is up, as on the plan sheets</p>'+wrap(extOver(Q))+'<p class="sm">Each tag is one item on the outside face of a wall. Red: moved clear of a grout-filled cell.</p></div>',
+    notes:'<p class="note"><b>Where these come from.</b> Every item is a symbol on sheet E1. E1 gives no dimensions for them, and the elevation sheets A5 and A6 draw no electrical devices, so each distance is scaled from E1 along the wall, to the center of the item, good to about 3 in. Corners are the outside corners of that wall, including where the wall steps. No sheet gives heights for these. Each height shows where it comes from: trade standard, FPL standard for the meter, assumed, or set for this job under Panels and circuits, Mounting heights. Wall lights and flood lights are listed where E1 draws them against a wall; porch and soffit ceiling lights are in the Lighting tab.</p>'+
+      '<p class="note"><b>Reading a sheet.</b> Stand outside facing the wall. The blue chain runs corner, item, item, corner, center to center, at the final positions. The chain at the right edge gives the difference in height between items. The gray chain gives the windows and doors.</p>',body:body+((window.KF_EXTFREE||[]).length?'<div class="wsheet"><p class="cnt">Not on a house wall</p>'+tbl(['Item','Where E1 draws it'],window.KF_EXTFREE.map(o=>[o.n+'<br><span class="sm">center '+o.h+'&quot; ('+o.hs+')'+(o.ck?' · circuit '+o.ck:'')+'</span>',Math.abs(o.x-133.5)<1.5&&o.z<35?'On the block screen wall of the A/C pad, at its outer corner: about '+elFt(35.0-o.z)+' behind the garage rear wall, in line with the garage outer side wall':'About '+elFt(Math.abs(o.x-10.0))+' from the master-side face and '+elFt(Math.abs(o.z-9.66))+' from the rear face']))+'</div>':'')}; }
+const ABR=window.KF_ABR={}, abRoom=n=>({'Master Bedroom':'MB','Master Bath':'MBA','Living Room':'LIV','Kitchen':'KIT','Dining':'DIN','Studio':'STU','Garage':'GAR','Covered Patio':'PAT','Bedroom 2':'B2','Bedroom 3':'B3','Bedroom 4':'B4'})[n]||n.split(' ').map(w=>w[0]).join('').toUpperCase();
 // ---------- CMU marking: one builder for the app tab and for the printable sheets
-function cmuWalls(r){ const on=d=>d.t!=='PNL'&&d.lineO==null&&d.u>=0&&d.u<=0+1e9; return ['N','E','S','W'].map(sd=>elWall(r,sd,WALLS)).filter(W=>W.cmu&&W.devs.some(d=>on(d)&&d.u<=W.L)).map(W=>{ const NS=W.side==='N'||W.side==='S', face=W.side==='N'?r[4]:W.side==='S'?r[5]:W.side==='W'?r[2]:r[3]; W.inn=(W.side==='N'||W.side==='W')?1:-1; W.ds=W.devs.filter(d=>on(d)&&d.u<=W.L); W.ds.forEach((d,i)=>{ d.id=W.side+(i+1); d.px=NS?d.p:face; d.pz=NS?face:d.p; }); return W; }); }
+function cmuWalls(r){ const on=d=>d.t!=='PNL'&&d.lineO==null&&d.u>=0&&d.u<=0+1e9; return ['N','E','S','W'].map(sd=>finalWall(elWall(r,sd,WALLS),r)).filter(W=>(W.cmu||W.part)&&W.devs.some(d=>on(d)&&d.u<=W.L&&(W.cmu||d.blk))).map(W=>{ const NS=W.side==='N'||W.side==='S', face=W.side==='N'?r[4]:W.side==='S'?r[5]:W.side==='W'?r[2]:r[3]; W.inn=(W.side==='N'||W.side==='W')?1:-1; W.ds=W.devs.filter(d=>on(d)&&d.u<=W.L&&(W.cmu||d.blk)); W.ds.forEach((d,i)=>{ d.id=sideLet[W.side]+(i+1); d.px=NS?d.p:face; d.pz=NS?face:d.p; }); return W; }); }
 function cmuPlan(r,ws,xa,xb){ const pad=3.4,x0=xa!=null?xa:r[2]-pad,x1=xb!=null?xb:r[3]+pad,z0=r[4]-pad,z1=r[5]+pad,k=20,X=x=>((x-x0)*k).toFixed(1),Z=z=>((z-z0)*k).toFixed(1);
   let s=`<svg viewBox="0 0 ${((x1-x0)*k).toFixed(0)} ${((z1-z0)*k).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">`;
   kfCells().filter(c=>c.x>x0&&c.x<x1&&c.z>z0&&c.z<z1).forEach(c=>{ s+=`<rect x="${(X(c.x)-6.7).toFixed(1)}" y="${(Z(c.z)-6.7).toFixed(1)}" width="13.4" height="13.4" fill="#c8102e" fill-opacity="0.6"/>`; });
-  ws.forEach(W=>{ const NS=W.side==='N'||W.side==='S'; W.ds.forEach((d,i)=>{ if(d.px<x0||d.px>x1) return; const col=d.hit?'#c8102e':'#15803d', o=(i%2?2.9:1.7)*W.inn, lx=NS?d.px:d.px+o, lz=NS?d.pz+o:d.pz;
+  ws.forEach(W=>{ const NS=W.side==='N'||W.side==='S'; W.ds.forEach((d,i)=>{ if(d.px<x0||d.px>x1) return; const col=d.mv?'#c8102e':'#15803d', o=(i%2?2.9:1.7)*W.inn, lx=NS?d.px:d.px+o, lz=NS?d.pz+o:d.pz;
     s+=`<line x1="${X(d.px)}" y1="${Z(d.pz)}" x2="${X(lx)}" y2="${Z(lz)}" stroke="${col}" stroke-width="1.5"/><circle cx="${X(d.px)}" cy="${Z(d.pz)}" r="6" fill="${col}" stroke="#fff" stroke-width="1.5"/><rect x="${(X(lx)-15).toFixed(1)}" y="${(Z(lz)-10).toFixed(1)}" width="30" height="20" rx="10" fill="#fff" stroke="${col}" stroke-width="2"/><text x="${X(lx)}" y="${(+Z(lz)+4.5).toFixed(1)}" font-size="12.5" font-weight="700" fill="${col}" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif">${d.id}</text>`; }); });
   return {s:s+'</svg>',x0,x1,z0,z1}; }
 function cmuOver(all,ex){ const E=EL_E1,x0=Math.max(E.x0+0.3,-2),x1=Math.min(E.x1-0.3,138),z0=Math.max(E.z0+0.3,0),z1=Math.min(E.z1-0.3,78),k=10,X=x=>((x-x0)*k).toFixed(1),Z=z=>((z-z0)*k).toFixed(1);
   let s=`<svg viewBox="0 0 ${((x1-x0)*k).toFixed(0)} ${((z1-z0)*k).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">`;
   kfCells().forEach(c=>{ s+=`<rect x="${(X(c.x)-3.3).toFixed(1)}" y="${(Z(c.z)-3.3).toFixed(1)}" width="6.6" height="6.6" fill="#c8102e" fill-opacity="0.45"/>`; });
   ex.forEach(p=>{ s+=`<rect x="${(X(p.x)-6).toFixed(1)}" y="${(Z(p.z)-6).toFixed(1)}" width="12" height="12" rx="2" fill="${p.hit?'#c8102e':'#1f6fd0'}" stroke="#fff" stroke-width="1.6"/>`; });
-  all.forEach(d=>{ s+=`<circle cx="${X(d.px)}" cy="${Z(d.pz)}" r="6.5" fill="${d.hit?'#c8102e':'#15803d'}" stroke="#fff" stroke-width="1.6"/>`; });
+  all.forEach(d=>{ s+=`<circle cx="${X(d.px)}" cy="${Z(d.pz)}" r="6.5" fill="${d.mv?'#c8102e':'#15803d'}" stroke="#fff" stroke-width="1.6"/>`; });
   return {s:s+'</svg>',x0,x1,z0,z1}; }
 function kpWrap(P){ const E=EL_E1,EW=E.x1-E.x0,EH=E.z1-E.z0,vw=P.x1-P.x0,vh=P.z1-P.z0; return `<div class="kp" style="background-size:${(EW/vw*100).toFixed(2)}% ${(EH/vh*100).toFixed(2)}%;background-position:${((P.x0-E.x0)/(EW-vw)*100).toFixed(3)}% ${((P.z0-E.z0)/(EH-vh)*100).toFixed(3)}%">`+P.s+'</div>'; }
 function cmuElev(W){ const s=elSVGc(Object.assign({},W,{devs:W.ds})), n=W.L>26?Math.ceil(W.L/22):1; if(n<2) return '<div class="wall">'+s+'</div>'; const seg=W.L/n, k=22, mx=46; let o='';
   for(let i=0;i<n;i++){ if(!W.ds.some(d=>d.u>=i*seg-1.5&&d.u<=(i+1)*seg+1.5)) continue; const vx=i?mx+i*seg*k-34:0, vw=i?seg*k+68+(i===n-1?56:0):mx+seg*k+34; o+='<p class="sm">Part '+(i+1)+' of '+n+' · '+elFt(i*seg)+' to '+elFt((i+1)*seg)+' from the left corner</p><div class="wall">'+s.replace(/viewBox="0 0 (\d+) (\d+)" width="\d+" height="\d+"/,(m,a,b)=>`viewBox="${vx.toFixed(0)} 0 ${vw.toFixed(0)} ${b}" width="${vw.toFixed(0)}" height="${b}"`)+'</div>'; } return o; }
-function cmuBuild(wrap){ const nm={N:'North',E:'East',S:'South',W:'West'}, all=[]; let tot=0,hit=0,asm=0,body='';
-  EL_ROOMS.forEach(r=>{ const ws=cmuWalls(r); if(!ws.length) return; const n=ws.reduce((a,W)=>a+W.ds.length,0), mv=ws.reduce((a,W)=>a+W.ds.filter(d=>d.hit).length,0);
-    body+='<h3>'+r[1]+' · '+n+' boxes'+(mv?' · '+mv+' to move':'')+'</h3><div class="wsheet"><p class="cnt">'+r[1]+' from above · north is up</p>'+(()=>{ const w=r[3]-r[2]; if(w<=30) return wrap(cmuPlan(r,ws)); const n=Math.ceil(w/22), sg=w/n; let o=''; for(let i=0;i<n;i++){ const a=r[2]+i*sg-3.4, b=r[2]+(i+1)*sg+3.4; if(!ws.some(W=>W.ds.some(d=>d.px>=a&&d.px<=b))) continue; o+='<p class="sm">Part '+(i+1)+' of '+n+', counting from the west end</p>'+wrap(cmuPlan(r,ws,a,b)); } return o; })()+'<p class="sm">Green: mark as shown. Red: lands on a filled cell, move it. Red squares: grout-filled cells. The letter is the wall (N, E, S, W), the number counts from the left as you face that wall.</p></div>';
+function cmuBuild(wrap){ const nm=sideName, all=[]; let tot=0,hit=0,asm=0,body='';
+  EL_ROOMS.forEach(r=>{ const ws=cmuWalls(r); if(!ws.length) return; const n=ws.reduce((a,W)=>a+W.ds.length,0), mv=ws.reduce((a,W)=>a+W.ds.filter(d=>d.mv).length,0);
+    body+='<h3>'+r[1]+' · '+n+' boxes'+(mv?' · '+mv+' moved':'')+'</h3><div class="wsheet"><p class="cnt">'+r[1]+' from above · rear of the house is up, as on the plan sheets</p>'+(()=>{ const w=r[3]-r[2]; if(w<=30) return wrap(cmuPlan(r,ws)); const n=Math.ceil(w/22), sg=w/n; let o=''; for(let i=0;i<n;i++){ const a=r[2]+i*sg-3.4, b=r[2]+(i+1)*sg+3.4; if(!ws.some(W=>W.ds.some(d=>d.px>=a&&d.px<=b))) continue; o+='<p class="sm">Part '+(i+1)+' of '+n+', counting from the west end</p>'+wrap(cmuPlan(r,ws,a,b)); } return o; })()+'<p class="sm">Green: at the E1 position. Red: moved clear of a filled cell, shown at its final position. Red squares: grout-filled cells. The letter is the wall: R rear, F front, G garage side, M master side. The number counts from the left as you face that wall from inside.</p></div>';
     ws.forEach(W=>{ body+='<div class="wsheet"><p class="cnt">'+r[1]+' · '+nm[W.side]+' wall · '+elFt(W.L)+' · seen from inside the room</p>'+cmuElev(W)+
-      tbl(['','Box','From left','From right','What to do'],W.ds.map(d=>{ tot++; if(d.hit) hit++; if(d.asm) asm++; all.push(d); const T=EL_TYPES[d.t], D=DEV.find(q=>q.room===r&&q.side===W.side&&Math.abs(q.p-d.p)<0.03), ck=D&&D.ckt?'Circuit '+D.ckt.replace(' ','-')+((EL_CIRC[D.ckt]||{}).sug?' (proposed)':''):'No circuit on E2', cell=d.cell==null?'':' · filled cell '+elFt(Math.abs(d.cell-d.u))+(d.cell>d.u?' right':' left');
-        return ['<b class="bid'+(d.hit?' mv':'')+'">'+d.id+'</b>',T.n+(d.g>1?' · '+d.g+' gang':'')+'<br><span class="sm">center '+T.h+'&quot; above floor'+(T.src==='VFY'?' (assumed)':'')+'</span>',elFt(d.u),elFt(W.L-d.u),(d.hit?'<b class="mvt">Move to '+elFt(d.fix)+' from left</b>':(d.asm?'Confirm, then mark':'Mark'))+'<br><span class="sm">'+ck+cell+'</span>']; }))+'</div>'; }); });
+      tbl(['','Box','From left corner','To next, center to center','What to do'],W.ds.map((d,i)=>{ tot++; if(d.mv) hit++; if(d.asm) asm++; all.push(d); const T=EL_TYPES[d.t], nx=W.ds[i+1], D=DEV.find(q=>q.room===r&&q.side===W.side&&Math.abs(q.p-(d.mv?(q.p+0):d.p))<0.03)||DEV.find(q=>q.room===r&&q.side===W.side&&q.t===d.t&&d.u0!=null&&Math.abs(Math.abs(q.p-d.p)-Math.abs(d.u-d.u0))<0.04), ck=D&&D.ckt?'Circuit '+D.ckt.replace(' ','-')+((EL_CIRC[D.ckt]||{}).sug?' (proposed)':''):'No circuit on E2', dv=nx?EL_TYPES[nx.t].h-T.h:0;
+        const fid=abRoom(r[1])+'-'+d.id; ABR[fid]={n:T.n+(d.g>1?' · '+d.g+' gang':''),w:r[1]+' · '+nm[W.side]+' wall, inside',u:d.u*12,e1:(d.u0!=null?d.u0:d.u)*12,h:T.h,L:W.L*12,hw:d.hw*12,cells:W.cells.filter(c=>c.top>=T.h/12-0.2).map(c=>c.u*12),dev:D,ck:ck};
+        return ['<b class="bid'+(d.mv?' mv':'')+'" data-ab="'+fid+'">'+d.id+'</b>',T.n+(d.g>1?' · '+d.g+' gang':'')+'<br><span class="sm">tape label '+fid+'</span>'+(i===0?'<br><span class="sm">height reference for this wall: center '+T.h+'&quot; above floor ('+hsrc(T.src)+')</span>':''),elFt(d.u),nx?elFt(nx.u-d.u)+' across'+(dv?'<br>'+elFt(Math.abs(dv)/12)+(dv>0?' higher':' lower'):'<br>same height')+' <span class="sm">to '+nx.id+'</span>':'<span class="sm">'+elFt(W.L-d.u)+' to the right corner</span>',(d.hit?'<b class="mvt">On a filled cell and no clear spot within 3 ft: decide on site</b>':d.mv?'<b class="mvt">Mark here. Moved '+elFt(Math.abs(d.u-d.u0))+(d.u>d.u0?' right':' left')+' of E1 to clear a filled cell</b>':(d.asm?'Confirm, then mark':'Mark'))+'<br><span class="sm">'+ck+(d.cell==null?'':' · filled cell '+elFt(Math.abs(d.cell-d.u))+(d.cell>d.u?' right':' left'))+'</span>']; }))+'</div>'; }); });
   const ex=(extPos||[]).map((p,i)=>{ if(!p) return null; let bd=1e9; kfCells().forEach(c=>{ if(c.top<p[1]-0.2) return; const q=Math.hypot(c.x-p[0],c.z-p[2]); if(q<bd) bd=q; }); return {n:i+1,x:p[0],z:p[2],y:p[1],bd,hit:bd<0.6}; }).filter(Boolean);
   return {tot,hit,asm,body,
-    head:'<p class="cnt">'+tot+' boxes on the inside face of block walls · '+hit+' land on a filled cell · '+asm+' with assumed height or position · '+ex.length+' weatherproof boxes outside</p>',
-    over:'<div class="wsheet"><p class="cnt">Whole house from above · north is up</p>'+wrap(cmuOver(all,ex))+'<p class="sm">Green dot: box in a block wall. Red dot: box on a filled cell. Blue square: weatherproof box on the outside face. Small red squares: grout-filled cells from F1A and F2B.</p></div>',
+    head:'<p class="cnt">'+tot+' boxes on the inside face of block walls · '+hit+' moved clear of a filled cell · '+asm+' with assumed height or position · '+ex.length+' weatherproof boxes outside</p>',
+    over:'<div class="wsheet"><p class="cnt">Whole house from above · rear of the house is up, as on the plan sheets</p>'+wrap(cmuOver(all,ex))+'<p class="sm">Green dot: box in a block wall. Red dot: box moved clear of a filled cell. Blue square: weatherproof box on the outside face. Small red squares: grout-filled cells from F1A and F2B.</p></div>',
     notes:'<p class="note"><b>What the plans say.</b> F1A and F2B: #5 vertical dowel at all wall openings and jambs, all corners, under all girders and at 48 in. o.c. maximum; fill cells at vertical dowels. 1/S1: #5 vertical bars grouted solid; double course of bond beam block at the top of the wall, grouted solid with one #5 continuous; precast lintel with #5 in a filled cell at all openings; 1/2 in. gypsum board over 1x2 P.T. furring at 24 in. o.c. with R5 foam board. 1/S3: jamb cells filled each side of every window, lintel with 8 in. minimum bearing.</p>'+
      '<p class="note"><b>Where not to cut.</b> The red bands are the filled cells drawn on the foundation plans. Do not cut or recess into them, the top two courses (bond beam), the lintel over an opening or its 8 in. bearing, or the jamb cells. The mason may have shifted a cell by one block: sound each mark with a hammer before cutting (a filled cell sounds solid) and move 8 in. if it is filled. Any cut into a filled cell or bond beam needs the engineer first.</p>'+
      '<p class="note"><b>Box depth.</b> The finish over the block is 3/4 in. furring plus gypsum board: 1-1/4 in. with the 1/2 in. board on S1, 1-3/8 in. with 5/8 in. board. A 4 in. square box 1-1/4 in. deep with a 5/8 in. mud ring fits in that space without recessing the block. A standard 2-1/8 in. deep box needs about 1 in. of recess into the face shell. Agree the box with the electrician before marking. This is arithmetic from 1/S1, not a detail on the plans.</p>'+
-     '<p class="note"><b>Marking sequence.</b> 1. Shoot a level line at 48 in. above finished floor around the house; take every height from it and add the finish floor thickness if you measure from the slab. 2. Wall by wall, measure from the left corner as you face the wall from inside. 3. Mark the box outline, its type and its circuit. 4. Mark the cable drop straight up to the attic in the same hollow cell. 5. Photograph each marked wall. 6. Walk the marks with the electrician before anyone cuts. Kitchen, bath and patio counter boxes follow the cabinet shop drawings; TV boxes are confirmed with the owner.</p>'+
+     '<p class="note"><b>Marking sequence.</b> 1. Shoot a level line at 48 in. above finished floor around the house; take every height from it and add the finish floor thickness if you measure from the slab. 2. Wall by wall, measure the first box from the left corner as you face the wall from inside, then go box to box, center to center. Each wall gives one height for its first box; the rest are so much higher or lower. 3. Mark the box outline, its type and its circuit. 4. Mark the cable drop straight up to the attic in the same hollow cell. 5. Photograph each marked wall. 6. Walk the marks with the electrician before anyone cuts. Kitchen, bath and patio counter boxes follow the cabinet shop drawings; TV boxes are confirmed with the owner.</p>'+
      '<p class="note">Distances are scaled from E1 and A2A to the box center, good to about 3 in. Cell positions are scaled from F1A and F2B. The same cells are drawn as black squares on E1 and A2A, and they match. Every exterior window and door is placed between its two jamb cells as the plan draws them, so no cell crosses an opening. New positions for boxes on a filled cell are a proposal to clear the cell; check them against cabinets and openings.</p>',
-    ext:'<h3>Outside face · '+ex.length+' weatherproof GFI boxes</h3><div class="wsheet"><p class="note">Blue squares on the whole-house view. Located from the two outside faces of the house: west face of the master bedroom wall and north face of the rear wall.</p>'+tbl(['','From west face','From north face','What to do'],ex.map(p=>['<b class="bid'+(p.hit?' mv':'')+'">X'+p.n+'</b>',elFt(Math.abs(p.x-10.0))+(p.x>=10?' east':' west'),elFt(Math.abs(p.z-9.66))+(p.z>=9.66?' south':' north'),(p.hit?'<b class="mvt">On or beside a filled cell: shift 8 in.</b>':'Mark')+'<br><span class="sm">center '+Math.round(p.y*12)+'&quot; above floor · nearest filled cell '+elFt(p.bd)+'</span>']))+'</div>'}; }
+    ext:(()=>{ const X=extBuild(wrap); return '<h3>Outside face · '+X.n+' items</h3>'+X.head+X.over+X.notes+X.body; })()}; }
 // printable sheets: same content, with the plan crops as pictures
 window.kfCmuPrint=async()=>{ const img=new Image(); await new Promise((ok,no)=>{ img.onload=ok; img.onerror=no; img.src=EL_E1.src; }); const E=EL_E1, sx=img.naturalWidth/(E.x1-E.x0), sz=img.naturalHeight/(E.z1-E.z0);
   // one picture per plan: the E1 crop and the marks live in the same SVG, so they can never separate or split across pages
   const wrap=P=>{ const c=document.createElement('canvas'), pf=Math.min(sx,(P.x1-P.x0)>60?18:44); c.width=Math.round((P.x1-P.x0)*pf); c.height=Math.round((P.z1-P.z0)*pf); const q=c.getContext('2d'); q.fillStyle='#fff'; q.fillRect(0,0,c.width,c.height); q.imageSmoothingQuality='high'; q.drawImage(img,(P.x0-E.x0)*sx,(P.z0-E.z0)*sz,(P.x1-P.x0)*sx,(P.z1-P.z0)*sz,0,0,c.width,c.height);
     const m=/viewBox="0 0 (\d+) (\d+)"/.exec(P.s); return '<div class="pl">'+P.s.replace(/^(<svg[^>]*>)/,'$1<image href="'+c.toDataURL('image/jpeg',0.82)+'" x="0" y="0" width="'+m[1]+'" height="'+m[2]+'" preserveAspectRatio="none"/>')+'</div>'; };
   return cmuBuild(wrap); };
+// Block walls are dimensioned at the final box positions: a box that lands on a filled cell is moved clear of it first, and every chain is center to center.
+// nearest position along the wall that is clear of every filled cell, of the wall ends and of the other boxes at that height
+function clearPos(u,hw,cells,L,others,bans){ const need=hw+0.333+0.12, ok=v=>v-hw>=0.2&&v+hw<=L-0.2&&cells.every(c=>Math.abs(c-v)>=need)&&others.every(o=>Math.abs(o[0]-v)>=hw+o[1]+0.08)&&(bans||[]).every(b=>v<=b[0]||v>=b[1]); for(let st=0;st<=130;st++){ const dv=st*0.0417; if(ok(u+dv)) return u+dv; if(ok(u-dv)) return u-dv; } return null; }
+function finalWall(W,r){ if(W.fin) return W; const NS=W.side==='N'||W.side==='S', flip=W.side==='S'||W.side==='W', a0=NS?r[2]:r[4], a1=NS?r[3]:r[5];
+  if(!W.cmu){ // a room side that is framing for part of its length and block for the rest: only the boxes on the block part are treated
+    const line=W.side==='N'?r[4]:W.side==='S'?r[5]:W.side==='W'?r[2]:r[3], hitW=d=>d.lineO==null?wallAt(NS,line,d.p):null, blk=W.devs.filter(d=>{ const w=hitW(d); return w&&w.t>0.6; }); if(!blk.length) return W;
+    const wl=hitW(blk[0]).wl; W.part=true; blk.forEach(d=>{ d.blk=true; }); W.cells=kfCells().filter(c=>{ const al=NS?c.x:c.z; return Math.abs((NS?c.z:c.x)-wl)<0.55&&al>a0-0.5&&al<a1+0.5; }).map(c=>({u:flip?a1-(NS?c.x:c.z):(NS?c.x:c.z)-a0,top:c.top})).sort((p,q)=>p.u-q.u);
+    blk.forEach(d=>{ const hc=EL_TYPES[d.t].h/12; let b=null; W.cells.forEach(c=>{ if(c.top<hc-0.2) return; if(b===null||Math.abs(c.u-d.u)<Math.abs(b.u-d.u)) b=c; }); if(b){ d.cell=b.u; d.hit=Math.abs(b.u-d.u)<d.hw+0.333+0.08; } }); }
+  W.fin=true; W.cc=true;
+  W.devs.forEach(d=>{ if(!(d.hit&&d.lineO==null)) return; const hc=EL_TYPES[d.t].h/12, cs=W.cells.filter(c=>c.top>=hc-0.2).map(c=>c.u), nu=clearPos(d.u,d.hw,cs,W.L,W.devs.filter(o=>o!==d&&EL_TYPES[o.t].h===EL_TYPES[d.t].h).map(o=>[o.u,o.hw]),(W.ops||[]).filter(o=>!o.soft&&o.u1-o.u0<W.L-0.2&&hc+0.36>o.sill&&hc-0.19<(o.head||8)+0.17).map(o=>[o.u0-0.5-d.hw,o.u1+0.5+d.hw])); if(nu===null) return; d.u0=d.u; d.u=nu; d.p=flip?a1-d.u:a0+d.u; d.mv=true; d.hit=false; let b=1e9; cs.forEach(c=>{ if(Math.abs(c-d.u)<Math.abs(b)) b=c-d.u; }); d.cell=d.u+b; });
+  W.devs.sort((p,q)=>p.u-q.u); return W; }
 // elevation with the grout-filled cells of the block wall drawn over it; boxes that land on a cell are ringed
-function elSVGc(W){ let s=elSVG(W); if(!W.cmu||!W.cells||!W.cells.length) return s; const k=22,H=11.333,mx=46,mt=30,by=mt+H*k; let g='<g class="L-cell">';
+function elSVGc(W){ let s=elSVG(W); if(!(W.cmu||W.part)||!W.cells||!W.cells.length) return s; const k=22,H=11.333,mx=46,mt=30,by=mt+H*k; let g='<g class="L-cell">';
   W.cells.forEach(cc=>{ const c=cc.u, hh=Math.min(H,cc.top), x0=Math.max(0,c-0.333), x1=Math.min(W.L,c+0.333); if(x1<=x0) return; g+=`<rect x="${(mx+x0*k).toFixed(1)}" y="${(by-hh*k).toFixed(1)}" width="${((x1-x0)*k).toFixed(1)}" height="${(hh*k).toFixed(1)}" fill="#c8102e" fill-opacity="0.17" stroke="#c8102e" stroke-width="0.8" stroke-dasharray="4 3"/>`; });
+  W.devs.filter(d=>d.mv).forEach(d=>{ const x0=mx+d.u0*k, x1=mx+d.u*k, cy=by-EL_TYPES[d.t].h/12*k; g+=`<rect x="${(x0-5).toFixed(1)}" y="${(cy-7).toFixed(1)}" width="10" height="14" fill="none" stroke="#c8102e" stroke-width="1.2" stroke-dasharray="3 2"/><line x1="${x0.toFixed(1)}" y1="${(cy-11).toFixed(1)}" x2="${x1.toFixed(1)}" y2="${(cy-11).toFixed(1)}" stroke="#c8102e" stroke-width="1.2"/><text x="${((x0+x1)/2).toFixed(1)}" y="${(cy-15).toFixed(1)}" font-size="8" font-weight="700" fill="#c8102e" text-anchor="middle">moved</text>`; });
   W.devs.filter(d=>d.hit).forEach(d=>{ const cx=mx+d.u*k, cy=by-EL_TYPES[d.t].h/12*k; g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="15" fill="none" stroke="#c8102e" stroke-width="2.4"/><text x="${cx.toFixed(1)}" y="${(cy-19).toFixed(1)}" font-size="9" font-weight="700" fill="#c8102e" text-anchor="middle">MOVE</text>`; });
-  g+=`<text x="${mx+4}" y="${by+62}" font-size="9" fill="#c8102e">Red bands: grout-filled cells with #5 bar (F1A / F2B, jambs per 1/S3). Do not cut.</text>`;
+  g+=`<text x="${mx+4}" y="${by+62}" font-size="9" fill="#c8102e">Red bands: grout-filled cells, do not cut. Dashed box: where E1 drew a box that was moved clear. All dimensions center to center.</text>`;
   return s.replace(/<\/svg>\s*$/,g+'</g></svg>'); }
 const tbl=(head,rows)=>'<div class="tw"><table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
 const up5=v=>Math.ceil(v/5)*5;
@@ -1259,10 +1332,11 @@ function build(){
     mk(r[1]+' · '+ds.length,()=>{ if(scene){ if(runs) runs.visible=false; fly(r); } setSheet('half'); toSec('r_'+r[0]); });
     const sec=document.createElement('section'); sec.className='room'; sec.id='r_'+r[0];
     let h=`<h2>${r[1]}</h2><div class="trk" data-room="${r[0]}">`+STAGES.map(s=>`<label><input type="checkbox" disabled data-k="${s[0]}"> ${s[1]}</label>`).join('')+`</div><p class="cnt">${ds.length} boxes · ${ds.filter(d=>d.asm).length} to verify · ${ds.filter(d=>d.gf).length} GFCI protected · room ${elFt(r[3]-r[2])} × ${elFt(r[5]-r[4])} · ceiling 11'-4"</p><div class="mini"><img class="m3d" data-room="${r[0]}" alt="3D view of ${r[1]}"><div class="kpw" hidden>`+keyPlan(r)+`</div>`+(lightChains(r).L.length?`<div class="kpw kpl" hidden>`+keyPlanL(r)+`</div>`:'')+`<div class="mt"><button class="see" data-fly="${r[0]}">Open in 3D</button><button class="see" data-flip="1">E1 plan with dimensions</button>`+(lightChains(r).L.length?`<button class="see" data-flip="l">Lighting dimensions</button>`:'')+`</div></div>`;
-    { const ws=['N','E','S','W'].map(sd=>[sd,elWall(r,sd,WALLS)]).filter(q=>q[1].devs.length), nm={N:'North',E:'East',S:'South',W:'West'}; if(ws.length){ h+='<div class="wtabs" data-room="'+r[0]+'">'+ws.map((q,i)=>`<button type="button" data-w="${q[0]}" aria-pressed="${i?'false':'true'}">${nm[q[0]]} · ${q[1].devs.length}</button>`).join('')+'</div>'+ws.map((q,i)=>`<div class="wall" data-w="${q[0]}"${i?' hidden':''}>`+elSVGc(q[1])+'</div>').join(''); } }
+    { const ws=['N','E','S','W'].map(sd=>[sd,finalWall(elWall(r,sd,WALLS),r)]).filter(q=>q[1].devs.length), nm=sideName; if(ws.length){ h+='<div class="wtabs" data-room="'+r[0]+'">'+ws.map((q,i)=>`<button type="button" data-w="${q[0]}" aria-pressed="${i?'false':'true'}">${nm[q[0]]} · ${q[1].devs.length}</button>`).join('')+'</div>'+ws.map((q,i)=>`<div class="wall" data-w="${q[0]}"${i?' hidden':''}>`+elSVGc(q[1])+'</div>').join(''); } }
     const notes=ds.filter(d=>d.note||d.moved||d.asm).map(d=>sideName[d.side]+': '+d.T.n+(d.note?', '+d.note:'')+(d.moved?' (shifted to solid wall, clear of the opening)':'')+(d.T.src==='VFY'?' (height assumed)':''));
     if(notes.length) h+='<p class="note">'+notes.join(' · ')+'</p>';
-    { const LL=lightChains(r).L; if(LL.length) h+='<p class="cnt">Lighting · '+LL.length+' fixtures · scaled from E1, which has no written dimensions for fixtures</p>'+tbl(['No.','Fixture','From W wall','From E wall','From N wall','From S wall'],LL.map(l=>[EL_LIGHTS.indexOf(l)+1,LTN[l[2]]||l[2],elFt(l[0]-r[2]),elFt(r[3]-l[0]),elFt(l[1]-r[4]),elFt(r[5]-l[1])])); }
+    { const XQ=extData().map(q=>({q,it:q.it.filter(o=>o.room===r)})).filter(a=>a.it.length); if(XQ.length) h+='<p class="cnt">Outside face of this room · '+XQ.reduce((a,b)=>a+b.it.length,0)+' items · stand outside facing the wall; distances scaled from E1</p>'+XQ.map(a=>extBlock(a.q,a.it)).join(''); }
+    { const LL=lightChains(r).L; if(LL.length) h+='<p class="cnt">Lighting · '+LL.length+' fixtures · scaled from E1, which has no written dimensions for fixtures</p>'+tbl(['No.','Fixture','From master-side wall','From garage-side wall','From rear wall','From front wall'],LL.map(l=>[EL_LIGHTS.indexOf(l)+1,LTN[l[2]]||l[2],elFt(l[0]-r[2]),elFt(r[3]-l[0]),elFt(l[1]-r[4]),elFt(r[5]-l[1])])); }
     sec.innerHTML=h; main.appendChild(sec); });
   // ---------- work plan and tracking
   const PH=[['p0','Before the electrician starts','MTD','Interior framing complete and roof dried-in. Walk the house with this layout: confirm every ringed box (assumed height or shifted position), cabinet layout, TV heights and appliance specs.'],
@@ -1292,6 +1366,9 @@ function build(){
    '<h3>Service and feeders (riser diagram, E2)</h3>'+tbl(['Item','Rating / description','Conductors','Conduit','Length'],S.rows)+
    '<h3>Load calculation (E2)</h3>'+tbl(['','Load','Amps at 240 V','Result'],S.load)+
    '<h3>Panel A · 200 A MLO · 26 of 42 spaces used · 35.7 / 35.4 kVA</h3>'+a+'<h3>Panel B · 200 A MLO · 19 of 42 spaces used · 34.4 / 32.9 kVA</h3>'+b+
+   '<h3>Mounting heights</h3><p class="note">Center of the box above the finished floor, in inches. E1 writes two of these; the meter follows the FPL service standard; the others are trade standards or assumptions. Change any value and save: every elevation, table and marking sheet on this device uses it and stops showing it as assumed. The printable PDF is made with the values shown here as defaults.</p>'+
+   tbl(['Item','Height (in.)','Comes from'],Object.keys(EL_TYPES).map(k=>[EL_TYPES[k].n,`<input type="number" inputmode="numeric" min="4" max="144" data-ht="${k}" value="${EL_TYPES[k].h}" style="width:74px;height:36px;font-size:15px">`,hsrc(EL_TYPES[k].src)]).concat(Object.keys(EXH).map(k=>[EXH[k][2],`<input type="number" inputmode="numeric" min="4" max="144" data-ht="x${k}" value="${EXH[k][0]}" style="width:74px;height:36px;font-size:15px">`,hsrc(EXH[k][1])])))+
+   '<p><button class="see" id="htSave">Save heights and redraw</button> <button class="see" id="htReset">Back to defaults</button></p>'+
    '<h3>Home runs</h3>'+tbl(['Circuit','Breaker','Wire (E2)','Load as written on E2','Lands at (E1)','Home run','Basis',''],['A','B'].reduce((o,k)=>o.concat(EL_PANEL[k].map(c=>{ const key=k+' '+c[0], R0=ROUTES[key], cc=EL_CIRC[key]||{}, e2=c[3].replace(/^General branch: .*/,'General branch cir.').replace(/ \((?:master bath|cabana, bath 2|west|front|east, garage|patio|garage west|garage east|\d of 3)\)$/,'');
      return [k+'-'+c[0],c[1]+' A / '+c[2]+'P',c[4],e2,R0&&R0.home?R0.home.to:'Not drawn on E1: field locate',R0&&R0.home?R0.home.len+' ft':'',cc.sug?'Proposed':SPLIT[key]?'Type on E2, split proposed':R0&&R0.home?'E2 and E1':'E2 only',R0&&R0.home?`<button class="see" data-ckt="${key}">Show</button>`:'']; })),[]))+
    '<p class="note">A home run is the cable from the panel to the first box of the circuit. "E2 and E1": the schedule names the load and E1 draws it. "Type on E2, split proposed": the schedule repeats one name on several circuits (bathroom, exterior and garage GFIs) without saying which devices go on which. "Proposed": general branch circuit with no assignment on the plans. Lengths are estimates along the drawn route, with 2 ft of make-up.</p>'+
@@ -1299,13 +1376,13 @@ function build(){
    '<h3>Boxes with no circuit named on E2</h3><p class="note" id="unas"></p><h3>How the wiring is routed</h3><p class="note">Each circuit leaves its panel on the garage east wall, rises to the attic, runs along the trusses and drops down the wall to the first box. From there it goes box to box (up, across, down), nearest box next. Lighting circuits feed the switch boxes first; a switch leg (dashed) then runs from each switch box to its fixtures, one ceiling box per fixture. Dedicated circuits run straight to their equipment and end in a disconnect or junction box (dark cube). On block walls the drop is drawn as a gray conduit: with 3/4" furring the cable is sleeved or run in the block cell and the box is recessed into the block, per the electrician\'s method. Thick gray pipes are the service conduits: lateral to the utility transformer, feeders through the wall to both panels, and the generator feed.</p><p class="note">Rows marked * are general circuits: E2 gives 13 of them without saying what each one serves, so the split by room is a suggestion. Which switch controls which fixture is taken as the nearest switch box, not traced from the dashed lines on E1. 3-way and 4-way travelers, smoke detectors, exhaust fans, flood lights and low voltage are not routed.</p>'+'<p class="note">How lengths were estimated: the drawn route of each circuit, measured along X, Y and Z, plus 2 ft of make-up at every box. Totals include 10% waste. Sheet E2 lists 13 general branch circuits without saying which rooms they serve, so the room names on those rows are a suggested split for the electrician to confirm. Well pump and lift station are outside the model: field measure. E2 wire sizes are based on THWN copper in conduit.</p>'+
    '<p class="note"><b>Questions for the engineer / electrician:</b> E1 shows no circuit numbers, panel letters or home runs, and E2 does not say what each of the 13 general branch circuits feeds. E2 tags AHU/heat #1 at 30 A on #10 and #2 at 60 A on #4, while M2 gives AHU #1 the 10 kW heater (60 A) and AHU #2 the 5 kW heater (30 A); here each circuit lands on the unit with the same number on M1, so the breaker and wire may be on the wrong unit until this is answered. E1 draws a third "ELEC PANEL" on the garage west wall that is not on the E2 riser. E1 draws three disconnects at the irrigation and pool pumps; E2 lists an irrigation pump and a pool pump. E2 shows one 20 A small-appliance circuit, while its own load calculation counts 4,500 VA (three circuits) and NEC 210.11(C)(1) asks for at least two. The summer kitchen, butler pantry and master bar counter receptacles are not named on any circuit. The two car chargers are both 50 A but one is #6 and the other #8.</p>';
   { const cs=document.createElement('section'); cs.className='room'; cs.id='sec_cmu'; const B=cmuBuild(kpWrap);
-    cs.innerHTML='<h2>CMU wall marking</h2>'+B.head+'<a class="see" id="cmuPdf" href="cmu-marking.pdf" target="_blank" hidden>Printable marking sheets (PDF)</a>'+B.over+B.notes+B.body+B.ext;
+    cs.innerHTML='<h2>CMU wall marking</h2>'+B.head+'<div id="abBox"></div>'+'<a class="see" id="cmuPdf" href="cmu-marking.pdf" target="_blank" hidden>Printable marking sheets (PDF)</a>'+B.over+B.notes+B.body+B.ext;
     main.appendChild(cs); fetch('cmu-marking.pdf',{method:'HEAD'}).then(q=>{ if(q.ok&&/pdf/.test(q.headers.get('content-type')||'')) $('cmuPdf').hidden=false; }).catch(()=>{}); }
   { const ls=document.createElement('section'); ls.className='room'; ls.id='sec_light'; const inRoom=l=>EL_ROOMS.some(r=>l[0]>=r[2]&&l[0]<=r[3]&&l[1]>=r[4]&&l[1]<=r[5]), oth=EL_LIGHTS.filter(l=>!inRoom(l)), cnt={}; EL_LIGHTS.forEach(l=>{ cnt[l[2]]=(cnt[l[2]]||0)+1; });
     const near=l=>{ let b=null,bd=1e9; EL_ROOMS.forEach(r=>{ const d=Math.max(r[2]-l[0],0,l[0]-r[3])+Math.max(r[4]-l[1],0,l[1]-r[5]); if(d<bd){ bd=d; b=r; } }); return b[1]; }, off=(v,a,b)=>v>=0?elFt(v)+' '+a:elFt(-v)+' '+b;
     ls.innerHTML='<h2>Lighting layout</h2><p class="cnt">'+EL_LIGHTS.length+' fixtures counted on E1</p><p class="note">E1 draws every fixture to scale (1/4" = 1 ft) but writes no dimensions for them, so every distance here is scaled from the drawing, to the fixture center, from the finished face of the room walls. Good to about 3 in. Before cutting, set rows on the ceiling with the room centerlines and the truss layout, and confirm with the owner. Each room tab has a "Lighting dimensions" plan and a table; "Light dimensions" in the 3D draws the same chains on the floor.</p>'+
-     tbl(['Fixture','Qty'],Object.keys(cnt).map(k=>[LTN[k]||k,cnt[k]]))+'<p class="cnt">Closets, garage side rooms and exterior · '+oth.length+' fixtures</p><p class="note">These sit outside the rooms listed in this app. They are located from the two outside faces of the house: the west face of the master bedroom wall and the north face of the rear wall.</p>'+
-     tbl(['No.','Fixture','Nearest room','From house west face','From house north face'],oth.map(l=>[EL_LIGHTS.indexOf(l)+1,LTN[l[2]]||l[2],near(l),off(l[0]-10.0,'east','west'),off(l[1]-9.66,'south','north')])); main.appendChild(ls); }
+     tbl(['Fixture','Qty'],Object.keys(cnt).map(k=>[LTN[k]||k,cnt[k]]))+'<p class="cnt">Closets, garage side rooms and exterior · '+oth.length+' fixtures</p><p class="note">These sit outside the rooms listed in this app. They are located from two outside faces of the house: the master-side face (the long wall of the master wing) and the rear face of the master bedroom.</p>'+
+     tbl(['No.','Fixture','Nearest room','From master-side face','From rear face'],oth.map(l=>[EL_LIGHTS.indexOf(l)+1,LTN[l[2]]||l[2],near(l),off(l[0]-10.0,'toward the garage','outside the master side'),off(l[1]-9.66,'toward the front','behind the rear face')])); main.appendChild(ls); }
 
   main.appendChild(ps);
   // ---------- takeoff
@@ -1358,12 +1435,45 @@ build();
 $('bDim').onclick=()=>{ dims.userData.on=!dims.userData.on; dims.visible=dims.userData.on; if(dims.visible){ top(); } }; $('bE1').onclick=()=>{ under.visible=!under.visible; house.root.traverse(o=>{ if(o.isMesh&&/^Piso_/.test(o.name||'')) o.visible=!under.visible; }); };
 document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('#wl button'); if(!b||!runs) return; const k=b.dataset.w; if(k[0]==='#') WF.g[k]=WF.g[k]===false; else if(k==='A'||k==='B') WF.pan[k]=!WF.pan[k]; else WF[k]=!WF[k]; WF.one=null; if(k!=='ld'){ runs.visible=true; if(window._lenG){ scene.remove(window._lenG); window._lenG=null; } } wireApply(); });
 { const st=document.createElement('style'); st.textContent='a.see{display:inline-block;text-decoration:none;border:1px solid #192f59;color:#192f59;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;margin:4px 0 8px}.lay button,.wtabs button{min-height:36px}.bid{display:inline-block;min-width:30px;text-align:center;border:2px solid #15803d;color:#15803d;border-radius:999px;padding:1px 6px;font-size:12px}.bid.mv{border-color:#c8102e;color:#c8102e}.mvt{color:#c8102e}.sm{font-size:11px;color:#5b626c;line-height:1.35}#sec_cmu .wsheet{margin:0 0 16px}#sec_cmu .kp{margin:6px 0}.wl{position:static!important;flex-wrap:wrap!important;background:transparent!important;padding:2px 0 10px!important;overflow:visible!important}.wl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.wl button[aria-pressed="false"] i{opacity:.35}'; document.head.appendChild(st); wireApply(); }
+// ---------- As-built: field measurements against the planned position of every penetration. Kept in this browser (measurements in localStorage, photos in IndexedDB).
+(function(){ const K='kf_asbuilt'; let D={}; try{ D=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){} D.items=D.items||{}; D.added=D.added||[];
+  const keep=()=>{ try{ localStorage.setItem(K,JSON.stringify(D)); return true; }catch(e){ return false; } };
+  const ST={pending:['Pending verification','#f97316'],verified:['Verified','#16a34a'],relocated:['Relocated','#ca8a04'],added:['Added','#2563eb'],review:['Requires review','#dc2626'],abandoned:['Abandoned / not cut','#6b7280']}, TOL=3;
+  const inft=v=>{ const n=Math.round(Math.abs(v)), f=Math.floor(n/12); return (v<0?'-':'')+f+"'-"+(n-f*12)+'"'; };
+  const stat=id=>{ const r=ABR[id], m=D.items[id]; if(!m||(m.u==null&&m.h==null&&!m.st)) return 'pending'; if(m.st) return m.st; if(m.u!=null&&r.cells.some(c=>Math.abs(c-m.u)<r.hw+4)) return 'review'; const du=m.u==null?0:Math.abs(m.u-r.u), dh=m.h==null?0:Math.abs(m.h-r.h); return du<=TOL&&dh<=TOL?'verified':'relocated'; };
+  let idb=null; try{ const q=indexedDB.open('kf_asbuilt',1); q.onupgradeneeded=()=>q.result.createObjectStore('photos'); q.onsuccess=()=>{ idb=q.result; }; }catch(e){}
+  const pget=(id,cb)=>{ if(!idb) return cb(null); try{ const q=idb.transaction('photos').objectStore('photos').get(id); q.onsuccess=()=>cb(q.result||null); q.onerror=()=>cb(null); }catch(e){ cb(null); } }, pset=(id,v)=>{ if(!idb) return; try{ const st=idb.transaction('photos','readwrite').objectStore('photos'); if(v) st.put(v,id); else st.delete(id); }catch(e){} };
+  let colors=false, cur=null, pic=undefined;
+  function paint(){ const ids=Object.keys(ABR), cnt={}; ids.forEach(id=>{ const k=stat(id); cnt[k]=(cnt[k]||0)+1; }); if(D.added.length) cnt.added=(cnt.added||0)+D.added.length;
+    document.querySelectorAll('b[data-ab]').forEach(b=>{ const k=stat(b.dataset.ab); b.style.borderColor=k==='pending'?'':ST[k][1]; b.style.color=k==='pending'?'':ST[k][1]; b.style.cursor='pointer'; b.title=ST[k][0]; });
+    ids.forEach(id=>{ const d=ABR[id].dev; if(!d||!d.ms||!d.ms[0]) return; const m=d.ms[0].material; if(m.userData.c0==null) m.userData.c0=m.color.getHex(); m.color.setHex(colors?parseInt(ST[stat(id)][1].slice(1),16):m.userData.c0); }); if(typeof dirty!=='undefined') dirty=40;
+    const box=$('abBox'); if(!box) return; const rows=ids.map(id=>{ const r=ABR[id], m=D.items[id]||{}, k=stat(id); return [`<b class="bid" data-ab="${id}" style="border-color:${ST[k][1]};color:${ST[k][1]};cursor:pointer">${id}</b>`,r.n+'<br><span class="sm">'+r.w+'</span>',inft(r.u)+' · '+r.h+'"',m.u!=null||m.h!=null?(m.u!=null?inft(m.u):'not measured')+' · '+(m.h!=null?m.h+'"':'not measured'):'',m.u!=null?(Math.round(m.u-r.u)>0?'+':'')+Math.round(m.u-r.u)+'" across'+(m.h!=null?', '+(Math.round(m.h-r.h)>0?'+':'')+Math.round(m.h-r.h)+'" up':''):'',ST[k][0]+(m.note?'<br><span class="sm">'+m.note.replace(/</g,'&lt;')+'</span>':'')]; });
+    box.innerHTML='<h3>As-built register</h3><p class="note">Tap any tag (here, in the tables or on the wall sheets) to enter what was built: distance from the left corner to the center of the box, height from the slab to its center, a note and a photo. The app compares it with the planned position. Within '+TOL+' in. counts as verified, because planned positions are scaled from the plans. A measured position that touches a grout-filled cell is marked for review. Everything is kept on this device; use Export to hand it over.</p>'+
+      '<p>'+Object.keys(ST).map(k=>`<span class="bid" style="border-color:${ST[k][1]};color:${ST[k][1]};margin:0 6px 6px 0">${cnt[k]||0} ${ST[k][0]}</span>`).join('')+'</p>'+
+      `<p><button class="see" id="abCol">${colors?'3D: back to device colors':'3D: color boxes by as-built status'}</button> <button class="see" id="arGo">AR camera view</button> <a class="see" id="arPdf" href="ar-markers.pdf" target="_blank">Print the two AR sheets</a> <button class="see" id="abAdd">Add a penetration not on the plans</button> <button class="see" id="abExp">Export CSV</button></p>`+
+      '<details><summary>Compare planned and built · '+ids.length+' penetrations</summary>'+tbl(['','Item','Planned: from left · height','Built','Difference','Status'],rows)+
+      (D.added.length?'<p class="cnt">Added in the field</p>'+tbl(['Label','Where','From left · height','Note',''],D.added.map((a,i)=>[a.id,(a.w||'').replace(/</g,'&lt;'),(a.u!=null?inft(a.u):'')+' · '+(a.h!=null?a.h+'"':''),(a.note||'').replace(/</g,'&lt;'),`<button class="see" data-abdel="${i}">Remove</button>`])):'')+'</details>'; }
+  const F=document.createElement('div'); F.id='abF'; F.style.cssText='position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45);display:none;align-items:flex-end';
+  F.innerHTML='<div style="background:#fff;width:100%;max-height:90%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px 26px;box-sizing:border-box;font-size:15px"><h3 id="abT" style="margin:0 0 4px"></h3><p class="sm" id="abP" style="margin:0 0 10px"></p><p id="abW" hidden><label>Room and wall<br><input id="abWi" style="width:100%;height:40px;font-size:16px"></label></p><p><label>From the left corner to the center of the box (inches)<br><input id="abU" type="number" inputmode="decimal" step="0.25" style="width:100%;height:40px;font-size:16px"></label></p><p><label>From the slab to the center of the box (inches)<br><input id="abH" type="number" inputmode="decimal" step="0.25" style="width:100%;height:40px;font-size:16px"></label></p><p><label>Status<br><select id="abS" style="width:100%;height:40px;font-size:16px"><option value="">Decide from the measurements</option><option value="verified">Verified</option><option value="relocated">Relocated</option><option value="review">Requires review</option><option value="abandoned">Abandoned / not cut</option></select></label></p><p><label>Note: why it moved, what was found<br><textarea id="abN" rows="2" style="width:100%;font-size:16px"></textarea></label></p><p><label>Photo<br><input id="abI" type="file" accept="image/*" capture="environment"></label><br><img id="abImg" alt="" style="max-width:100%;margin-top:6px;border-radius:8px;display:none"></p><p class="note" id="abR"></p><p><button class="see" id="abSave">Save</button> <button class="see" id="abClr">Clear this entry</button> <button class="see" id="abX">Close</button></p></div>'; document.body.appendChild(F);
+  const open=id=>{ cur=id; pic=undefined; const add=id===null, r=add?null:ABR[id], m=add?{}:(D.items[id]||{}); $('abT').textContent=add?'Penetration not on the plans':id+' · '+r.n; $('abP').textContent=add?'It gets the next ADD label. Write that label on the wall next to it.':r.w+' · planned '+inft(r.u)+' from the left corner, center '+r.h+'" above the slab'+(Math.abs(r.e1-r.u)>0.5?' · E1 had it at '+inft(r.e1):'')+(r.ck?' · '+r.ck:''); $('abW').hidden=!add; $('abWi').value=''; $('abU').value=m.u!=null?m.u:''; $('abH').value=m.h!=null?m.h:''; $('abS').value=m.st||''; $('abS').parentNode.parentNode.hidden=add; $('abN').value=m.note||''; $('abI').value=''; $('abImg').style.display='none'; $('abR').textContent=''; $('abClr').hidden=add; if(!add) pget(id,v=>{ if(v&&cur===id){ $('abImg').src=v; $('abImg').style.display='block'; } }); F.style.display='flex'; };
+  $('abI').addEventListener('change',ev=>{ const f=ev.target.files&&ev.target.files[0]; if(!f) return; const im=new Image(); im.onload=()=>{ const k=Math.min(1,1280/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); pic=c.toDataURL('image/jpeg',0.72); $('abImg').src=pic; $('abImg').style.display='block'; URL.revokeObjectURL(im.src); }; im.src=URL.createObjectURL(f); });
+  document.addEventListener('click',ev=>{ const t=ev.target, b=t.closest&&t.closest('b[data-ab]'); if(b&&ABR[b.dataset.ab]){ open(b.dataset.ab); return; }
+    if(t.id==='abX'||t===F){ F.style.display='none'; return; } if(t.id==='abAdd'){ open(null); return; } if(t.id==='abCol'){ colors=!colors; paint(); return; }
+    if(t.dataset&&t.dataset.abdel!=null){ D.added.splice(+t.dataset.abdel,1); keep(); paint(); return; }
+    if(t.id==='abClr'&&cur){ delete D.items[cur]; pset(cur,null); keep(); F.style.display='none'; paint(); return; }
+    if(t.id==='abSave'){ const num=v=>v===''?null:+v, u=num($('abU').value), h=num($('abH').value), note=$('abN').value.trim(); if(cur===null){ if(u==null&&h==null&&!note){ $('abR').textContent='Enter at least one measurement or a note.'; return; } const id='ADD-'+(D.added.reduce((a,x)=>Math.max(a,+x.id.slice(4)||0),0)+1); D.added.push({id,w:$('abWi').value.trim(),u,h,note,t:Date.now()}); if(pic) pset(id,pic); }
+      else { D.items[cur]={u,h,st:$('abS').value||undefined,note:note||undefined,t:Date.now()}; if(pic) pset(cur,pic); }
+      if(!keep()){ $('abR').textContent='Could not save on this device.'; return; } F.style.display='none'; paint(); return; }
+    if(t.id==='abExp'){ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"', L=[['Label','Item','Wall','Circuit','E1 from left (in)','Planned from left (in)','Planned height (in)','Built from left (in)','Built height (in)','Difference across (in)','Difference up (in)','Status','Note'].map(q).join(',')];
+      Object.keys(ABR).forEach(id=>{ const r=ABR[id], m=D.items[id]||{}; L.push([id,r.n,r.w,r.ck,Math.round(r.e1),Math.round(r.u),r.h,m.u,m.h,m.u!=null?Math.round(m.u-r.u):'',m.h!=null?Math.round(m.h-r.h):'',ST[stat(id)][0],m.note].map(q).join(',')); }); D.added.forEach(a=>L.push([a.id,'Added in the field',a.w,'','','','',a.u,a.h,'','','Added',a.note].map(q).join(',')));
+      const csv=L.join('\n'); try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='king-fisher-as-built.csv'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){} window._abCsv=csv; return; } });
+  window.kfAsBuilt={paint,stat,D,open}; paint(); })();
 $('bar').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; const t=b.textContent; if(window._cellG&&!/^CMU/.test(t)) window._cellG.visible=false; if(!/^Lighting|^Panels/.test(t)&&WF.ld){ WF.ld=false; wireApply(); } dirty=40; },true);
+document.addEventListener('click',ev=>{ const t=ev.target; if(t.id==='htSave'){ const o={}; document.querySelectorAll('input[data-ht]').forEach(i=>{ const v=+i.value; if(v>0&&String(v)!==i.defaultValue||KF_H[i.dataset.ht]) o[i.dataset.ht]=v; }); try{ localStorage.setItem('kf_heights',JSON.stringify(o)); location.reload(); }catch(e){ t.textContent='Could not save on this device'; } } if(t.id==='htReset'){ try{ localStorage.removeItem('kf_heights'); location.reload(); }catch(e){} } });
 $('bLeg').onclick=()=>$('leg').classList.toggle('on'); $('bMenu').onclick=()=>{ $('pop').hidden=!$('pop').hidden; }; $('v3d').addEventListener('pointerdown',()=>{ $('pop').hidden=true; anim=null; });
 (function(){ const sh=$('sheet'), g=$('grab'); let y0=0,h0=0,mv=false; const order=['peek','half','full'];
   g.addEventListener('pointerdown',e=>{ y0=e.clientY; h0=sh.getBoundingClientRect().height; mv=false; g.setPointerCapture(e.pointerId); sh.classList.add('drag'); });
   g.addEventListener('pointermove',e=>{ if(!g.hasPointerCapture(e.pointerId)) return; const d=y0-e.clientY; if(Math.abs(d)>6) mv=true; if(mv) sh.style.height=Math.max(70,Math.min(innerHeight-60,h0+d))+'px'; });
-  g.addEventListener('kf-expand',()=>setSheet('full'));
   g.addEventListener('pointerup',e=>{ sh.classList.remove('drag'); if(!mv){ setSheet(order[(order.indexOf(sh.dataset.s)+1)%3]); return; } const h=sh.getBoundingClientRect().height, H=innerHeight; setSheet(h<H*0.3?'peek':h<H*0.72?'half':'full'); });
   setSheet('peek'); })();
 (function(){ const L=[['str','Structure'],['ins','Insulation'],['dw','Drywall'],['wire','Wiring'],['cab','Cabinets'],['dim','Dimensions']], box=$('lay'); let off={}; try{ off=JSON.parse(localStorage.getItem('kf_layers')||'{}'); }catch(e){}
@@ -1392,6 +1502,1062 @@ $('bLeg').onclick=()=>$('leg').classList.toggle('on'); $('bMenu').onclick=()=>{ 
   if(/[?&#]guide\b/.test(location.search+location.hash)) setTimeout(window.kfGuide,1800);
 })();
 $('bRoof').onclick=()=>setRoof(!roofOn); $('bTop').onclick=top; $('bIso').onclick=iso; $('bRun').onclick=()=>{ const all=runs.children.every(g=>g.visible); if(runs.visible&&all) runs.visible=false; else { runs.visible=true; wireApply(); } }; $('bGhost').onclick=()=>{ LAY.cab=!ghosts.visible; ghosts.visible=!ghosts.visible;  if(finish) finish.visible=ghosts.visible; };
+})();
+
+(function(){var module={};
+/*
+Copyright (c) 2011 Juan Mellado
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+/*
+References:
+- "OpenCV: Open Computer Vision Library"
+  http://sourceforge.net/projects/opencvlibrary/
+- "Stack Blur: Fast But Goodlooking"
+  http://incubator.quasimondo.com/processing/fast_blur_deluxe.php
+*/
+
+var CV = CV || {};
+
+CV.Image = function(width, height, data){
+  this.width = width || 0;
+  this.height = height || 0;
+  this.data = data || [];
+};
+
+CV.grayscale = function(imageSrc, imageDst){
+  var src = imageSrc.data, dst = imageDst.data, len = src.length,
+      i = 0, j = 0;
+
+  for (; i < len; i += 4){
+    dst[j ++] =
+      (src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114 + 0.5) & 0xff;
+  }
+  
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+  
+  return imageDst;
+};
+
+CV.threshold = function(imageSrc, imageDst, threshold){
+  var src = imageSrc.data, dst = imageDst.data,
+      len = src.length, tab = [], i;
+
+  for (i = 0; i < 256; ++ i){
+    tab[i] = i <= threshold? 0: 255;
+  }
+
+  for (i = 0; i < len; ++ i){
+    dst[i] = tab[ src[i] ];
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  return imageDst;
+};
+
+CV.adaptiveThreshold = function(imageSrc, imageDst, kernelSize, threshold){
+  var src = imageSrc.data, dst = imageDst.data, len = src.length, tab = [], i;
+
+  CV.stackBoxBlur(imageSrc, imageDst, kernelSize);
+
+  for (i = 0; i < 768; ++ i){
+    tab[i] = (i - 255 <= -threshold)? 255: 0;
+  }
+
+  for (i = 0; i < len; ++ i){
+    dst[i] = tab[ src[i] - dst[i] + 255 ];
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+  
+  return imageDst;
+};
+
+CV.otsu = function(imageSrc){
+  var src = imageSrc.data, len = src.length, hist = [],
+      threshold = 0, sum = 0, sumB = 0, wB = 0, wF = 0, max = 0,
+      mu, between, i;
+
+  for (i = 0; i < 256; ++ i){
+    hist[i] = 0;
+  }
+  
+  for (i = 0; i < len; ++ i){
+    hist[ src[i] ] ++;
+  }
+
+  for (i = 0; i < 256; ++ i){
+    sum += hist[i] * i;
+  }
+
+  for (i = 0; i < 256; ++ i){
+    wB += hist[i];
+    if (0 !== wB){
+    
+      wF = len - wB;
+      if (0 === wF){
+        break;
+      }
+
+      sumB += hist[i] * i;
+      
+      mu = (sumB / wB) - ( (sum - sumB) / wF );
+
+      between = wB * wF * mu * mu;
+      
+      if (between > max){
+        max = between;
+        threshold = i;
+      }
+    }
+  }
+
+  return threshold;
+};
+
+CV.stackBoxBlurMult =
+  [1, 171, 205, 293, 57, 373, 79, 137, 241, 27, 391, 357, 41, 19, 283, 265];
+
+CV.stackBoxBlurShift =
+  [0, 9, 10, 11, 9, 12, 10, 11, 12, 9, 13, 13, 10, 9, 13, 13];
+
+CV.BlurStack = function(){
+  this.color = 0;
+  this.next = null;
+};
+
+CV.stackBoxBlur = function(imageSrc, imageDst, kernelSize){
+  var src = imageSrc.data, dst = imageDst.data,
+      height = imageSrc.height, width = imageSrc.width,
+      heightMinus1 = height - 1, widthMinus1 = width - 1,
+      size = kernelSize + kernelSize + 1, radius = kernelSize + 1,
+      mult = CV.stackBoxBlurMult[kernelSize],
+      shift = CV.stackBoxBlurShift[kernelSize],
+      stack, stackStart, color, sum, pos, start, p, x, y, i;
+
+  stack = stackStart = new CV.BlurStack();
+  for (i = 1; i < size; ++ i){
+    stack = stack.next = new CV.BlurStack();
+  }
+  stack.next = stackStart;
+
+  pos = 0;
+
+  for (y = 0; y < height; ++ y){
+    start = pos;
+    
+    color = src[pos];
+    sum = radius * color;
+    
+    stack = stackStart;
+    for (i = 0; i < radius; ++ i){
+      stack.color = color;
+      stack = stack.next;
+    }
+    for (i = 1; i < radius; ++ i){
+      stack.color = src[pos + i];
+      sum += stack.color;
+      stack = stack.next;
+    }
+  
+    stack = stackStart;
+    for (x = 0; x < width; ++ x){
+      dst[pos ++] = (sum * mult) >>> shift;
+      
+      p = x + radius;
+      p = start + (p < widthMinus1? p: widthMinus1);
+      sum -= stack.color - src[p];
+      
+      stack.color = src[p];
+      stack = stack.next;
+    }
+  }
+
+  for (x = 0; x < width; ++ x){
+    pos = x;
+    start = pos + width;
+    
+    color = dst[pos];
+    sum = radius * color;
+    
+    stack = stackStart;
+    for (i = 0; i < radius; ++ i){
+      stack.color = color;
+      stack = stack.next;
+    }
+    for (i = 1; i < radius; ++ i){
+      stack.color = dst[start];
+      sum += stack.color;
+      stack = stack.next;
+      
+      start += width;
+    }
+    
+    stack = stackStart;
+    for (y = 0; y < height; ++ y){
+      dst[pos] = (sum * mult) >>> shift;
+      
+      p = y + radius;
+      p = x + ( (p < heightMinus1? p: heightMinus1) * width );
+      sum -= stack.color - dst[p];
+      
+      stack.color = dst[p];
+      stack = stack.next;
+      
+      pos += width;
+    }
+  }
+
+  return imageDst;
+};
+
+CV.gaussianBlur = function(imageSrc, imageDst, imageMean, kernelSize){
+  var kernel = CV.gaussianKernel(kernelSize);
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+  
+  imageMean.width = imageSrc.width;
+  imageMean.height = imageSrc.height;
+
+  CV.gaussianBlurFilter(imageSrc, imageMean, kernel, true);
+  CV.gaussianBlurFilter(imageMean, imageDst, kernel, false);
+
+  return imageDst;
+};
+
+CV.gaussianBlurFilter = function(imageSrc, imageDst, kernel, horizontal){
+  var src = imageSrc.data, dst = imageDst.data,
+      height = imageSrc.height, width = imageSrc.width,
+      pos = 0, limit = kernel.length >> 1,
+      cur, value, i, j, k;
+      
+  for (i = 0; i < height; ++ i){
+    
+    for (j = 0; j < width; ++ j){
+      value = 0.0;
+    
+      for (k = -limit; k <= limit; ++ k){
+
+        if (horizontal){
+          cur = pos + k;
+          if (j + k < 0){
+            cur = pos;
+          }
+          else if (j + k >= width){
+            cur = pos;
+          }
+        }else{
+          cur = pos + (k * width);
+          if (i + k < 0){
+            cur = pos;
+          }
+          else if (i + k >= height){
+            cur = pos;
+          }
+        }
+
+        value += kernel[limit + k] * src[cur];
+      }
+    
+      dst[pos ++] = horizontal? value: (value + 0.5) & 0xff;
+    }
+  }
+
+  return imageDst;
+};
+
+CV.gaussianKernel = function(kernelSize){
+  var tab =
+    [ [1],
+      [0.25, 0.5, 0.25],
+      [0.0625, 0.25, 0.375, 0.25, 0.0625],
+      [0.03125, 0.109375, 0.21875, 0.28125, 0.21875, 0.109375, 0.03125] ],
+    kernel = [], center, sigma, scale2X, sum, x, i;
+
+  if ( (kernelSize <= 7) && (kernelSize % 2 === 1) ){
+    kernel = tab[kernelSize >> 1];
+  }else{
+    center = (kernelSize - 1.0) * 0.5;
+    sigma = 0.8 + (0.3 * (center - 1.0) );
+    scale2X = -0.5 / (sigma * sigma);
+    sum = 0.0;
+    for (i = 0; i < kernelSize; ++ i){
+      x = i - center;
+      sum += kernel[i] = Math.exp(scale2X * x * x);
+    }
+    sum = 1 / sum;
+    for (i = 0; i < kernelSize; ++ i){
+      kernel[i] *= sum;
+    }  
+  }
+
+  return kernel;
+};
+
+CV.findContours = function(imageSrc, binary){
+  var width = imageSrc.width, height = imageSrc.height, contours = [],
+      src, deltas, pos, pix, nbd, outer, hole, i, j;
+  
+  src = CV.binaryBorder(imageSrc, binary);
+
+  deltas = CV.neighborhoodDeltas(width + 2);
+
+  pos = width + 3;
+  nbd = 1;
+
+  for (i = 0; i < height; ++ i, pos += 2){
+  
+    for (j = 0; j < width; ++ j, ++ pos){
+      pix = src[pos];
+
+      if (0 !== pix){
+        outer = hole = false;
+
+        if (1 === pix && 0 === src[pos - 1]){
+          outer = true;
+        }
+        else if (pix >= 1 && 0 === src[pos + 1]){
+          hole = true;
+        }
+
+        if (outer || hole){
+          ++ nbd;
+          
+          contours.push( CV.borderFollowing(src, pos, nbd, {x: j, y: i}, hole, deltas) );
+        }
+      }
+    }
+  }  
+
+  return contours;
+};
+
+CV.borderFollowing = function(src, pos, nbd, point, hole, deltas){
+  var contour = [], pos1, pos3, pos4, s, s_end, s_prev;
+
+  contour.hole = hole;
+      
+  s = s_end = hole? 0: 4;
+  do{
+    s = (s - 1) & 7;
+    pos1 = pos + deltas[s];
+    if (src[pos1] !== 0){
+      break;
+    }
+  }while(s !== s_end);
+  
+  if (s === s_end){
+    src[pos] = -nbd;
+    contour.push( {x: point.x, y: point.y} );
+
+  }else{
+    pos3 = pos;
+    s_prev = s ^ 4;
+
+    while(true){
+      s_end = s;
+    
+      do{
+        pos4 = pos3 + deltas[++ s];
+      }while(src[pos4] === 0);
+      
+      s &= 7;
+      
+      if ( ( (s - 1) >>> 0) < (s_end >>> 0) ){
+        src[pos3] = -nbd;
+      }
+      else if (src[pos3] === 1){
+        src[pos3] = nbd;
+      }
+
+      contour.push( {x: point.x, y: point.y} );
+      
+      s_prev = s;
+
+      point.x += CV.neighborhood[s][0];
+      point.y += CV.neighborhood[s][1];
+
+      if ( (pos4 === pos) && (pos3 === pos1) ){
+        break;
+      }
+      
+      pos3 = pos4;
+      s = (s + 4) & 7;
+    }
+  }
+
+  return contour;
+};
+
+CV.neighborhood = 
+  [ [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1] ];
+
+CV.neighborhoodDeltas = function(width){
+  var deltas = [], len = CV.neighborhood.length, i = 0;
+  
+  for (; i < len; ++ i){
+    deltas[i] = CV.neighborhood[i][0] + (CV.neighborhood[i][1] * width);
+  }
+  
+  return deltas.concat(deltas);
+};
+
+CV.approxPolyDP = function(contour, epsilon){
+  var slice = {start_index: 0, end_index: 0},
+      right_slice = {start_index: 0, end_index: 0},
+      poly = [], stack = [], len = contour.length,
+      pt, start_pt, end_pt, dist, max_dist, le_eps,
+      dx, dy, i, j, k;
+  
+  epsilon *= epsilon;
+  
+  k = 0;
+  
+  for (i = 0; i < 3; ++ i){
+    max_dist = 0;
+    
+    k = (k + right_slice.start_index) % len;
+    start_pt = contour[k];
+    if (++ k === len) {k = 0;}
+  
+    for (j = 1; j < len; ++ j){
+      pt = contour[k];
+      if (++ k === len) {k = 0;}
+    
+      dx = pt.x - start_pt.x;
+      dy = pt.y - start_pt.y;
+      dist = dx * dx + dy * dy;
+
+      if (dist > max_dist){
+        max_dist = dist;
+        right_slice.start_index = j;
+      }
+    }
+  }
+
+  if (max_dist <= epsilon){
+    poly.push( {x: start_pt.x, y: start_pt.y} );
+
+  }else{
+    slice.start_index = k;
+    slice.end_index = (right_slice.start_index += slice.start_index);
+  
+    right_slice.start_index -= right_slice.start_index >= len? len: 0;
+    right_slice.end_index = slice.start_index;
+    if (right_slice.end_index < right_slice.start_index){
+      right_slice.end_index += len;
+    }
+    
+    stack.push( {start_index: right_slice.start_index, end_index: right_slice.end_index} );
+    stack.push( {start_index: slice.start_index, end_index: slice.end_index} );
+  }
+
+  while(stack.length !== 0){
+    slice = stack.pop();
+    
+    end_pt = contour[slice.end_index % len];
+    start_pt = contour[k = slice.start_index % len];
+    if (++ k === len) {k = 0;}
+    
+    if (slice.end_index <= slice.start_index + 1){
+      le_eps = true;
+    
+    }else{
+      max_dist = 0;
+
+      dx = end_pt.x - start_pt.x;
+      dy = end_pt.y - start_pt.y;
+      
+      for (i = slice.start_index + 1; i < slice.end_index; ++ i){
+        pt = contour[k];
+        if (++ k === len) {k = 0;}
+        
+        dist = Math.abs( (pt.y - start_pt.y) * dx - (pt.x - start_pt.x) * dy);
+
+        if (dist > max_dist){
+          max_dist = dist;
+          right_slice.start_index = i;
+        }
+      }
+      
+      le_eps = max_dist * max_dist <= epsilon * (dx * dx + dy * dy);
+    }
+    
+    if (le_eps){
+      poly.push( {x: start_pt.x, y: start_pt.y} );
+
+    }else{
+      right_slice.end_index = slice.end_index;
+      slice.end_index = right_slice.start_index;
+
+      stack.push( {start_index: right_slice.start_index, end_index: right_slice.end_index} );
+      stack.push( {start_index: slice.start_index, end_index: slice.end_index} );
+    }
+  }
+  
+  return poly;
+};
+
+CV.warp = function(imageSrc, imageDst, contour, warpSize){
+  var src = imageSrc.data, dst = imageDst.data,
+      width = imageSrc.width, height = imageSrc.height,
+      pos = 0,
+      sx1, sx2, dx1, dx2, sy1, sy2, dy1, dy2, p1, p2, p3, p4,
+      m, r, s, t, u, v, w, x, y, i, j;
+  
+  m = CV.getPerspectiveTransform(contour, warpSize - 1);
+
+  r = m[8];
+  s = m[2];
+  t = m[5];
+  
+  for (i = 0; i < warpSize; ++ i){
+    r += m[7];
+    s += m[1];
+    t += m[4];
+
+    u = r;
+    v = s;
+    w = t;
+    
+    for (j = 0; j < warpSize; ++ j){
+      u += m[6];
+      v += m[0];
+      w += m[3];
+
+      x = v / u;
+      y = w / u;
+
+      sx1 = x >>> 0;
+      sx2 = (sx1 === width - 1)? sx1: sx1 + 1;
+      dx1 = x - sx1;
+      dx2 = 1.0 - dx1;
+
+      sy1 = y >>> 0;
+      sy2 = (sy1 === height - 1)? sy1: sy1 + 1;
+      dy1 = y - sy1;
+      dy2 = 1.0 - dy1;
+
+      p1 = p2 = sy1 * width;
+      p3 = p4 = sy2 * width;
+
+      dst[pos ++] = 
+        (dy2 * (dx2 * src[p1 + sx1] + dx1 * src[p2 + sx2]) +
+         dy1 * (dx2 * src[p3 + sx1] + dx1 * src[p4 + sx2]) ) & 0xff;
+
+    }
+  }
+
+  imageDst.width = warpSize;
+  imageDst.height = warpSize;
+
+  return imageDst;
+};
+
+CV.getPerspectiveTransform = function(src, size){
+  var rq = CV.square2quad(src);
+  
+  rq[0] /= size;
+  rq[1] /= size;
+  rq[3] /= size;
+  rq[4] /= size;
+  rq[6] /= size;
+  rq[7] /= size;
+  
+  return rq;
+};
+
+CV.square2quad = function(src){
+  var sq = [], px, py, dx1, dx2, dy1, dy2, den;
+  
+  px = src[0].x - src[1].x + src[2].x - src[3].x;
+  py = src[0].y - src[1].y + src[2].y - src[3].y;
+  
+  if (0 === px && 0 === py){
+    sq[0] = src[1].x - src[0].x;
+    sq[1] = src[2].x - src[1].x;
+    sq[2] = src[0].x;
+    sq[3] = src[1].y - src[0].y;
+    sq[4] = src[2].y - src[1].y;
+    sq[5] = src[0].y;
+    sq[6] = 0;
+    sq[7] = 0;
+    sq[8] = 1;
+
+  }else{
+    dx1 = src[1].x - src[2].x;
+    dx2 = src[3].x - src[2].x;
+    dy1 = src[1].y - src[2].y;
+    dy2 = src[3].y - src[2].y;
+    den = dx1 * dy2 - dx2 * dy1;
+  
+    sq[6] = (px * dy2 - dx2 * py) / den;
+    sq[7] = (dx1 * py - px * dy1) / den;
+    sq[8] = 1;
+    sq[0] = src[1].x - src[0].x + sq[6] * src[1].x;
+    sq[1] = src[3].x - src[0].x + sq[7] * src[3].x;
+    sq[2] = src[0].x;
+    sq[3] = src[1].y - src[0].y + sq[6] * src[1].y;
+    sq[4] = src[3].y - src[0].y + sq[7] * src[3].y;
+    sq[5] = src[0].y;
+  }
+
+  return sq;
+};
+
+CV.isContourConvex = function(contour){
+  var orientation = 0, convex = true,
+      len = contour.length, i = 0, j = 0,
+      cur_pt, prev_pt, dxdy0, dydx0, dx0, dy0, dx, dy;
+
+  prev_pt = contour[len - 1];
+  cur_pt = contour[0];
+
+  dx0 = cur_pt.x - prev_pt.x;
+  dy0 = cur_pt.y - prev_pt.y;
+
+  for (; i < len; ++ i){
+    if (++ j === len) {j = 0;}
+
+    prev_pt = cur_pt;
+    cur_pt = contour[j];
+
+    dx = cur_pt.x - prev_pt.x;
+    dy = cur_pt.y - prev_pt.y;
+    dxdy0 = dx * dy0;
+    dydx0 = dy * dx0;
+
+    orientation |= dydx0 > dxdy0? 1: (dydx0 < dxdy0? 2: 3);
+
+    if (3 === orientation){
+        convex = false;
+        break;
+    }
+
+    dx0 = dx;
+    dy0 = dy;
+  }
+
+  return convex;
+};
+
+CV.perimeter = function(poly){
+  var len = poly.length, i = 0, j = len - 1,
+      p = 0.0, dx, dy;
+
+  for (; i < len; j = i ++){
+    dx = poly[i].x - poly[j].x;
+    dy = poly[i].y - poly[j].y;
+    
+    p += Math.sqrt(dx * dx + dy * dy) ;
+  }
+
+  return p;
+};
+
+CV.minEdgeLength = function(poly){
+  var len = poly.length, i = 0, j = len - 1, 
+      min = Infinity, d, dx, dy;
+
+  for (; i < len; j = i ++){
+    dx = poly[i].x - poly[j].x;
+    dy = poly[i].y - poly[j].y;
+
+    d = dx * dx + dy * dy;
+
+    if (d < min){
+      min = d;
+    }
+  }
+  
+  return Math.sqrt(min);
+};
+
+CV.countNonZero = function(imageSrc, square){
+  var src = imageSrc.data, height = square.height, width = square.width,
+      pos = square.x + (square.y * imageSrc.width),
+      span = imageSrc.width - width,
+      nz = 0, i, j;
+  
+  for (i = 0; i < height; ++ i){
+
+    for (j = 0; j < width; ++ j){
+    
+      if ( 0 !== src[pos ++] ){
+        ++ nz;
+      }
+    }
+    
+    pos += span;
+  }
+
+  return nz;
+};
+
+CV.binaryBorder = function(imageSrc, dst){
+  var src = imageSrc.data, height = imageSrc.height, width = imageSrc.width,
+      posSrc = 0, posDst = 0, i, j;
+
+  for (j = -2; j < width; ++ j){
+    dst[posDst ++] = 0;
+  }
+
+  for (i = 0; i < height; ++ i){
+    dst[posDst ++] = 0;
+    
+    for (j = 0; j < width; ++ j){
+      dst[posDst ++] = (0 === src[posSrc ++]? 0: 1);
+    }
+    
+    dst[posDst ++] = 0;
+  }
+
+  for (j = -2; j < width; ++ j){
+    dst[posDst ++] = 0;
+  }
+  
+  return dst;
+};
+
+
+/*
+Copyright (c) 2011 Juan Mellado
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+/*
+References:
+- "ArUco: a minimal library for Augmented Reality applications based on OpenCv"
+  http://www.uco.es/investiga/grupos/ava/node/26
+*/
+
+
+
+var AR = AR || {};
+
+AR.Marker = function(id, corners){
+  this.id = id;
+  this.corners = corners;
+};
+
+AR.Detector = function(){
+  this.grey = new CV.Image();
+  this.thres = new CV.Image();
+  this.homography = new CV.Image();
+  this.binary = [];
+  this.contours = [];
+  this.polys = [];
+  this.candidates = [];
+};
+
+AR.Detector.prototype.detect = function(image){
+  CV.grayscale(image, this.grey);
+  CV.adaptiveThreshold(this.grey, this.thres, 2, 7);
+  
+  this.contours = CV.findContours(this.thres, this.binary);
+
+  this.candidates = this.findCandidates(this.contours, image.width * 0.04, 0.05, 10);
+  this.candidates = this.clockwiseCorners(this.candidates);
+  this.candidates = this.notTooNear(this.candidates, 10);
+
+  return this.findMarkers(this.grey, this.candidates, 49);
+};
+
+AR.Detector.prototype.findCandidates = function(contours, minSize, epsilon, minLength){
+  var candidates = [], len = contours.length, contour, poly, i;
+
+  this.polys = [];
+  
+  for (i = 0; i < len; ++ i){
+    contour = contours[i];
+
+    if (contour.length >= minSize){
+      poly = CV.approxPolyDP(contour, contour.length * epsilon);
+
+      this.polys.push(poly);
+
+      if ( (4 === poly.length) && ( CV.isContourConvex(poly) ) ){
+
+        if ( CV.minEdgeLength(poly) >= minLength){
+          candidates.push(poly);
+        }
+      }
+    }
+  }
+
+  return candidates;
+};
+
+AR.Detector.prototype.clockwiseCorners = function(candidates){
+  var len = candidates.length, dx1, dx2, dy1, dy2, swap, i;
+
+  for (i = 0; i < len; ++ i){
+    dx1 = candidates[i][1].x - candidates[i][0].x;
+    dy1 = candidates[i][1].y - candidates[i][0].y;
+    dx2 = candidates[i][2].x - candidates[i][0].x;
+    dy2 = candidates[i][2].y - candidates[i][0].y;
+
+    if ( (dx1 * dy2 - dy1 * dx2) < 0){
+      swap = candidates[i][1];
+      candidates[i][1] = candidates[i][3];
+      candidates[i][3] = swap;
+    }
+  }
+
+  return candidates;
+};
+
+AR.Detector.prototype.notTooNear = function(candidates, minDist){
+  var notTooNear = [], len = candidates.length, dist, dx, dy, i, j, k;
+
+  for (i = 0; i < len; ++ i){
+  
+    for (j = i + 1; j < len; ++ j){
+      dist = 0;
+      
+      for (k = 0; k < 4; ++ k){
+        dx = candidates[i][k].x - candidates[j][k].x;
+        dy = candidates[i][k].y - candidates[j][k].y;
+      
+        dist += dx * dx + dy * dy;
+      }
+      
+      if ( (dist / 4) < (minDist * minDist) ){
+      
+        if ( CV.perimeter( candidates[i] ) < CV.perimeter( candidates[j] ) ){
+          candidates[i].tooNear = true;
+        }else{
+          candidates[j].tooNear = true;
+        }
+      }
+    }
+  }
+
+  for (i = 0; i < len; ++ i){
+    if ( !candidates[i].tooNear ){
+      notTooNear.push( candidates[i] );
+    }
+  }
+
+  return notTooNear;
+};
+
+AR.Detector.prototype.findMarkers = function(imageSrc, candidates, warpSize){
+  var markers = [], len = candidates.length, candidate, marker, i;
+
+  for (i = 0; i < len; ++ i){
+    candidate = candidates[i];
+
+    CV.warp(imageSrc, this.homography, candidate, warpSize);
+  
+    CV.threshold(this.homography, this.homography, CV.otsu(this.homography) );
+
+    marker = this.getMarker(this.homography, candidate);
+    if (marker){
+      markers.push(marker);
+    }
+  }
+  
+  return markers;
+};
+
+AR.Detector.prototype.getMarker = function(imageSrc, candidate){
+  var width = (imageSrc.width / 7) >>> 0,
+      minZero = (width * width) >> 1,
+      bits = [], rotations = [], distances = [],
+      square, pair, inc, i, j;
+
+  for (i = 0; i < 7; ++ i){
+    inc = (0 === i || 6 === i)? 1: 6;
+    
+    for (j = 0; j < 7; j += inc){
+      square = {x: j * width, y: i * width, width: width, height: width};
+      if ( CV.countNonZero(imageSrc, square) > minZero){
+        return null;
+      }
+    }
+  }
+
+  for (i = 0; i < 5; ++ i){
+    bits[i] = [];
+
+    for (j = 0; j < 5; ++ j){
+      square = {x: (j + 1) * width, y: (i + 1) * width, width: width, height: width};
+      
+      bits[i][j] = CV.countNonZero(imageSrc, square) > minZero? 1: 0;
+    }
+  }
+
+  rotations[0] = bits;
+  distances[0] = this.hammingDistance( rotations[0] );
+  
+  pair = {first: distances[0], second: 0};
+  
+  for (i = 1; i < 4; ++ i){
+    rotations[i] = this.rotate( rotations[i - 1] );
+    distances[i] = this.hammingDistance( rotations[i] );
+    
+    if (distances[i] < pair.first){
+      pair.first = distances[i];
+      pair.second = i;
+    }
+  }
+
+  if (0 !== pair.first){
+    return null;
+  }
+
+  return new AR.Marker(
+    this.mat2id( rotations[pair.second] ), 
+    this.rotate2(candidate, 4 - pair.second) );
+};
+
+AR.Detector.prototype.hammingDistance = function(bits){
+  var ids = [ [1,0,0,0,0], [1,0,1,1,1], [0,1,0,0,1], [0,1,1,1,0] ],
+      dist = 0, sum, minSum, i, j, k;
+
+  for (i = 0; i < 5; ++ i){
+    minSum = Infinity;
+    
+    for (j = 0; j < 4; ++ j){
+      sum = 0;
+
+      for (k = 0; k < 5; ++ k){
+          sum += bits[i][k] === ids[j][k]? 0: 1;
+      }
+
+      if (sum < minSum){
+        minSum = sum;
+      }
+    }
+
+    dist += minSum;
+  }
+
+  return dist;
+};
+
+AR.Detector.prototype.mat2id = function(bits){
+  var id = 0, i;
+  
+  for (i = 0; i < 5; ++ i){
+    id <<= 1;
+    id |= bits[i][1];
+    id <<= 1;
+    id |= bits[i][3];
+  }
+
+  return id;
+};
+
+AR.Detector.prototype.rotate = function(src){
+  var dst = [], len = src.length, i, j;
+  
+  for (i = 0; i < len; ++ i){
+    dst[i] = [];
+    for (j = 0; j < src[i].length; ++ j){
+      dst[i][j] = src[src[i].length - j - 1][i];
+    }
+  }
+
+  return dst;
+};
+
+AR.Detector.prototype.rotate2 = function(src, rotation){
+  var dst = [], len = src.length, i;
+  
+  for (i = 0; i < len; ++ i){
+    dst[i] = src[ (rotation + i) % len ];
+  }
+
+  return dst;
+};
+
+
+window.KF_ARLIB=AR;})();
+
+// ---------- AR camera view: live camera with the boxes of one wall drawn on it, anchored by two printed markers (js-aruco, MIT license).
+(function(){ const ABR=window.KF_ABR||(window.KF_ABR={}), $=i=>document.getElementById(i); const AR=window.KF_ARLIB, MS=7, MX=0.75, MY=2, IDL=100, IDR=200;
+  const solveH=(P)=>{ const n=8, A=[], b=[]; for(let i=0;i<n;i++){ A.push(new Array(n).fill(0)); b.push(0); }
+    P.forEach(p=>{ const [X,Y,x,y]=p, r1=[X,Y,1,0,0,0,-x*X,-x*Y], r2=[0,0,0,X,Y,1,-y*X,-y*Y]; for(let i=0;i<n;i++){ for(let j=0;j<n;j++) A[i][j]+=r1[i]*r1[j]+r2[i]*r2[j]; b[i]+=r1[i]*x+r2[i]*y; } });
+    for(let c=0;c<n;c++){ let m=c; for(let r=c+1;r<n;r++) if(Math.abs(A[r][c])>Math.abs(A[m][c])) m=r; if(Math.abs(A[m][c])<1e-12) return null; [A[c],A[m]]=[A[m],A[c]]; [b[c],b[m]]=[b[m],b[c]];
+      for(let r=0;r<n;r++){ if(r===c) continue; const f=A[r][c]/A[c][c]; for(let j=c;j<n;j++) A[r][j]-=f*A[c][j]; b[r]-=f*b[c]; } }
+    return b.map((v,i)=>v/A[i][i]); };
+  const proj=(h,X,Y)=>{ const w=h[6]*X+h[7]*Y+1; return [(h[0]*X+h[1]*Y+h[2])/w,(h[3]*X+h[4]*Y+h[5])/w]; };
+  const pairs=(mk,L,oL,oR)=>{ const P=[]; mk.forEach(m=>{ let x0; if(m.id===IDL) x0=oL+MX; else if(m.id===IDR) x0=L-oR-MX-MS; else return; const W=[[x0,MY+MS],[x0+MS,MY+MS],[x0+MS,MY],[x0,MY]]; m.corners.forEach((c,i)=>P.push([W[i][0],W[i][1],c.x,c.y])); }); return P; };
+  window.kfAR={solveH,proj,pairs,MS,MX,MY,IDL,IDR};
+  const walls=()=>{ const W={}; Object.keys(ABR).forEach(id=>{ const r=ABR[id]; (W[r.w]=W[r.w]||{L:r.L,cells:[],items:[]}).items.push(id); r.cells.forEach(c=>{ if(!W[r.w].cells.some(x=>Math.abs(x-c)<1)) W[r.w].cells.push(c); }); }); return W; };
+  const ft=v=>{ const n=Math.round(v), f=Math.floor(n/12); return f+"'-"+(n-f*12)+'"'; };
+  const V=document.createElement('div'); V.id='arV'; V.style.cssText='position:fixed;inset:0;z-index:94;background:#000;display:none;flex-direction:column;color:#fff;font-size:14px';
+  V.innerHTML='<div style="padding:10px 12px;background:#111"><select id="arW" style="width:100%;height:40px;font-size:16px"></select><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><label style="flex:1">Left reference from corner (in)<br><input id="arL" type="number" inputmode="decimal" value="0" style="width:100%;height:36px;font-size:16px"></label><label style="flex:1">Right reference from corner (in)<br><input id="arR" type="number" inputmode="decimal" value="0" style="width:100%;height:36px;font-size:16px"></label><button class="see" id="arX" style="height:40px">Close</button></div><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><button class="see" id="arF" style="height:40px;flex:1">No sheets: freeze and tap 4 points</button><label id="arTl" style="flex:1" hidden>Height of the 2 upper points (in)<br><input id="arT" type="number" inputmode="decimal" value="48" style="width:100%;height:36px;font-size:16px"></label></div></div><div style="position:relative;flex:1;min-height:0"><video id="arVid" playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></video><canvas id="arC" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></canvas></div><div id="arS" style="padding:10px 12px;background:#111;line-height:1.35"></div>'; document.body.appendChild(V);
+  let stream=null, on=false, H=null, hits=[], miss=0, det=null, tap=null;
+  const STEP=['the wall at the slab, LEFT end','the wall at the slab, RIGHT end','straight above the RIGHT point, 48 in. above the slab (measure it and make a mark first)','straight above the LEFT point, at your mark 48 in. above the slab'];
+  function tapShow(){ const c=$('arC'), g=c.getContext('2d'), Wl=walls()[$('arW').value], k=Math.max(1,c.width/900); if(tap.length===4&&Wl){ const oL=+$('arL').value||0, oR=+$('arR').value||0, hT=+$('arT').value||48, X=[[oL,0],[Wl.L-oR,0],[Wl.L-oR,hT],[oL,hT]]; H=solveH(tap.map((p,i)=>[X[i][0],X[i][1],p[0],p[1]])); if(H) draw(g,c.width,c.height,Wl,k); else g.clearRect(0,0,c.width,c.height); } else { H=null; g.clearRect(0,0,c.width,c.height); hits=[]; }
+    tap.forEach((p,i)=>{ g.beginPath(); g.arc(p[0],p[1],9*k,0,7); g.fillStyle='#22d3ee'; g.fill(); g.strokeStyle='#000'; g.lineWidth=2*k; g.stroke(); g.fillStyle='#000'; g.font='700 '+Math.round(12*k)+'px system-ui,sans-serif'; g.textBaseline='middle'; g.fillText(i+1,p[0]-3.5*k,p[1]+0.5*k); });
+    $('arS').innerHTML=tap.length<4?'<b style="color:#22d3ee">Point '+(tap.length+1)+' of 4.</b> Tap '+STEP[tap.length]+'. If an end of the wall is not in the picture, tap a point you measured and enter its distance from that corner.':(H?'<b style="color:#4ade80">Drawn from your 4 points.</b> Tap a box to record what was built. Red bands: grout-filled cells. The picture is frozen: to look from another spot, go back to live and tap again. Check every mark with a tape before cutting.':'<b style="color:#f87171">Those 4 points do not form a wall.</b> Tap "Start over".'); }
+  function tapMode(go){ const v=$('arVid'); if(go){ if(!v.videoWidth) return; const c=$('arC'), sc=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)); c.width=Math.round(v.videoWidth*sc); c.height=Math.round(v.videoHeight*sc); if(tick.t) tick.t.width=0; v.pause(); tap=[]; $('arF').textContent='Back to live camera'; $('arTl').hidden=false; tapShow(); } else { tap=null; H=null; miss=9; $('arF').textContent='No sheets: freeze and tap 4 points'; $('arTl').hidden=true; v.play().catch(()=>{}); } }
+  const col=id=>({pending:'#f97316',verified:'#16a34a',relocated:'#ca8a04',review:'#dc2626',abandoned:'#9ca3af'})[window.kfAsBuilt?kfAsBuilt.stat(id):'pending']||'#f97316';
+  function draw(g,w,h,Wl,k){ g.clearRect(0,0,w,h); hits=[]; if(!H) return; const P=(X,Y)=>proj(H,X,Y), poly=(pts,fill,stroke,lw)=>{ g.beginPath(); pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); if(fill){ g.fillStyle=fill; g.fill(); } if(stroke){ g.strokeStyle=stroke; g.lineWidth=lw||2; g.stroke(); } };
+    poly([P(0,0),P(Wl.L,0),P(Wl.L,96),P(0,96)],null,'rgba(255,255,255,.8)',2*k);
+    Wl.cells.forEach(c=>{ const a=Math.max(0,c-4), b=Math.min(Wl.L,c+4); if(b-a<0.5) return; poly([P(a,0),P(b,0),P(b,96),P(a,96)],'rgba(220,38,38,.35)','rgba(220,38,38,.9)',1.5*k); });
+    g.font='600 '+Math.round(15*k)+'px system-ui,sans-serif'; g.textBaseline='bottom';
+    Wl.items.forEach(id=>{ const r=ABR[id], q=[P(r.u-r.hw,r.h-2.25),P(r.u+r.hw,r.h-2.25),P(r.u+r.hw,r.h+2.25),P(r.u-r.hw,r.h+2.25)], c=col(id); poly(q,c+'55',c,2.5*k); const a=P(r.u,r.h), f=P(r.u,0); g.setLineDash([6*k,5*k]); g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(f[0],f[1]); g.strokeStyle=c; g.lineWidth=1.5*k; g.stroke(); g.setLineDash([]);
+      const t=id+'  '+ft(r.u)+' · '+r.h+'"', tw=g.measureText(t).width, tx=a[0]-tw/2, ty=q[2][1]<q[0][1]?q[2][1]-6*k:q[0][1]-6*k; g.fillStyle='rgba(0,0,0,.7)'; g.fillRect(tx-4*k,ty-18*k,tw+8*k,21*k); g.fillStyle='#fff'; g.fillText(t,tx,ty); hits.push([id,a[0],a[1],Math.max(30*k,Math.hypot(q[1][0]-q[0][0],q[2][1]-q[1][1]))]); }); }
+  function tick(){ if(!on) return; if(tap||window.kfAR.hold){ setTimeout(tick,300); return; } const v=$('arVid'), c=$('arC'); if(!v.videoWidth){ setTimeout(tick,200); return; }
+    const sc=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)), w=Math.round(v.videoWidth*sc), h=Math.round(v.videoHeight*sc); if(!tick.t){ tick.t=document.createElement('canvas'); } const t=tick.t; if(t.width!==w){ t.width=w; t.height=h; c.width=w; c.height=h; }
+    const tg=t.getContext('2d',{willReadFrequently:true}); tg.drawImage(v,0,0,w,h); let mk=[]; try{ mk=(det=det||new AR.Detector()).detect(tg.getImageData(0,0,w,h)).filter(m=>m.id===IDL||m.id===IDR); }catch(e){}
+    const Wl=walls()[$('arW').value], oL=+$('arL').value||0, oR=+$('arR').value||0, P=Wl?pairs(mk,Wl.L,oL,oR):[]; let Hn=P.length>=8?solveH(P):null;
+    if(Hn){ H=H&&miss<3?H.map((x,i)=>x*0.5+Hn[i]*0.5):Hn; miss=0; } else if(++miss>6) H=null;
+    const hasL=mk.some(m=>m.id===IDL), hasR=mk.some(m=>m.id===IDR);
+    $('arS').innerHTML=!Wl?'Choose a wall.':H?'<b style="color:#4ade80">Both sheets found.</b> Tap a box to record what was built. Red bands: grout-filled cells. The drawing can be off by 2 to 4 in.: check every mark with a tape before cutting.':(hasL||hasR)?'<b style="color:#facc15">Only sheet '+(hasL?'LEFT':'RIGHT')+' is in view.</b> Step back until both sheets are in the picture.':'<b style="color:#f87171">No sheet in view.</b> Tape sheet LEFT at the left end of the wall and sheet RIGHT at the right end, bottom edge on the slab, then point the camera at the wall. On a wall longer than about 20 ft, tape the sheets closer together around the boxes and enter how far each one is from its corner.';
+    if(Wl) draw(c.getContext('2d'),w,h,Wl,Math.max(1,w/900)); setTimeout(tick,60); }
+  function stop(){ if(tap) tapMode(false); on=false; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } V.style.display='none'; H=null; }
+  async function start(){ const W=walls(), s=$('arW'); s.innerHTML=Object.keys(W).map(k=>`<option value="${k}">${k} · ${W[k].items.length} box${W[k].items.length>1?'es':''} · ${ft(W[k].L)} long</option>`).join(''); V.style.display='flex'; $('arS').textContent='Starting the camera…';
+    try{ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('none'); stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}); const v=$('arVid'); v.srcObject=stream; await v.play(); on=true; miss=0; tick(); }
+    catch(e){ $('arS').innerHTML='The camera is not available here. Open the app from its web address in Safari or Chrome and allow camera access. It does not work inside the Claude preview.'; } }
+  document.addEventListener('click',ev=>{ const t=ev.target; if(t.id==='arGo'){ start(); return; } if(t.id==='arX'){ stop(); return; } if(t.id==='arF'){ if(tap&&tap.length===4&&!H){ tap=[]; tapShow(); } else tapMode(!tap); return; }
+    if(t.id==='arC'&&(H||tap)){ const c=t, b=c.getBoundingClientRect(), s=Math.min(b.width/c.width,b.height/c.height), x=(ev.clientX-b.left-(b.width-c.width*s)/2)/s, y=(ev.clientY-b.top-(b.height-c.height*s)/2)/s; if(tap&&tap.length<4){ tap.push([x,y]); tapShow(); return; } let best=null; hits.forEach(q=>{ const d=Math.hypot(q[1]-x,q[2]-y); if(d<q[3]&&(!best||d<best[1])) best=[q[0],d]; }); if(best&&window.kfAsBuilt) kfAsBuilt.open(best[0]); } });
+  ['arW','arL','arR','arT'].forEach(i=>$(i).addEventListener('change',()=>{ if(tap&&tap.length===4) tapShow(); })); window.kfAR.walls=walls; window.kfAR.draw=draw; window.kfAR.setH=h=>{ H=h; }; window.kfAR.getH=()=>H;
 })();
 </script>
 <script>

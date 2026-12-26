@@ -678,7 +678,6 @@ body.kf-focus .kf-exit-focus{display:flex!important}
  dialog.onclose=()=>clearTimeout(timer);
 })();
 </script>
-
 <div class="stage" id="stage">
   <canvas id="c" aria-label="3D model of the King Fisher Residence"></canvas>
   <div class="loading" id="loading">Loading the model…</div>
@@ -1458,7 +1457,7 @@ function buildInterior(THREE) {
 
   // ---------- Muros (piel interior) ----------
   const topN = [[XE, YP], [XV, YP], [XV, yN + CE], [XW, yN + CE]];
-  shapeMesh([[XW, 0], [XE, 0], ...topN], [rect(34.67, 0, 50.83, 7.9), rect(54.8, 4.0, 59.8, 7.9)], 'muros', 'Muro_Norte_Interior', m => { m.position.z = ZN + 0.01; });
+  shapeMesh([[XW, 0], [XE, 0], ...topN], [rect(34.67, 0, 50.83, 7.9), rect(56.31, 4.0, 61.31, 7.9)], 'muros', 'Muro_Norte_Interior', m => { m.position.z = ZN + 0.01; });
   { const pts = [[ZN, 0], [zs, 0], [zs, yS + CE], [ZA, yA + CE], [ZN, yN + CE]];
     shapeMesh(pts, null, 'muros', 'Muro_Oeste_Interior', m => { m.rotation.y = -Math.PI / 2; m.position.set(XW + 0.01, 0, 0); }); }
   shapeMesh([[ZN, 0], [zs, 0], [zs, YP], [ZN, YP]], [rect(24.5, 0, 27.3, 7.0)], 'muros', 'Muro_Este_Interior', m => { m.rotation.y = -Math.PI / 2; m.position.set(XE - 0.01, 0, 0); });
@@ -1479,8 +1478,8 @@ function buildInterior(THREE) {
   const fz = ZN + 0.06, ft = 0.18;
   bx(34.67, 50.83, 7.75, 7.95, fz - 0.05, fz + 0.1, 'marcos', 'SGD_Cabezal'); bx(34.67, 50.83, 0, 0.12, fz - 0.05, fz + 0.1, 'marcos', 'SGD_Umbral');
   [34.67 + ft / 2, 38.71, 42.75, 46.79, 50.83 - ft / 2].forEach((x, i) => bx(x - ft / 2, x + ft / 2, 0, 7.9, fz - 0.05, fz + 0.1, 'marcos', 'SGD_Montante_' + i));
-  bx(54.8, 59.8, 7.75, 7.95, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Cabezal'); bx(54.8, 59.8, 3.95, 4.12, fz - 0.05, fz + 0.12, 'marcos', 'Ventana_Alfeizar');
-  [54.8 + ft / 2, 57.3, 59.8 - ft / 2].forEach((x, i) => bx(x - ft / 2, x + ft / 2, 4.0, 7.9, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Montante_' + i));
+  bx(56.31, 61.31, 7.75, 7.95, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Cabezal'); bx(56.31, 61.31, 3.95, 4.12, fz - 0.05, fz + 0.12, 'marcos', 'Ventana_Alfeizar');
+  [56.31 + ft / 2, 58.81, 61.31 - ft / 2].forEach((x, i) => bx(x - ft / 2, x + ft / 2, 4.0, 7.9, fz - 0.05, fz + 0.1, 'marcos', 'Ventana_Montante_' + i));
 
   // ---------- Gabinetes ----------
   const TK = 0.33, BH = 2.92, CT = 0.125;
@@ -1514,9 +1513,9 @@ function buildInterior(THREE) {
     return top;
   }
   // corrida norte (fregadero bajo la ventana L-10, lavavajillas)
-  run('x', 50.85, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.65, t: 'door' }, { w: 1.8, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.6, t: 'door' }, { w: 1.6, t: 'drawers' }], 'Cocina_Norte');
-  bx(55.85, 58.75, BH + CT - 0.02, BH + CT + 0.005, ZN + 0.45, ZN + 1.6, 'fregadero', 'Fregadero_36', { uv: false });
-  bx(57.25, 57.35, BH + CT, BH + CT + 1.2, ZN + 0.25, ZN + 0.35, 'metales', 'Grifo_Cuello'); bx(57.25, 57.35, BH + CT + 1.1, BH + CT + 1.2, ZN + 0.3, ZN + 0.9, 'metales', 'Grifo_Pico');
+  run('x', 50.85, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.65, t: 'door' }, { w: 1.8, t: 'door' }, { w: 1.51, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.69, t: 'drawers' }], 'Cocina_Norte'); // sink centered under window L-10 as placed on the plan (center 58.81)
+  bx(57.36, 60.26, BH + CT - 0.02, BH + CT + 0.005, ZN + 0.45, ZN + 1.6, 'fregadero', 'Fregadero_36', { uv: false });
+  bx(58.76, 58.86, BH + CT, BH + CT + 1.2, ZN + 0.25, ZN + 0.35, 'metales', 'Grifo_Cuello'); bx(58.76, 58.86, BH + CT + 1.1, BH + CT + 1.2, ZN + 0.3, ZN + 0.9, 'metales', 'Grifo_Pico');
   // corrida este (parrilla de inducción + campana) y columna de hornos
   run('z', 27.6, 33.6, XE - 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 3.0, t: 'drawers' }, { w: 1.5, t: 'door' }], 'Cocina_Este');
   bx(XE - 1.8, XE - 0.2, BH + CT, BH + CT + 0.02, 29.1, 32.1, 'vidrioNegro', 'Parrilla_Induccion_36', { uv: false });
@@ -1534,10 +1533,10 @@ function buildInterior(THREE) {
   bx(62.65, 64.15, TK + 0.05, BH - 0.05, ZS - 2.07, ZS - 2.0, 'vidrioNegro', 'Vinera_Vidrio', { uv: false });
   [4.6, 5.9].forEach((y, i) => bx(62.6, XE, y, y + 0.17, ZS - 1.0, ZS, 'madera', 'Wine_Bar_Repisa_' + i));
   // salpicadero
-  shapeMesh([[50.85, BH + CT], [64.0, BH + CT], [64.0, 8.0], [50.85, 8.0]], [rect(54.8, 4.0, 59.8, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
+  shapeMesh([[50.85, BH + CT], [64.0, BH + CT], [64.0, 8.0], [50.85, 8.0]], [rect(56.31, 4.0, 61.31, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
   shapeMesh([[27.6, BH + CT], [33.6, BH + CT], [33.6, 6.0], [27.6, 6.0]], null, 'salpicadero', 'Salpicadero_Parrilla', m => { m.rotation.y = -Math.PI / 2; m.position.set(XE - 0.02, 0, 0); });
   // repisas abiertas (3 + 3 según A2A)
-  [4.6, 5.9, 7.2].forEach((y, i) => { bx(50.85, 54.4, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(60.3, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
+  [4.6, 5.9, 7.2].forEach((y, i) => { bx(50.85, 55.9, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(61.72, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
   // campana de yeso (inserto 400 CFM)
   bx(XE - 2.25, XE, 6.0, 6.9, 28.6, 32.6, 'campana', 'Campana_Base');
   { const s = new THREE.Shape([[28.6, 6.9], [32.6, 6.9], [31.9, 8.7], [29.3, 8.7]].map(p => new THREE.Vector2(p[0], p[1])));
@@ -3516,7 +3515,7 @@ layout();setTimeout(layout,400);
 <script>
 // Installable home-screen experience. App functionality remains in the original HTML above.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261226-studio-v36-plan').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261226-studio-v44-ar2').catch(() => {}));
 }
 </script>
 

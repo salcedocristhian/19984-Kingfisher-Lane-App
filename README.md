@@ -96,6 +96,46 @@ Production candidate from the prior Studio 2.0 release. Uses the same 3D geometr
 - Exterior windows and doors were re-placed between the jamb cells the plan draws. Moved: kitchen window +1 ft 6 in, laundry window +1 ft, garage side door +2 ft 2 in, service door +8 in, dining and bedroom 2 front windows -8 in, master WC window +6 in, bathroom 2 window -2 in. Hinged door openings use the masonry opening on the plan.
 - With that, no cell crosses an opening and none had to be adjusted.
 
+## 3.4 exterior devices and wall names
+- `electrical.html` has an Exterior tab: the 24 items E1 draws on the outside face of the walls (weatherproof GFI receptacles, disconnects, meter, doorbell, wall and flood lights), each on an outside elevation of its wall with distance from both corners, to the next item and to the nearest opening. The same sheets are at the end of `cmu-marking.pdf`.
+- Walls are named rear, front, garage side and master side. Sheets A5 and A6 call these the South, North, West and East elevations, which is the opposite of plan-up, so compass names were removed from the app.
+- Sheet A1 (written dimensions) was checked for the front and rear walls: every window and door center in the model matches it.
+
+## 3.5 exterior inside the room tabs, mounting heights
+- No separate Exterior tab: each room tab ends with "Outside face of this room", and the CMU marking tab keeps the full outside set.
+- Panels & circuits has a Mounting heights table. E1 writes 42 in. (counter GFI) and 60 in. (TV / CAT6); the meter uses the FPL standard (5 ft 6 in. preferred, 5 to 6 ft); the rest are trade standards or assumptions and can be set per job. Values are kept in the browser of each device.
+- Sheet A1 also confirms the garage side door (8 ft 8 in. from the rear corner).
+
+## 3.6 center-to-center dimensions at final positions
+- Block-wall elevations, tables and plan views now show each box where it will actually go: a box that E1 draws on a filled cell is moved to the nearest spot clear of every cell and of the other boxes, and the dashed outline shows where E1 had it.
+- Chains are center to center: one reference from the left corner, then box to box. A vertical chain gives the difference in height between levels; drawings carry no dimensions from the floor, and each wall states one height for its first box.
+- Same treatment for the outside faces.
+
+## 3.7 one set of positions everywhere
+- The final box positions (clear of filled cells) now drive the 3D boxes, the 3D floor dimensions, the cable routes, the room tables and the marking sheets, inside and outside.
+- Four boxes on room sides that are block for only part of their length were missing from the block list and are now included: 45 on the inside face, 12 outside.
+- The Dimensions layer button also switches the outside-face chains.
+
+## 3.8 kitchen window, openings audit
+- The kitchen finishes follow the window where the plan puts it: sink and faucet centered under it, open shelves on each side, backsplash and interior trim cut around it. Plumbing fixture positions updated to match.
+- Relocated boxes are kept out of door and window openings as well as filled cells. One box has no clear position and is flagged: the 5-gang switch on the living room rear wall, between the sliding door and the corner.
+- Audit script result: no box, outside item or cabinet inside an opening.
+
+## 3.9 as-built register
+- `electrical.html`, CMU marking tab: an as-built register for the 69 penetrations (45 on the inside face of block walls, 24 on the outside face). Tap any tag to enter the built distance from the left corner, the height from the slab, a status, a note and a photo.
+- The app compares built against planned: within 3 in. is Verified, more is Relocated, a built position touching a grout-filled cell is Requires review. Penetrations not on the plans can be added as ADD-n. A button colors the 3D boxes by status; Export CSV writes the whole register.
+- Tape labels are room code plus the tag on the sheet (MB-R1, KIT-R3, X7) and are printed in `cmu-marking.pdf`.
+- Storage is per device: measurements in localStorage, photos in IndexedDB. Photos are not in the CSV.
+- This register is a field record. It does not replace the approved plans or any revision the county requires.
+
+## 3.10 AR camera view
+- `electrical.html`, CMU marking tab, button "AR camera view": live camera with the boxes, tags, distances and grout-filled cells of one block wall drawn on the picture. Tap a box to open its as-built entry.
+- It is anchored by two printed sheets, `ar-markers.pdf` (LEFT and RIGHT), taped at the two ends of the wall with the bottom edge on the slab. Print at 100%: the black square must measure 7 in. The same two sheets work on every wall.
+- Both sheets must be in the picture. Tested only on computer-generated images, where the error was about 1.5 in.; expect 2 to 4 in. on site. It is a visual check, not a layout tool: every mark is confirmed with a tape.
+- Needs camera permission and a web address that starts with https (GitHub Pages is fine). Marker detection: js-aruco, MIT license.
+
+- Without the sheets: "No sheets: freeze and tap 4 points" freezes the picture; tap the wall at the slab at its left end, at its right end, then a mark measured 48 in. above the slab over each of them. The boxes are drawn on the frozen picture. It does not follow the phone.
+
 ## Deploy to GitHub
 1. Back up the existing `index.html` and app data before modifying.
 2. Extract the ZIP. Upload the **contents** of the folder to the root of the `19984-Kingfisher-Lane-App` repository, replacing existing files.

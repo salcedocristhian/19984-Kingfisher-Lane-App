@@ -602,7 +602,7 @@ window.MEP={ rooms, items:REG, track:{key:'hv',phases:[['duct','Ducts run'],['bo
   layers:[['Supply',on=>{ gS.visible=on; }],['Return',on=>{ gR.visible=on; }],['Exhaust',on=>{ gX.visible=on; }],['Roof',on=>MEPH.roof(on)],['Plan M1',on=>MEPH.sheet(on)]],
   mark:g=>({x:g.x,z:g.z,w:g.w,d:g.d,inside:g.inside,c:g.k==='S'?'#1f6fd0':'#d9822b'}),
   roomLine:(r,it)=>{ const s=it.filter(g=>g.k==='S'); return `${s.length} supply · ${it.length-s.length} return · ${s.reduce((a,g)=>a+(g.cfm||0),0)} cfm`; },
-  roomTable:(r,it,H)=>H.tbl(['Tag','Type','Size','CFM','From W wall','From N wall','Duct','To','Length'],it.map(g=>[g.tag,g.k==='S'?'Supply':'Return',g.size+'"',g.cfm||'',g.inside?H.ft(g.x-r[2]):'see plan',g.inside?H.ft(g.z-r[4]):'see plan',g.dia?g.dia+'"':'none',g.to||'',g.len?g.len+' ft':''])),
+  roomTable:(r,it,H)=>H.tbl(['Tag','Type','Size','CFM','From master-side wall','From rear wall','Duct','To','Length'],it.map(g=>[g.tag,g.k==='S'?'Supply':'Return',g.size+'"',g.cfm||'',g.inside?H.ft(g.x-r[2]):'see plan',g.inside?H.ft(g.z-r[4]):'see plan',g.dia?g.dia+'"':'none',g.to||'',g.len?g.len+' ft':''])),
   build3d(H){ gS=H.group(); gR=H.group(); gX=H.group();
     REG.forEach(r=>{ const col=r.k==='S'?0x1f6fd0:0xd9822b, g=r.k==='S'?gS:gR; H.box(r.w,0.08,r.d,col,r.x,YC,r.z,g); H.box(r.w+0.25,0.03,r.d+0.25,0xffffff,r.x,YC+0.04,r.z,g); });
     RUNS.forEach(u=>{ const g=u.kind==='S'?gS:gR, col=u.kind==='S'?0x7fb2e8:0xe8b27f, r=u.dia/24; H.tube([u.a[0],YA,u.a[1]],[u.b[0],YA,u.b[1]],r,col,g); if(u.reg) H.tube([u.a[0],YC,u.a[1]],[u.a[0],YA,u.a[1]],r*0.9,col,g); });
