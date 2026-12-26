@@ -136,6 +136,13 @@ Production candidate from the prior Studio 2.0 release. Uses the same 3D geometr
 
 - Without the sheets: "No sheets: freeze and tap 4 points" freezes the picture; tap the wall at the slab at its left end, at its right end, then a mark measured 48 in. above the slab over each of them. The boxes are drawn on the frozen picture. It does not follow the phone.
 
+## 3.11 Headset mode (Meta Quest)
+- Open the app in the headset's browser. A panel appears at the bottom left only where the browser offers WebXR: "Enter VR" on the home page and on `electrical.html`, "Enter AR on site" on `electrical.html`.
+- VR: real-size walk through the model. Left stick walks, right stick turns, right trigger reads the box you point at.
+- AR: the boxes, their tags, the grout-filled cells and the room outlines at real size over the real site. Pick a room and a wall before entering, then touch the two floor corners of that wall with the right controller. The panel on the left controller compares the distance between your two points with the plans. Right grip switches between boxes only and the whole model; left grip lines up again.
+- The line-up is saved on the headset (persistent anchors, up to 6 rooms, the oldest is dropped). The next time AR is entered the model lines up by itself; if the headset does not recognize the place within 7 seconds it asks for the two corners again. A line-up whose check differs from the plans by more than 3 in. is not saved. Left grip erases the saved one and lines up again.
+- Tested only with an emulated Quest 3 (IWER), not on a real headset. Use it in shade or indoors, standing still or with a spotter. It is a visual check; marks are confirmed with a tape.
+
 ## Deploy to GitHub
 1. Back up the existing `index.html` and app data before modifying.
 2. Extract the ZIP. Upload the **contents** of the folder to the root of the `19984-Kingfisher-Lane-App` repository, replacing existing files.
