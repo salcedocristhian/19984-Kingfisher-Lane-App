@@ -154,3 +154,8 @@ Production candidate from the prior Studio 2.0 release. Uses the same 3D geometr
 - The desktop 3D/model code remains unchanged; no new photorealistic generation API.
 - Saved designs remain device-specific unless integrated with external storage.
 - Browser testing does not replace a final physical iPhone acceptance test.
+
+
+### 3.12 Plumbing fixtures (12/27)
+
+Toilets, vanities, showers, the freestanding tub, washer and dryer, laundry sink, both water heaters and the summer kitchen are drawn as real shapes from one shared list (`kfFixtures` inside `index.html` and `plumbing.html`). Positions were checked against sheet A2A; sizes are typical catalogue dimensions until the owner selects fixtures. The underground stubs and the Plumbing tab use the same points. Known gaps: the kitchen island and the refrigerator columns sit about 6 to 12 in. west of where A2A draws them, hose bibbs were not re-checked, and the folding counter over the washer is drawn at 41 in. because a 38.6 in. front-load washer does not fit under a 36 in. counter.
