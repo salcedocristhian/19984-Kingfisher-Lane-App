@@ -2442,6 +2442,16 @@ kfFixtures.WH = [111.9, 37.0]; kfFixtures.TK = [21.0, 47.1];
     const wuv = m => { m.updateMatrixWorld(); const g = m.geometry, p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, v = new THREE.Vector3(); if (!u || !n) return; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)); if (ay > 0.5) u.setXY(i, v.x, v.z); else if (ax > 0.5) u.setXY(i, v.z, v.y); else u.setXY(i, v.x, v.y); } u.needsUpdate = true; };
     kfFixtures(THREE, (m, cat, name) => { m.name = name; m.material = tmpM; m.castShadow = cat !== 'vidrio'; m.receiveShadow = true; m.userData.phase = 11; ext.add(m);
       if (cat === 'metales') m.material = FXM.metalesFix; else if (FXM[cat]) m.material = FXM[cat]; else { if (cat === 'vanidades' || cat === 'cubierta' || cat === 'banosMuro') wuv(m); (XS[cat] = XS[cat] || []).push(m); } }, { main: true }); }
+  // exterior ceiling lights (corridors, porches, porte-cochere): positions from E1, typical flush-mount lantern, set against the modeled ceiling
+  if (typeof KF_ELEC !== 'undefined') { const Z = [[0, 10, 0, 75.33], [10, 29.33, 0, 9.66], [10, 25.31, 65.6, 75.33], [25.31, 49.34, 60.3, 75.33], [49.34, 79.33, 62.26, 75.33], [94, 110, 35, 57]];
+    const mB = std({ color: '#2b2622', roughness: 0.5, metalness: 0.4 }), mG = std({ color: '#fff1d6', roughness: 0.25, emissive: new THREE.Color('#ffd9a0'), emissiveIntensity: 0.85, transparent: true, opacity: 0.92 });
+    const L = KF_ELEC.lights.filter(l => l[2] === 'C' && Z.some(z => l[0] >= z[0] && l[0] <= z[1] && l[1] >= z[2] && l[1] <= z[3])), G = [];
+    L.forEach((l, i) => { const g = new THREE.Group(); g.name = 'Luz_Exterior_' + (i + 1); g.position.set(l[0], 11.33, l[1]); g.userData.phase = 11;
+      const c = (rt, rb, h, y, m) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 20), m); o.position.y = y - h / 2; g.add(o); };
+      c(0.46, 0.46, 0.07, 0, mB); c(0.1, 0.1, 0.16, -0.07, mB); c(0.4, 0.4, 0.05, -0.23, mB); c(0.36, 0.33, 0.5, -0.28, mG); c(0.4, 0.4, 0.05, -0.78, mB); ext.add(g); G.push(g); });
+    const seat = n => { const k = window.__kf; if (!k || !k.scene) { if (n < 40) setTimeout(() => seat(n + 1), 250); return; } k.scene.updateMatrixWorld(true); const T = []; k.scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && /Plafon|Cielo|Armaduras/.test((o.name || '') + ' ' + ((o.parent && o.parent.name) || ''))) T.push(o); });
+      const rc = new THREE.Raycaster(); G.forEach(g => { rc.set(new THREE.Vector3(g.position.x, 6, g.position.z), new THREE.Vector3(0, 1, 0)); const h = rc.intersectObjects(T, false).filter(q => q.point.y > 9.5)[0]; if (h) g.position.y = h.point.y; }); if (k.render) k.render(); };
+    setTimeout(() => seat(0), 0); }
   // KF-FIX end
   const bed = (x0, x1, z0, z1, head, n) => { xb(x0, x1, 0.4, 2.0, z0, z1, 'tapiceria', n + '_Colchon', 12); xb(x0 + 0.1, x1 - 0.1, 0, 0.4, z0 + 0.1, z1 - 0.1, 'mesa', n + '_Base', 12); const [a, b, c, d] = head; xb(a, b, 0, 4.5, c, d, 'mesa', n + '_Cabecera', 12); };
   bed(10.8, 17.6, 16.9, 23.5, [10.7, 11.0, 16.9, 23.5], 'Cama_Master'); bed(64.7, 71.4, 51.0, 56.0, [64.6, 64.9, 51.0, 56.0], 'Cama_Bed2');
@@ -3733,7 +3743,7 @@ layout();setTimeout(layout,400);
 <script>
 // Installable home-screen experience. App functionality remains in the original HTML above.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261227-studio-v46-fx1').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261229-studio-v46-lt3').catch(() => {}));
 }
 </script>
 
