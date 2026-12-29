@@ -1467,7 +1467,7 @@ function buildInterior(THREE) {
     return top;
   }
   // corrida norte (fregadero bajo la ventana L-10, lavavajillas)
-  run('x', 50.85, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.65, t: 'door' }, { w: 1.8, t: 'door' }, { w: 1.51, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.69, t: 'drawers' }], 'Cocina_Norte'); // sink centered under window L-10 as placed on the plan (center 58.81)
+  run('x', 51.65, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.33, t: 'door' }, { w: 1.33, t: 'door' }, { w: 1.5, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.69, t: 'drawers' }], 'Cocina_Norte'); // sink centered under window L-10 as placed on the plan (center 58.81)
   bx(57.36, 60.26, BH + CT - 0.02, BH + CT + 0.005, ZN + 0.45, ZN + 1.6, 'fregadero', 'Fregadero_36', { uv: false });
   bx(58.76, 58.86, BH + CT, BH + CT + 1.2, ZN + 0.25, ZN + 0.35, 'metales', 'Grifo_Cuello'); bx(58.76, 58.86, BH + CT + 1.1, BH + CT + 1.2, ZN + 0.3, ZN + 0.9, 'metales', 'Grifo_Pico');
   // corrida este (parrilla de inducción + campana) y columna de hornos
@@ -1487,10 +1487,10 @@ function buildInterior(THREE) {
   bx(62.65, 64.15, TK + 0.05, BH - 0.05, ZS - 2.07, ZS - 2.0, 'vidrioNegro', 'Vinera_Vidrio', { uv: false });
   [4.6, 5.9].forEach((y, i) => bx(62.6, XE, y, y + 0.17, ZS - 1.0, ZS, 'madera', 'Wine_Bar_Repisa_' + i));
   // salpicadero
-  shapeMesh([[50.85, BH + CT], [64.0, BH + CT], [64.0, 8.0], [50.85, 8.0]], [rect(56.31, 4.0, 61.31, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
+  shapeMesh([[51.65, BH + CT], [64.0, BH + CT], [64.0, 8.0], [51.65, 8.0]], [rect(56.31, 4.0, 61.31, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
   shapeMesh([[27.6, BH + CT], [33.6, BH + CT], [33.6, 6.0], [27.6, 6.0]], null, 'salpicadero', 'Salpicadero_Parrilla', m => { m.rotation.y = -Math.PI / 2; m.position.set(XE - 0.02, 0, 0); });
   // repisas abiertas (3 + 3 según A2A)
-  [4.6, 5.9, 7.2].forEach((y, i) => { bx(50.85, 55.9, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(61.72, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
+  [4.6, 5.9, 7.2].forEach((y, i) => { bx(51.65, 55.65, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(61.72, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
   // campana de yeso (inserto 400 CFM)
   bx(XE - 2.25, XE, 6.0, 6.9, 28.6, 32.6, 'campana', 'Campana_Base');
   { const s = new THREE.Shape([[28.6, 6.9], [32.6, 6.9], [31.9, 8.7], [29.3, 8.7]].map(p => new THREE.Vector2(p[0], p[1])));
@@ -3010,7 +3010,7 @@ kfFixtures.WH = [111.9, 37.0]; kfFixtures.TK = [21.0, 47.1];
     const drape = (P, closed, lift) => { const out = [], n = P.length - (closed ? 0 : 1); for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(1, Math.ceil(L / 5)); for (let q = 0; q < k; q++) { const x = a[0] + (b[0] - a[0]) * q / k, z = a[1] + (b[1] - a[1]) * q / k; out.push(new T.Vector3(x, Math.max(hy(x, z), WL - Z0) + lift, z)); } } const e = closed ? P[0] : P[P.length - 1]; out.push(new T.Vector3(e[0], Math.max(hy(e[0], e[1]), WL - Z0) + lift, e[1])); return out; };
     const line = (P, closed, color, dash) => { const g = new T.BufferGeometry().setFromPoints(drape(P, closed, 0.3)), l = new T.Line(g, dash ? new T.LineDashedMaterial({ color, dashSize: 5, gapSize: 3.5 }) : new T.LineBasicMaterial({ color })); if (dash) l.computeLineDistances(); LN.add(l); };
     const tag = (txt, x, z, up, bg) => { const c = document.createElement('canvas'), g = c.getContext('2d'), fs = 34, L = txt.split('\n'); g.font = '600 ' + fs + 'px system-ui,sans-serif'; c.width = Math.ceil(Math.max.apply(null, L.map(l => g.measureText(l).width)) + 30); c.height = L.length * (fs + 8) + 18; g.font = '600 ' + fs + 'px system-ui,sans-serif'; g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textBaseline = 'top'; L.forEach((l, i) => g.fillText(l, 15, 10 + i * (fs + 8)));
-      const sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthTest: false })), h = 3.4 * L.length; sp.scale.set(h * c.width / c.height, h, 1); sp.position.set(x, hy(x, z) + up, z); sp.renderOrder = 30; LN.add(sp); };
+      const sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthTest: true, depthWrite: false })), h = 3.4 * L.length; sp.scale.set(h * c.width / c.height, h, 1); sp.position.set(x, hy(x, z) + up, z); sp.renderOrder = 30; LN.add(sp); };
     line(D.boundary, true, 0xb3261e, false); D.ease.forEach(e => line(e.p, false, 0x8a5a00, true));
     [C.NW, C.NE, C.SE, C.SW].forEach(c => { const m = new T.Mesh(new T.CylinderGeometry(0.35, 0.35, 3, 8), std({ color: '#b3261e' })); m.position.set(c[0], Math.max(hy(c[0], c[1]), WL - Z0) + 1.5, c[1]); LN.add(m); });
     const ctr = R => [R.reduce((a, p) => a + p[0], 0) / R.length, R.reduce((a, p) => a + p[1], 0) / R.length];
@@ -3743,7 +3743,7 @@ layout();setTimeout(layout,400);
 <script>
 // Installable home-screen experience. App functionality remains in the original HTML above.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261229-studio-v46-lt3').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=20261229-studio-v46-lt4').catch(() => {}));
 }
 </script>
 

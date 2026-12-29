@@ -690,7 +690,7 @@ function buildHouse(THREE) {
     return top;
   }
   // corrida norte (fregadero bajo la ventana L-10, lavavajillas)
-  run('x', 50.85, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.65, t: 'door' }, { w: 1.8, t: 'door' }, { w: 1.51, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.69, t: 'drawers' }], 'Cocina_Norte'); // sink centered under window L-10 as placed on the plan (center 58.81)
+  run('x', 51.65, 64.0, ZN + 2.0, 2.0, [{ w: 1.5, t: 'drawers' }, { w: 1.33, t: 'door' }, { w: 1.33, t: 'door' }, { w: 1.5, t: 'door' }, { w: 3.0, t: 'sink' }, { w: 2.0, t: 'dw' }, { w: 1.69, t: 'drawers' }], 'Cocina_Norte'); // sink centered under window L-10 as placed on the plan (center 58.81)
   bx(57.36, 60.26, BH + CT - 0.02, BH + CT + 0.005, ZN + 0.45, ZN + 1.6, 'fregadero', 'Fregadero_36', { uv: false });
   bx(58.76, 58.86, BH + CT, BH + CT + 1.2, ZN + 0.25, ZN + 0.35, 'metales', 'Grifo_Cuello'); bx(58.76, 58.86, BH + CT + 1.1, BH + CT + 1.2, ZN + 0.3, ZN + 0.9, 'metales', 'Grifo_Pico');
   // corrida este (parrilla de inducción + campana) y columna de hornos
@@ -710,10 +710,10 @@ function buildHouse(THREE) {
   bx(62.65, 64.15, TK + 0.05, BH - 0.05, ZS - 2.07, ZS - 2.0, 'vidrioNegro', 'Vinera_Vidrio', { uv: false });
   [4.6, 5.9].forEach((y, i) => bx(62.6, XE, y, y + 0.17, ZS - 1.0, ZS, 'madera', 'Wine_Bar_Repisa_' + i));
   // salpicadero
-  shapeMesh([[50.85, BH + CT], [64.0, BH + CT], [64.0, 8.0], [50.85, 8.0]], [rect(56.31, 4.0, 61.31, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
+  shapeMesh([[51.65, BH + CT], [64.0, BH + CT], [64.0, 8.0], [51.65, 8.0]], [rect(56.31, 4.0, 61.31, 7.9)], 'salpicadero', 'Salpicadero_Norte', m => { m.position.z = ZN + 0.02; });
   shapeMesh([[27.6, BH + CT], [33.6, BH + CT], [33.6, 6.0], [27.6, 6.0]], null, 'salpicadero', 'Salpicadero_Parrilla', m => { m.rotation.y = -Math.PI / 2; m.position.set(XE - 0.02, 0, 0); });
   // repisas abiertas (3 + 3 según A2A)
-  [4.6, 5.9, 7.2].forEach((y, i) => { bx(50.85, 55.9, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(61.72, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
+  [4.6, 5.9, 7.2].forEach((y, i) => { bx(51.65, 55.65, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_O_' + i); bx(61.72, 64.0, y, y + 0.17, ZN, ZN + 0.95, 'madera', 'Repisa_E_' + i); });
   // campana de yeso (inserto 400 CFM)
   bx(XE - 2.25, XE, 6.0, 6.9, 28.6, 32.6, 'campana', 'Campana_Base');
   { const s = new THREE.Shape([[28.6, 6.9], [32.6, 6.9], [31.9, 8.7], [29.3, 8.7]].map(p => new THREE.Vector2(p[0], p[1])));
@@ -809,9 +809,9 @@ const EL_DEV = [
  ['Comedor','N',50.7,'S'],['Comedor','N',62.7,'R'],['Comedor','E',54.4,'R'],['Comedor','W',58.3,'R'],['Comedor','S',56.8,'R'],
  ['Hallway','N',32.9,'R'],['Hallway','N',59.3,'R'],['Hallway','S',27.4,'S',1,'3-way'],['Hallway','S',36.5,'S',2,'3-way'],['Hallway','S',49.6,'R'],
  ['Hallway_Este','N',75.2,'S',1,'4-way'],['Hallway_Este','N',83.2,'S',1,'3-way'],['Hallway_Este','S',67.9,'R'],['Hallway_Este','S',88.4,'R'],['Hallway_Este','S',90.2,'S',4,'3-way'],
- ['Living','N',32.5,'R'],['Living','N',50.8,'S',5,'three 3-way'],['Living','W',25.0,'R'],['Living','W',30.9,'TV'],['Living','W',32.2,'R'],['Living','W',38.0,'R'],
+ ['Living','N',32.5,'R'],['Living','W',25.0,'R'],['Living','W',30.9,'TV'],['Living','W',32.2,'R'],['Living','W',38.0,'R'],
  ['Living','S',33.2,'R'],['Living','S',36.7,'S',4],['Living','S',49.75,'R'],
- ['Cocina','N',53.2,'G'],['Cocina','N',55.2,'G'],['Cocina','N',56.0,'UC',1,'disposal'],['Cocina','N',61.3,'UC',1,'dishwasher'],['Cocina','N',62.05,'G'],['Cocina','N',64.1,'G'],
+ ['Cocina','N',51.6,'S',5,'living room lights, three 3-way. E1 draws it on the 10 in. pier beside the sliding door, which is two grout-filled cells; verify position'],['Cocina','N',53.2,'G'],['Cocina','N',55.2,'G'],['Cocina','N',56.0,'UC',1,'disposal'],['Cocina','N',61.3,'UC',1,'dishwasher'],['Cocina','N',62.05,'G'],['Cocina','N',64.1,'G'],
  ['Cocina','E',24.0,'S'],['Cocina','E',28.9,'G'],['Cocina','E',30.75,'V2',1,'range'],['Cocina','E',32.1,'G'],['Cocina','E',34.1,'G'],['Cocina','E',36.5,'V2',1,'220V GFI, verify appliance'],
  ['Cocina','S',55.3,'S',4,'3-way and 4-way'],['Cocina','S',58.6,'G'],['Cocina','S',60.0,'G'],
  ['Butler_Pantry','W',30.8,'R'],['Butler_Pantry','E',26.8,'G'],['Butler_Pantry','E',34.8,'G'],['Butler_Pantry','S',68.0,'G'],
@@ -910,8 +910,11 @@ function elWall(room, side, WALLS){
   EL_OPEN.filter(o=>o[0]===id&&o[1]===side).forEach(o=>ops.push({a:o[2],b:o[3],sill:0,head:o[4],label:o[5],soft:true}));
   const O=ops.map(o=>({...o,u0:Math.min(u(o.a),u(o.b)),u1:Math.max(u(o.a),u(o.b))}));
   const devs=EL_DEV.filter(d=>d[0]===id&&d[1]===side).map(d=>{ const lineO=d[6]; const T=EL_TYPES[d[3]], g=d[4]||1, hw=(1.375+(g-1)*0.905)/12, hc=T.h/12, CL=0.5; let uu=u(d[2]), moved=false;
-    for(let pass=0;pass<3;pass++) O.forEach(o=>{ if(o.soft||o.u1-o.u0>=L-0.2) return; if(uu+hw<=o.u0-CL+1e-6||uu-hw>=o.u1+CL-1e-6) return; if(hc+0.19+0.17<=o.sill||hc-0.19>=o.head+0.17) return;
+    const off=lineO!=null&&Math.abs(lineO-line)>0.75; /* box on another wall line: this wall's openings do not apply */ for(let pass=0;pass<3;pass++) O.forEach(o=>{ if(off||o.soft||o.u1-o.u0>=L-0.2) return; if(uu+hw<=o.u0-CL+1e-6||uu-hw>=o.u1+CL-1e-6) return; if(hc+0.19+0.17<=o.sill||hc-0.19>=o.head+0.17) return;
       const l=o.u0-CL-hw, r=o.u1+CL+hw, okL=l-hw>=0.2, okR=r+hw<=L-0.2; const c=[okL?l:null,okR?r:null].filter(v=>v!==null&&Math.abs(v-uu)<=3.5).sort((p,q)=>Math.abs(p-uu)-Math.abs(q-uu)); if(c.length){ uu=c[0]; moved=true; } });
+    { // still on an opening after the shifts: it is a short pier between two openings, so center the box on the pier
+      const real=O.filter(o=>!o.soft&&o.u1-o.u0<L-0.2&&!(hc+0.19+0.17<=o.sill||hc-0.19>=o.head+0.17));
+      if(!off&&real.some(o=>uu+hw>o.u0+0.01&&uu-hw<o.u1-0.01)){ const lo=Math.max(...real.filter(o=>o.u1<=uu+0.6).map(o=>o.u1),-1e9), hi=Math.min(...real.filter(o=>o.u0>=uu-0.6).map(o=>o.u0),1e9); if(lo>-1e8&&hi<1e8&&hi-lo>=2*hw+0.08){ uu=(lo+hi)/2; moved=true; } } }
     const p=flip?(a1-uu):(a0+uu); return {p,t:d[3],g,note:d[5]||'',u:uu,moved,hw,lineO,asm:moved||T.src==='VFY'||/verify/i.test(d[5]||'')}; }).sort((p,q)=>p.u-q.u);
   for(let i=1;i<devs.length;i++){ const a=devs[i-1],b=devs[i], need=a.hw+b.hw+0.12; if((a.moved||b.moved)&&b.u-a.u<need&&EL_TYPES[a.t].h===EL_TYPES[b.t].h){ b.u=a.u+need; b.p=flip?(a1-b.u):(a0+b.u); } }
   const gh=EL_GHOST.filter(G=>{ const near=side==='N'?Math.abs(G[3]-z0)<0.6:side==='S'?Math.abs(G[4]-z1)<0.6:side==='W'?Math.abs(G[1]-x0)<0.6:Math.abs(G[2]-x1)<0.6; const ga=NS?G[1]:G[3], gb=NS?G[2]:G[4]; return near&&gb>a0&&ga<a1; })
@@ -1111,21 +1114,21 @@ function init3d(){
   { const img=new Image(); img.onload=()=>{ const tx=new THREE.Texture(img); tx.needsUpdate=true; tx.anisotropy=ren.capabilities.getMaxAnisotropy(); const E=EL_E1, m=new THREE.Mesh(new THREE.PlaneGeometry(E.x1-E.x0,E.z1-E.z0),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0.92,depthWrite:false})); m.rotation.x=-Math.PI/2; m.position.set((E.x0+E.x1)/2,0.06,(E.z0+E.z1)/2); m.renderOrder=2; under.add(m); }; img.src=EL_E1.src; }
   dims=new THREE.Group(); dims.visible=false; scene.add(dims);
   const fi=ft=>{ let n=Math.round(ft*12), f=Math.floor(n/12), i=n-f*12; return f+"'-"+i+'"'; };
-  const flat=(txt,x,z,rot,col,h)=>{ const c=document.createElement('canvas'); c.width=160; c.height=48; const k=c.getContext('2d'); k.font='600 30px -apple-system,Segoe UI,Roboto,sans-serif'; k.textAlign='center'; k.textBaseline='middle'; k.lineWidth=7; k.strokeStyle='rgba(255,255,255,0.95)'; k.strokeText(txt,80,25); k.fillStyle=col; k.fillText(txt,80,25);
+  const flat=(txt,x,z,rot,col,h)=>{ const c=document.createElement('canvas'); c.width=160; c.height=48; const k=c.getContext('2d'); k.font='800 31px -apple-system,Segoe UI,Roboto,sans-serif'; k.textAlign='center'; k.textBaseline='middle'; k.lineWidth=8; k.strokeStyle='#ffffff'; k.strokeText(txt,80,25); k.fillStyle=col; k.fillText(txt,80,25);
     const hh=h||0.85, m=new THREE.Mesh(new THREE.PlaneGeometry(hh*160/48,hh),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false})); m.rotation.x=-Math.PI/2; m.rotation.z=rot; m.position.set(x,0.12,z); m.renderOrder=5; return m; };
-  const seg=(a,b,col,grp)=>{ const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],0.11,a[1]),new THREE.Vector3(b[0],0.11,b[1])]); const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col,depthTest:false})); l.renderOrder=4; grp.add(l); };
+  const segM={}, seg=(a,b,col,grp)=>{ /* a flat ribbon, not a 1 px line, so the dimension reads dark on a phone */ const dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz); if(L<0.01) return; const l=new THREE.Mesh(new THREE.PlaneGeometry(L,0.075),segM[col]||(segM[col]=new THREE.MeshBasicMaterial({color:col,depthTest:false}))); l.rotation.x=-Math.PI/2; l.rotation.z=-Math.atan2(dz,dx); l.position.set((a[0]+b[0])/2,0.11,(a[1]+b[1])/2); l.renderOrder=4; grp.add(l); };
   EL_ROOMS.forEach(r=>['N','S','E','W'].forEach(sd=>{ const ds=DEV.filter(d=>d.room===r&&d.side===sd&&d.t!=='PNL').sort((p,q)=>p.p-q.p); if(!ds.length) return;
     const NS=(sd==='N'||sd==='S'), a0=NS?r[2]:r[4], a1=NS?r[3]:r[5], off=1.15, line=sd==='N'?r[4]+off:sd==='S'?r[5]-off:sd==='W'?r[2]+off:r[3]-off;
     const P=[a0]; ds.forEach(d=>{ if(d.p-P[P.length-1]>0.2) P.push(d.p); }); if(a1-P[P.length-1]>0.2) P.push(a1); const pt=v=>NS?[v,line]:[line,v];
-    seg(pt(a0),pt(a1),0x1f2937,dims); P.forEach(v=>{ const q=pt(v), t=NS?[[q[0],q[1]-0.3],[q[0],q[1]+0.3]]:[[q[0]-0.3,q[1]],[q[0]+0.3,q[1]]]; seg(t[0],t[1],0x1f2937,dims); });
-    for(let i=1;i<P.length;i++){ const L=P[i]-P[i-1]; if(L<1.2) continue; const c=pt((P[i]+P[i-1])/2), o2=sd==='N'?0.5:sd==='S'?-0.5:0, o1=sd==='W'?0.5:sd==='E'?-0.5:0; dims.add(flat(fi(L),c[0]+o1,c[1]+o2,NS?0:Math.PI/2,'#111827',Math.min(0.85,L*0.34))); } }));
+    seg(pt(a0),pt(a1),0x000000,dims); P.forEach(v=>{ const q=pt(v), t=NS?[[q[0],q[1]-0.3],[q[0],q[1]+0.3]]:[[q[0]-0.3,q[1]],[q[0]+0.3,q[1]]]; seg(t[0],t[1],0x000000,dims); });
+    for(let i=1;i<P.length;i++){ const L=P[i]-P[i-1]; if(L<1.2) continue; const c=pt((P[i]+P[i-1])/2), o2=sd==='N'?0.5:sd==='S'?-0.5:0, o1=sd==='W'?0.5:sd==='E'?-0.5:0; dims.add(flat(fi(L),c[0]+o1,c[1]+o2,NS?0:Math.PI/2,'#000000',Math.min(0.85,L*0.34))); } }));
   // height above floor beside each box (only one label per distinct type per wall, to keep it readable)
-  EL_ROOMS.forEach(r=>['N','S','E','W'].forEach(sd=>{ const seen={}; DEV.filter(d=>d.room===r&&d.side===sd&&d.t!=='PNL').forEach(d=>{ if(seen[d.t]) return; seen[d.t]=1; const NS=(sd==='N'||sd==='S'), off=2.35, line=sd==='N'?r[4]+off:sd==='S'?r[5]-off:sd==='W'?r[2]+off:r[3]-off; dims.add(flat(d.T.h+'" AFF',NS?d.p:line,NS?line:d.p,NS?0:Math.PI/2,'#b45309',0.62)); }); }));
+  EL_ROOMS.forEach(r=>['N','S','E','W'].forEach(sd=>{ const seen={}; DEV.filter(d=>d.room===r&&d.side===sd&&d.t!=='PNL').forEach(d=>{ if(seen[d.t]) return; seen[d.t]=1; const NS=(sd==='N'||sd==='S'), off=2.35, line=sd==='N'?r[4]+off:sd==='S'?r[5]-off:sd==='W'?r[2]+off:r[3]-off; dims.add(flat(d.T.h+'" AFF',NS?d.p:line,NS?line:d.p,NS?0:Math.PI/2,'#7c2d12',0.62)); }); }));
   { const cg2=new THREE.Group(); cg2.visible=false; scene.add(cg2); window._cellG=cg2; const mt=new THREE.MeshBasicMaterial({color:0xc8102e,transparent:true,opacity:0.75}); kfCells().forEach(c=>{ const h=Math.min(11.3,c.top), m=new THREE.Mesh(new THREE.BoxGeometry(0.7,h,0.7),mt); m.position.set(c.x,h/2,c.z); cg2.add(m); }); }
   ldims=new THREE.Group(); ldims.visible=false; scene.add(ldims);
   EL_ROOMS.concat(EL_XLZ).forEach(r=>{ const C=lightChains(r); C.L.forEach(l=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(0.75,0.75),new THREE.MeshBasicMaterial({color:0xf2a900,depthTest:false})); m.rotation.x=-Math.PI/2; m.position.set(l[0],0.13,l[1]); m.renderOrder=5; ldims.add(m);  { const fx=new THREE.Mesh(l[2]==='LL'?new THREE.BoxGeometry(0.4,0.14,4):new THREE.CylinderGeometry(l[2]==='F'?0.9:0.42,l[2]==='F'?0.9:0.42,0.16,20),new THREE.MeshBasicMaterial({color:0xf2a900})); fx.position.set(l[0],11.2,l[1]); fx.renderOrder=5; ldims.add(fx); const rim=new THREE.Mesh(new THREE.CylinderGeometry(l[2]==='F'?0.98:0.5,l[2]==='F'?0.98:0.5,0.05,20),new THREE.MeshBasicMaterial({color:0x7a4a00})); rim.position.set(l[0],11.3,l[1]); if(l[2]!=='LL') ldims.add(rim); const dp=new THREE.Mesh(new THREE.BoxGeometry(0.035,11.05,0.035),new THREE.MeshBasicMaterial({color:0xd99a00,transparent:true,opacity:0.55})); dp.position.set(l[0],5.65,l[1]); ldims.add(dp); } });
-    C.rows.forEach(w=>{ seg([w.P[0],w.v],[w.P[w.P.length-1],w.v],0xb45309,ldims); for(let i=1;i<w.P.length;i++){ const L=w.P[i]-w.P[i-1]; if(L<0.8) continue; ldims.add(flat(fi(L),(w.P[i]+w.P[i-1])/2,w.v-0.6,0,'#92400e',Math.min(0.8,L*0.3))); } });
-    C.cols.forEach(w=>{ seg([w.v,w.P[0]],[w.v,w.P[w.P.length-1]],0xb45309,ldims); for(let i=1;i<w.P.length;i++){ const L=w.P[i]-w.P[i-1]; if(L<0.8) continue; ldims.add(flat(fi(L),w.v+0.6,(w.P[i]+w.P[i-1])/2,Math.PI/2,'#92400e',Math.min(0.8,L*0.3))); } }); });
+    C.rows.forEach(w=>{ seg([w.P[0],w.v],[w.P[w.P.length-1],w.v],0x4a1d05,ldims); for(let i=1;i<w.P.length;i++){ const L=w.P[i]-w.P[i-1]; if(L<0.8) continue; ldims.add(flat(fi(L),(w.P[i]+w.P[i-1])/2,w.v-0.6,0,'#3b1503',Math.min(0.8,L*0.3))); } });
+    C.cols.forEach(w=>{ seg([w.v,w.P[0]],[w.v,w.P[w.P.length-1]],0x4a1d05,ldims); for(let i=1;i<w.P.length;i++){ const L=w.P[i]-w.P[i-1]; if(L<0.8) continue; ldims.add(flat(fi(L),w.v+0.6,(w.P[i]+w.P[i-1])/2,Math.PI/2,'#3b1503',Math.min(0.8,L*0.3))); } }); });
   { const st=document.createElement('style'); st.textContent='.kp{background-image:url('+EL_E1.src+')}'; document.head.appendChild(st); }
   { let snap=null, arG=null, cellV=false; const fi=v=>{ const n=Math.round(v), f=Math.floor(n/12); return f+"'-"+(n-f*12)+'"'; };
     window.KF_XR_CTX={renderer:ren,scene,cam,controls:ctl,floorY:0,start:[43,52],after(){ dirty=40; resize(); },
