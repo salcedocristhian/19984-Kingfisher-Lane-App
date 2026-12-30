@@ -143,6 +143,18 @@ Production candidate from the prior Studio 2.0 release. Uses the same 3D geometr
 - The line-up is saved on the headset (persistent anchors, up to 6 rooms, the oldest is dropped). The next time AR is entered the model lines up by itself; if the headset does not recognize the place within 7 seconds it asks for the two corners again. A line-up whose check differs from the plans by more than 3 in. is not saved. Left grip erases the saved one and lines up again.
 - Tested only with an emulated Quest 3 (IWER), not on a real headset. Use it in shade or indoors, standing still or with a spotter. It is a visual check; marks are confirmed with a tape.
 
+## 3.13 Real size mode (phone)
+- A "Real size" button on the home page and on `electrical.html`, `hvac.html` and `plumbing.html`. The view drops to eye height inside the model.
+- Look: drag the picture, or "Move phone" to turn the view with the phone (gyroscope; iPhone asks for motion access once). "Square up" snaps the heading to the nearest wall direction, which is also how to line the view up with the real room.
+- Walk: joystick at the lower left, or W A S D. On the home page walls stop you and doors let you through ("Walls: open" turns that off). The other three pages have no collision.
+- Mini map at the lower right: your position and view cone. Tap the plan to jump there; tap "Map" to enlarge it.
+- Layers: the page's own layer and phase buttons keep working while the mode is on.
+- Readout at the top: height above the slab and distance to whatever the center ring is on, plus the distance to the left and right corners when it is on a wall of the room you are standing in. "Tape" measures between two taps. "Photo" saves or shares the current view. "Eye" cycles the eye height.
+- Rooms for the map and the corner distances come from `EL_ROOMS` in the electrical data.
+- Limits: the phone knows where it points, not where it is, so walking is by joystick. Distances come from the model, not from the site; every mark is confirmed with a tape.
+- Tested in headless Chrome at phone size on the four pages (enter, walk, readout, tape, exit). The gyroscope, iPhone motion permission and sharing a photo could not be tested there and need a real phone.
+- Source: `kf_real.js` logic is inlined at the end of each page between `KF-REAL start` and `KF-REAL end`.
+
 ## Deploy to GitHub
 1. Back up the existing `index.html` and app data before modifying.
 2. Extract the ZIP. Upload the **contents** of the folder to the root of the `19984-Kingfisher-Lane-App` repository, replacing existing files.

@@ -2694,4 +2694,165 @@ document.addEventListener('change',ev=>{ const inp=ev.target; if(!inp.matches||!
       paint(col); }, err=>{ clearTimeout(t); S('trkState').textContent='Saved progress is unavailable right now.'; }); });
 })();
 })();
-</script><script src="./tutorial.js?v=2"></script></body></html>
+</script><script id="kf-real">window.KF_REAL_ROOMS=[["Master_Suite","Master Bedroom",10.67,28.64,10.33,31.17],["Pasillo_Master","Master Hall",16.7,20.6,31.36,48.32],["Pasillo_Bar_Lavanderia","Master Bar",20.6,26.4,41,48.2],["Master_Bath","Master Bath",10.67,25.31,48.7,64.93],["Studio","Studio",25.65,35.8,45.6,59.64],["Foyer","Foyer",35.8,49.34,45.6,56.3],["Comedor","Dining",49.34,63.4,45.6,62.2],["Hallway","Hallway",26.4,66,40.7,45.6],["Hallway_Este","East Hallway",64.5,93.33,41,45.8],["Living","Living Room",28.99,51.5,22.33,40.7],["Cocina","Kitchen",51.5,66,22.33,40.7],["Butler_Pantry","Butler Pantry",66,72,22.33,36.6],["Cabana_Bath","Cabana Bath",72,79.66,22.33,41],["Bedroom_4","Bedroom 4",80,93.33,10.33,24.53],["Pasillo_Bed4","Bedroom 4 Hall",80,83.47,27.74,41],["Bathroom_2","Bathroom 2",83.85,93.33,27.74,33.7],["Laundry","Laundry",83.85,93.33,33.7,41],["Bedroom_2","Bedroom 2",63.8,79.8,48.7,62.2],["Bedroom_3","Bedroom 3",79.8,93.33,48.7,64.93],["Garaje","Garage",110.67,132.67,39.5,60.33],["Covered_Patio","Covered Patio",29.33,79.33,10.33,21.66]];
+/* KF-REAL start: "Real size" mode. The phone is a window into the model at eye height: it turns with the phone (gyroscope),
+   a joystick walks, a mini map shows where you are, a center reticle reads distances and a tape measures between two taps.
+   Works on any page that sets window.KF_XR_CTX = { renderer, scene, cam, controls, after(), blocked?(x,z), prep?() }.
+   The page's own layer buttons keep working while the mode is on. The phone knows where it points, not where it is. */
+(function () {
+  'use strict';
+  if (window.KF_REAL) return;
+  const ROOMS = (window.KF_REAL_ROOMS || []).map(r => ({ id: r[0], name: r[1], x0: r[2], x1: r[3], z0: r[4], z1: r[5] }));
+  const S = { on: false, x: 43, z: 52, eye: 5.5, yaw: 0, pitch: 0, gyro: false, gy: 0, gp: 0, off: 0, joy: [0, 0], keys: {}, last: 0, frame: 0, meas: false, pts: [], list: [], listAt: 0, keep: null, noclip: false };
+  const $ = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const ftin = (v) => { const neg = v < 0; v = Math.abs(v); let q = Math.round(v * 48); let ft = Math.floor(q / 48), r = q - ft * 48, inch = Math.floor(r / 4), fr = r - inch * 4; const F = ['', ' 1/4', ' 1/2', ' 3/4'][fr]; return (neg ? '-' : '') + ft + "'-" + inch + F + '"'; };
+  const css = `
+.kfr-go{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 104px);z-index:40;border:0;border-radius:999px;padding:9px 13px;font:700 13px -apple-system,Segoe UI,Roboto,sans-serif;background:#192f59;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.kfr-hud{position:fixed;inset:0;z-index:60;pointer-events:none;font:600 13px -apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a}
+.kfr-hud *{box-sizing:border-box}
+.kfr-col{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 58px);display:flex;flex-direction:column;gap:7px;pointer-events:auto}
+.kfr-col button{border:0;border-radius:12px;width:104px;padding:8px 9px;font:700 12px -apple-system,Segoe UI,Roboto,sans-serif;background:rgba(255,255,255,.93);color:#192f59;box-shadow:0 2px 10px rgba(0,0,0,.2);text-align:left}
+.kfr-col button[aria-pressed="true"]{background:#192f59;color:#fff}
+.kfr-col button.x{background:#b91c1c;color:#fff}
+.kfr-read{position:absolute;left:122px;right:66px;top:calc(env(safe-area-inset-top,0px) + 58px);background:rgba(255,255,255,.93);border-radius:12px;padding:7px 11px;box-shadow:0 2px 10px rgba(0,0,0,.2);text-align:center;line-height:1.35}
+.kfr-read b{display:block;font-size:14px;color:#000}.kfr-read i{display:block;font-style:normal;font-weight:500;font-size:11.5px;color:#334155}
+.kfr-ret{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #000,inset 0 0 0 1.5px #000}
+.kfr-ret:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;background:#e11d48;border-radius:50%}
+.kfr-joy{position:absolute;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + var(--kfr-b,150px));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 2px 12px rgba(0,0,0,.25),inset 0 0 0 2px rgba(25,47,89,.5);pointer-events:auto;touch-action:none;display:grid;place-items:center}
+.kfr-joy i{width:50px;height:50px;border-radius:50%;background:#192f59;opacity:.9}
+.kfr-mini{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + var(--kfr-b,150px));width:176px;height:112px;border-radius:14px;background:rgba(255,255,255,.93);box-shadow:0 2px 12px rgba(0,0,0,.25);pointer-events:auto;overflow:hidden;transition:width .2s,height .2s}
+.kfr-mini.big{width:min(92vw,420px);height:min(56vw,260px)}
+.kfr-mini canvas{width:100%;height:100%;display:block}
+.kfr-mini span{position:absolute;right:6px;top:5px;font:700 11px -apple-system,sans-serif;color:#192f59;background:rgba(255,255,255,.9);border-radius:8px;padding:3px 7px}
+.kfr-tape{position:absolute;left:50%;transform:translateX(-50%);top:calc(50% + 34px);background:#111827;color:#fff;border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.kfr-note{position:absolute;left:50%;transform:translateX(-50%);top:38%;max-width:80vw;background:rgba(17,24,39,.94);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;line-height:1.4;font-weight:500;pointer-events:auto}
+.kfr-note button{margin-top:9px;border:0;border-radius:10px;padding:8px 16px;font:700 13px -apple-system,sans-serif;background:#fff;color:#111827}
+`;
+  let hud, read, joy, knob, mini, mc, mx, tapeEl, noteEl, B = {}, goBtn, line = null, dots = [];
+  function ctx() { return window.KF_XR_CTX; }
+  function build() {
+    document.head.appendChild($('style', null, css));
+    goBtn = $('button', 'kfr-go', 'Real size'); goBtn.type = 'button'; goBtn.setAttribute('aria-label', 'Real size walk-through. The view turns with the phone.'); goBtn.onclick = start; document.body.appendChild(goBtn);
+    hud = $('div', 'kfr-hud'); hud.hidden = true;
+    const col = $('div', 'kfr-col');
+    const mk = (k, t, fn, cls) => { const b = $('button', cls || '', t); b.type = 'button'; b.onclick = fn; col.appendChild(b); B[k] = b; return b; };
+    mk('exit', 'Exit', stop, 'x'); mk('gyro', 'Move phone', toggleGyro); mk('align', 'Square up', align); mk('meas', 'Tape', toggleMeas); mk('eye', 'Eye 5\'-6"', eyeStep); mk('clip', 'Walls: solid', toggleClip); mk('shot', 'Photo', shot);
+    B.gyro.setAttribute('aria-pressed', 'false'); B.meas.setAttribute('aria-pressed', 'false');
+    read = $('div', 'kfr-read', '<b>Point at something</b><i>Distance, height and wall corners show here</i>');
+    joy = $('div', 'kfr-joy'); knob = $('i'); joy.appendChild(knob);
+    mini = $('div', 'kfr-mini'); mc = $('canvas'); mc.width = 528; mc.height = 336; mini.appendChild(mc); const big = $('span', null, 'Map'); mini.appendChild(big); mx = mc.getContext('2d');
+    tapeEl = $('div', 'kfr-tape'); tapeEl.hidden = true; noteEl = $('div', 'kfr-note'); noteEl.hidden = true;
+    hud.append(col, read, $('div', 'kfr-ret'), joy, mini, tapeEl, noteEl); document.body.appendChild(hud);
+    // joystick
+    let jo = null; const mv = (e) => { if (!jo) return; let dx = (e.clientX - (jo.left + jo.width / 2)) / (jo.width / 2), dy = (e.clientY - (jo.top + jo.height / 2)) / (jo.height / 2); const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } S.joy = [dx, -dy]; knob.style.transform = 'translate(' + dx * 34 + 'px,' + dy * 34 + 'px)'; };
+    joy.addEventListener('pointerdown', (e) => { jo = joy.getBoundingClientRect(); try { joy.setPointerCapture(e.pointerId); } catch (_) {} mv(e); e.preventDefault(); });
+    joy.addEventListener('pointermove', mv); const end = () => { jo = null; S.joy = [0, 0]; knob.style.transform = ''; }; joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
+    // mini map: tap the label to enlarge, tap the plan to jump there
+    big.addEventListener('click', (e) => { e.stopPropagation(); mini.classList.toggle('big'); });
+    mc.addEventListener('click', (e) => { const r = mc.getBoundingClientRect(), m = mini._m; if (!m) return; const x = ((e.clientX - r.left) * mc.width / r.width - m.ox) / m.sc + m.x0, z = ((e.clientY - r.top) * mc.height / r.height - m.oz) / m.sc + m.z0; const c = ctx(); if (!S.noclip && c.blocked && c.blocked(x, z)) return; S.x = x; S.z = z; });
+    addEventListener('keydown', (e) => { if (!S.on || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) return; S.keys[e.code] = true; if (e.code === 'Escape') stop(); if (/Arrow/.test(e.code)) e.preventDefault(); });
+    addEventListener('keyup', (e) => { S.keys[e.code] = false; });
+  }
+  // ---------- look: drag, and the phone's gyroscope ----------
+  let drag = null, down = null;
+  function onDown(e) { if (!S.on) return; drag = [e.clientX, e.clientY]; down = [e.clientX, e.clientY, performance.now()]; }
+  function onMove(e) { if (!S.on || !drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag = [e.clientX, e.clientY]; if (S.gyro) S.off -= dx * 0.004; else { S.yaw -= dx * 0.004; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch - dy * 0.003)); } }
+  function onUp(e) { if (!S.on) return; drag = null; if (down && S.meas && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 9 && performance.now() - down[2] < 450) tapePoint(e.clientX, e.clientY); down = null; }
+  const E = new THREE.Euler(), Q = new THREE.Quaternion(), Q0 = new THREE.Quaternion(), Q1 = new THREE.Quaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2), ZEE = new THREE.Vector3(0, 0, 1), FW = new THREE.Vector3();
+  function onOri(ev) {
+    if (ev.alpha == null || ev.beta == null) return; const d = Math.PI / 180, so = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * d;
+    E.set(ev.beta * d, ev.alpha * d, -ev.gamma * d, 'YXZ'); Q.setFromEuler(E).multiply(Q1).multiply(Q0.setFromAxisAngle(ZEE, -so)); FW.set(0, 0, -1).applyQuaternion(Q);
+    const gy = Math.atan2(-FW.x, -FW.z), gp = Math.asin(Math.max(-1, Math.min(1, FW.y))); if (!S.gotOri) { S.gotOri = true; S.off = S.yaw - gy; } S.gy = gy; S.gp = gp;
+  }
+  function toggleGyro() {
+    if (S.gyro) { S.gyro = false; removeEventListener('deviceorientation', onOri); B.gyro.setAttribute('aria-pressed', 'false'); return; }
+    const go = () => { S.gotOri = false; S.gyro = true; addEventListener('deviceorientation', onOri); B.gyro.setAttribute('aria-pressed', 'true'); setTimeout(() => { if (S.gyro && !S.gotOri) { note('This device is not sending motion data. Drag the picture to look around.'); toggleGyro(); } }, 1600); };
+    const D = window.DeviceOrientationEvent; if (!D) { note('This device has no motion sensor. Drag the picture to look around.'); return; }
+    if (typeof D.requestPermission === 'function') D.requestPermission().then((r) => { if (r === 'granted') go(); else note('Motion access was not allowed. On iPhone: Settings, Safari, Motion and Orientation Access. Until then, drag the picture to look around.'); }).catch(() => note('Motion access could not be requested. Drag the picture to look around.'));
+    else go();
+  }
+  function align() { const q = Math.PI / 2, t = Math.round(S.yaw / q) * q; if (S.gyro) S.off += t - S.yaw; S.yaw = t; S.pitch = S.gyro ? S.pitch : 0; }
+  function eyeStep() { const L = [5.5, 6.0, 4.0, 5.0]; S.eye = L[(L.indexOf(S.eye) + 1) % L.length]; B.eye.textContent = 'Eye ' + ftin(S.eye); }
+  function toggleClip() { S.noclip = !S.noclip; B.clip.textContent = S.noclip ? 'Walls: open' : 'Walls: solid'; }
+  function note(t) { noteEl.innerHTML = ''; noteEl.append(document.createTextNode(t), document.createElement('br')); const b = $('button', null, 'OK'); b.onclick = () => { noteEl.hidden = true; }; noteEl.appendChild(b); noteEl.hidden = false; }
+  // ---------- what is in front: reticle and tape ----------
+  const RC = new THREE.Raycaster(), V2 = new THREE.Vector2();
+  function meshes() {
+    const now = performance.now(); if (now - S.listAt < 1500 && S.list.length) return S.list; S.listAt = now; const out = []; const c = ctx();
+    (function walk(o) { if (!o.visible || o.userData.kfReal) return; if (o.isMesh && !o.isInstancedMesh && o.geometry && o.material && !(o.material.transparent && o.material.opacity < 0.2)) out.push(o); for (let i = 0; i < o.children.length; i++) walk(o.children[i]); })(c.scene);
+    S.list = out; return out;
+  }
+  function cast(nx, ny) { const c = ctx(); V2.set(nx, ny); RC.setFromCamera(V2, c.cam); RC.far = 400; let h = []; try { h = RC.intersectObjects(meshes(), false); } catch (e) { h = []; } for (let i = 0; i < h.length; i++) if (h[i].distance > 0.25) return h[i]; return null; }
+  function roomAt(x, z) { let best = null; for (const r of ROOMS) if (x >= r.x0 - 0.4 && x <= r.x1 + 0.4 && z >= r.z0 - 0.4 && z <= r.z1 + 0.4) { const a = (r.x1 - r.x0) * (r.z1 - r.z0); if (!best || a < best.a) best = { r, a }; } return best && best.r; }
+  function label(o) { let n = ''; for (let p = o; p && !n; p = p.parent) n = (p.userData && (p.userData.label || p.userData.tag)) || p.name || ''; n = String(n); const K = [[/^Muro|^Tab|^Pared|wall/i, 'Wall'], [/^Piso|^Losa|floor|slab/i, 'Floor'], [/^Cielo|^Plafon|ceil/i, 'Ceiling'], [/^Techo|^Cubierta|roof/i, 'Roof'], [/^Vent|window/i, 'Window'], [/^Puerta|door/i, 'Door']]; for (const [re, t] of K) if (re.test(n)) return t; return n.replace(/_/g, ' ').replace(/\s+[A-Z]?\d+.*$/, '').slice(0, 30); }
+  function reticle() {
+    const h = cast(0, 0); if (!h) { read.innerHTML = '<b>Nothing in front</b><i>Point at a wall, a box or a fixture</i>'; return; }
+    const p = h.point, r = roomAt(S.x, S.z); let corners = '';
+    if (r) { const T = 0.75, fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw); let ax = null;
+      if (Math.abs(p.z - r.z0) < T || Math.abs(p.z - r.z1) < T) ax = 'x'; else if (Math.abs(p.x - r.x0) < T || Math.abs(p.x - r.x1) < T) ax = 'z';
+      if (ax) { const lo = ax === 'x' ? r.x0 : r.z0, hi = ax === 'x' ? r.x1 : r.z1, v = ax === 'x' ? p.x : p.z, rightPos = ax === 'x' ? -fz > 0 : fx > 0; const a = v - lo, b = hi - v; if (a > -0.5 && b > -0.5) corners = 'Left corner ' + ftin(Math.max(0, rightPos ? a : b)) + ' · Right corner ' + ftin(Math.max(0, rightPos ? b : a)); } }
+    read.innerHTML = ''; const b1 = $('b'); b1.textContent = 'Height ' + ftin(p.y) + ' · ' + ftin(h.distance) + ' away'; const i1 = $('i'); i1.textContent = corners || (r ? 'Corner distances show when you point at a wall of this room' : 'Outside the rooms'); const i2 = $('i'); i2.textContent = [r && r.name, label(h.object)].filter(Boolean).join(' · ');
+    read.append(b1, i1, i2);
+  }
+  function toggleMeas() { S.meas = !S.meas; B.meas.setAttribute('aria-pressed', S.meas ? 'true' : 'false'); if (!S.meas) clearTape(); else { tapeEl.textContent = 'Tap the first point'; tapeEl.hidden = false; } }
+  function clearTape() { const c = ctx(); dots.forEach(d => c.scene.remove(d)); dots = []; if (line) { c.scene.remove(line); line = null; } S.pts = []; tapeEl.hidden = true; }
+  function tapePoint(cx, cy) {
+    const c = ctx(), r = c.renderer.domElement.getBoundingClientRect(); const h = cast((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height * 2 - 1)); if (!h) return;
+    if (S.pts.length >= 2) { clearTape(); tapeEl.hidden = false; }
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), new THREE.MeshBasicMaterial({ color: 0xe11d48, depthTest: false })); d.renderOrder = 9; d.userData.kfReal = true; d.position.copy(h.point); c.scene.add(d); dots.push(d); S.pts.push(h.point.clone());
+    if (S.pts.length === 1) tapeEl.textContent = 'Tap the second point';
+    else { const a = S.pts[0], b = S.pts[1]; line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: 0xe11d48, depthTest: false })); line.renderOrder = 9; line.userData.kfReal = true; c.scene.add(line);
+      tapeEl.textContent = ftin(a.distanceTo(b)) + '  (level ' + ftin(Math.hypot(b.x - a.x, b.z - a.z)) + ', rise ' + ftin(Math.abs(b.y - a.y)) + ')'; }
+  }
+  function shot() {
+    const c = ctx(); c.renderer.render(c.scene, c.cam); let url; try { url = c.renderer.domElement.toDataURL('image/jpeg', 0.9); } catch (e) { note('The picture could not be saved on this device.'); return; }
+    const r = roomAt(S.x, S.z), name = 'king-fisher-' + (r ? r.id.toLowerCase() : 'view') + '.jpg';
+    fetch(url).then(x => x.blob()).then((bl) => { const f = new File([bl], name, { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: r ? r.name : 'King Fisher' }); const a = $('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }).catch(() => {});
+  }
+  // ---------- mini map ----------
+  function drawMini() {
+    if (!ROOMS.length) return; const W = mc.width, H = mc.height; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; ROOMS.forEach(r => { x0 = Math.min(x0, r.x0); x1 = Math.max(x1, r.x1); z0 = Math.min(z0, r.z0); z1 = Math.max(z1, r.z1); }); x0 -= 4; x1 += 4; z0 -= 4; z1 += 4;
+    const sc = Math.min(W / (x1 - x0), H / (z1 - z0)), ox = (W - (x1 - x0) * sc) / 2, oz = (H - (z1 - z0) * sc) / 2, X = x => ox + (x - x0) * sc, Z = z => oz + (z - z0) * sc; mini._m = { sc, ox, oz, x0, z0 };
+    mx.clearRect(0, 0, W, H); const cur = roomAt(S.x, S.z);
+    ROOMS.forEach(r => { mx.fillStyle = r === cur ? '#c7d7f5' : '#e5e7eb'; mx.fillRect(X(r.x0), Z(r.z0), (r.x1 - r.x0) * sc, (r.z1 - r.z0) * sc); mx.strokeStyle = '#475569'; mx.lineWidth = 1.5; mx.strokeRect(X(r.x0), Z(r.z0), (r.x1 - r.x0) * sc, (r.z1 - r.z0) * sc); });
+    if (mini.classList.contains('big')) { mx.fillStyle = '#0f172a'; mx.font = '600 13px sans-serif'; mx.textAlign = 'center'; ROOMS.forEach(r => { if ((r.x1 - r.x0) * sc > 46) mx.fillText(r.name, X((r.x0 + r.x1) / 2), Z((r.z0 + r.z1) / 2) + 4, (r.x1 - r.x0) * sc - 4); }); }
+    const fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw), px = X(S.x), pz = Z(S.z), a = Math.atan2(fz, fx), w = 0.55, L = 15 * sc;
+    mx.fillStyle = 'rgba(225,29,72,.28)'; mx.beginPath(); mx.moveTo(px, pz); mx.arc(px, pz, L, a - w, a + w); mx.closePath(); mx.fill();
+    mx.fillStyle = '#e11d48'; mx.beginPath(); mx.arc(px, pz, 7, 0, 6.3); mx.fill(); mx.strokeStyle = '#fff'; mx.lineWidth = 2.5; mx.stroke();
+  }
+  // ---------- loop ----------
+  const LOOK = new THREE.Vector3();
+  function loop(t) {
+    if (!S.on) return; const c = ctx(), dt = Math.min(0.05, (t - S.last) / 1000); S.last = t; const k = S.keys;
+    if (S.gyro && S.gotOri) { S.yaw = S.gy + S.off; S.pitch = Math.max(-1.45, Math.min(1.45, S.gp)); }
+    if (k.ArrowLeft) { S.yaw += 1.8 * dt; if (S.gyro) S.off += 1.8 * dt; } if (k.ArrowRight) { S.yaw -= 1.8 * dt; if (S.gyro) S.off -= 1.8 * dt; }
+    const f = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0) + S.joy[1], s = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) + S.joy[0];
+    const sp = (k.ShiftLeft ? 9 : 4.4) * dt, fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw), rx = -fz, rz = fx, nx = S.x + (fx * f + rx * s) * sp, nz = S.z + (fz * f + rz * s) * sp, bl = (!S.noclip && c.blocked) ? c.blocked : null;
+    if (!bl || !bl(nx, S.z)) S.x = nx; if (!bl || !bl(S.x, nz)) S.z = nz;
+    c.cam.position.set(S.x, S.eye, S.z); const cp = Math.cos(S.pitch); LOOK.set(S.x + cp * fx * 4, S.eye + Math.sin(S.pitch) * 4, S.z + cp * fz * 4); c.cam.up.set(0, 1, 0); c.cam.lookAt(LOOK); if (c.controls && c.controls.target) c.controls.target.copy(LOOK);
+    c.renderer.render(c.scene, c.cam); S.frame++; if (t - (S.rt || 0) > 260) { S.rt = t; reticle(); } if (t - (S.mt || 0) > 110) { S.mt = t; drawMini(); } requestAnimationFrame(loop);
+  }
+  function start() {
+    const c = ctx(); if (!c || !c.renderer) return; if (c.prep) { try { c.prep(); } catch (e) {} }
+    const cam = c.cam, tg = (c.controls && c.controls.target) ? c.controls.target.clone() : new THREE.Vector3(43, 4, 40);
+    S.keep = { p: cam.position.clone(), t: tg.clone(), fov: cam.fov, en: c.controls ? c.controls.enabled : true, clip: c.renderer.clippingPlanes, near: cam.near };
+    const r0 = roomAt(tg.x, tg.z) || roomAt(cam.position.x, cam.position.z); if (r0) { S.x = (r0.x0 + r0.x1) / 2; S.z = (r0.z0 + r0.z1) / 2; } else if (c.start) { S.x = c.start[0]; S.z = c.start[1]; }
+    const d = tg.clone().sub(cam.position); S.yaw = Math.atan2(-d.x, -d.z); S.pitch = 0; if (c.controls) c.controls.enabled = false; c.renderer.clippingPlanes = []; cam.fov = 64; cam.near = 0.15; if (cam.clearViewOffset) cam.clearViewOffset(); cam.updateProjectionMatrix();
+    const cv = c.renderer.domElement; cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
+    const sheet = document.querySelector('.sheet,#sheet,.dock,.bottom'); const vb = cv.getBoundingClientRect(); hud.style.setProperty('--kfr-b', Math.max(176, Math.round(innerHeight - vb.bottom + 24)) + 'px');
+    S.on = true; S.last = performance.now(); S.frame = 0; hud.hidden = false; goBtn.hidden = true; document.body.classList.add('kfr-on');
+    if (!S.seen) { S.seen = true; note('Real size view. Stand still while you look: do not walk the site watching the screen. Distances come from the model; confirm every mark with a tape.'); }
+    requestAnimationFrame(loop);
+  }
+  function stop() {
+    const c = ctx(); S.on = false; if (S.gyro) toggleGyro(); if (S.meas) toggleMeas(); clearTape(); hud.hidden = true; goBtn.hidden = false; document.body.classList.remove('kfr-on');
+    const cv = c.renderer.domElement; cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointermove', onMove); cv.removeEventListener('pointerup', onUp); cv.removeEventListener('pointercancel', onUp);
+    const k = S.keep; if (k) { c.cam.fov = k.fov; c.cam.near = k.near; c.cam.updateProjectionMatrix(); c.cam.position.copy(k.p); c.renderer.clippingPlanes = k.clip; if (c.controls) { c.controls.target.copy(k.t); c.controls.enabled = k.en; c.controls.update(); } }
+    if (c.after) { try { c.after(); } catch (e) {} }
+  }
+  function boot(n) { if (ctx() && ctx().renderer && window.THREE) { build(); window.KF_REAL = { S, start, stop, reticle, cast, tapePoint, ROOMS, B, toggleMeas, align, toggleGyro }; } else if (n < 80) setTimeout(() => boot(n + 1), 250); }
+  boot(0);
+})();
+/* KF-REAL end */
+</script>
+<script src="./tutorial.js?v=2"></script></body></html>
